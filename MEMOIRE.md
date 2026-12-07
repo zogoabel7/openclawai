@@ -296,3 +296,14 @@
   - **avant/après clair** : l'affiche générique entière en petit flyer froissé et scotché, étiquette AVANT noire. L'affiche principale porte l'étiquette APRÈS. Plus aucun lambeau sur le visage ;
   - une seule offre : 14 900 F/mois, soit 1 490 F la création, + logo redessiné offert. Rafraîchi et Flambant neuf retirés de cette affiche ;
   - bande WhatsApp : « TON AFFICHE OU TON IDÉE » 682 61 12 16.
+
+### NEUF affiche 1 : v9 (07/12) → `livrables/NEUF_affiche1_v9.png`
+- Retours de l'utilisateur sur la v8 :
+  - « 0 engagement » se lit « zéro likes » : écrire « Sans » en gros et « engagement » dessous ;
+  - l'appel à l'action doit garder son verbe : « ENVOIE TON AFFICHE OU TON IDÉE » ;
+  - « générique » ne colle pas à l'avant criard : **« Ton affiche fait amateur ? »** ;
+  - l'étiquette APRÈS flottait seule : elle est maintenant près du visage ;
+  - les italiques de la grille étaient trop petites pour un statut WhatsApp : passées à 32 px ;
+  - **les autres offres doivent rester pour la comparaison (stratégie leurre et ancre).**
+- **Comparaison avec une unité commune, la « création »** : Rafraîchi 3 créations à 9 900 F, NEUF 10 créations (6 visuels + 4 stories) à 14 900 F, Flambant neuf 20 créations (12 visuels + 8 stories) à 39 900 F. NEUF ressort tout seul comme la meilleure affaire (1 490 F la création, contre 3 300 F et 1 995 F).
+- Carte : L'OFFRE NEUF / 14 900 F/mois / « 10 créations + ton logo offert. » / petit tableau des deux autres offres. Bande WhatsApp agrandie (morceau 2 à l'échelle 0,9), flyer AVANT placé au-dessus.
