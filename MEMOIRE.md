@@ -119,7 +119,8 @@
 
 ## 5. La marque NEUF (son service)
 
-- **Nom : NEUF.** Double sens : 9/10, la note visée, et « remis à neuf », la refonte.
+- **Nom : NEUF.** Double sens : 9/10, la note visée, et le neuf.
+- ⚠️ **POSITIONNEMENT (corrigé par l'utilisateur le 07/12) : NEUF rend PROFESSIONNELLES les affiches GÉNÉRIQUES (faites sur un modèle tout prêt), OU en CRÉE de nouvelles.** On ne parle pas de « vieilles » affiches à « remettre à neuf ». L'« avant » est une affiche générique et criarde, pas une affiche ancienne. Promesse validée sur l'affiche : « Ton affiche fait générique ? Je la rends pro. Ou je t'en crée une. »
 - **Slogan** : *« Ta marque, version 9/10. »* Variante : *« On remet ta marque à neuf. »*
 - **Logo retenu : piste 01 « La coupe »**
   - « NEUF » en Unbounded 800. Une barre **bleu Klein** coupe le mot en diagonale entre E et U : « NE » pâle comme un avant (#cfc6b6 sur fond crème, #4a4540 sur fond noir), « UF » net comme un après.
@@ -275,3 +276,23 @@
   - grille en Unbounded 500, 68 px ;
   - carte : « L'OFFRE NEUF · SANS ENGAGEMENT » / 14 900 F en Unbounded 700, 72 px / « soit 1 490 F la création. » (14 900 F ÷ 10 créations, un calcul vrai qui remplace le prix barré) / l'échelle des prix sur deux lignes ;
   - un lambeau retiré et tampon AVANT discret.
+
+### NEUF affiche 1 : v8 (07/12) → `livrables/NEUF_affiche1_v8.png`
+- L'utilisateur m'a transmis un roast indépendant (6/10). Ce qu'il fallait corriger :
+  - le métier n'était pas dit ;
+  - l'avant/après ressemblait à un bug d'impression ;
+  - le lambeau déchirait le regard ;
+  - « 1 logo par mois » et « 48 h par mois » n'avaient pas de sens ;
+  - deux textes débordaient ;
+  - les deux offres secondaires n'étaient pas expliquées.
+- L'utilisateur garde le typologo : le relecteur ne connaissait pas la marque.
+- **Correction de positionnement de l'utilisateur, voir la section 5.**
+- Changements :
+  - NEUF remonté (top 10) : E à 13 %, U à 4 % ;
+  - NE en bleu très pâle #c9cdf6 pour qu'on lise un seul mot ;
+  - barre courte, qui s'arrête au chignon et passe derrière ;
+  - promesse : « Ton affiche fait générique ? / **Je la rends pro.** / Ou je t'en crée une. » ;
+  - grille : 6 visuels par mois, 4 stories par mois, 48h pour livrer, 0 engagement ;
+  - **avant/après clair** : l'affiche générique entière en petit flyer froissé et scotché, étiquette AVANT noire. L'affiche principale porte l'étiquette APRÈS. Plus aucun lambeau sur le visage ;
+  - une seule offre : 14 900 F/mois, soit 1 490 F la création, + logo redessiné offert. Rafraîchi et Flambant neuf retirés de cette affiche ;
+  - bande WhatsApp : « TON AFFICHE OU TON IDÉE » 682 61 12 16.
