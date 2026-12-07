@@ -363,3 +363,4 @@
 - Correction : carte descendue (papier centré en y = 1158, texte à partir de y = 990), bande WhatsApp descendue (centre en y = 1338), espacements resserrés. Le menton et le collier sont dégagés.
 - Règle : **garder une marge d'air autour du visage. Aucun bloc d'infos ne s'approche à moins de 30 px du menton ou de la bouche.**
 - v16 (08/12) → `livrables/NEUF_affiche1_v16.png` : la v15 était bonne (« le visage respire plus » était un compliment, ou une validation). Ajout de « + logo offert », aligné à droite dans le bandeau NEUF, sur la ligne « soit 1 490 F la création ».
+- v17 (08/12) → `livrables/NEUF_affiche1_v17.png` : offres plus espacées (padding de 9/10 px par ligne), interlignes resserrés à 1,02–1,05 pour compenser, texte de la carte à partir de y = 978. Tout reste dans le papier.
