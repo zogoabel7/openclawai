@@ -362,3 +362,4 @@
 - Retour de l'utilisateur : « le visage respire plus ». La carte agrandie touchait le menton. Je l'ai compris comme « ne respire plus » : **à confirmer si l'utilisateur voulait au contraire faire un compliment.**
 - Correction : carte descendue (papier centré en y = 1158, texte à partir de y = 990), bande WhatsApp descendue (centre en y = 1338), espacements resserrés. Le menton et le collier sont dégagés.
 - Règle : **garder une marge d'air autour du visage. Aucun bloc d'infos ne s'approche à moins de 30 px du menton ou de la bouche.**
+- v16 (08/12) → `livrables/NEUF_affiche1_v16.png` : la v15 était bonne (« le visage respire plus » était un compliment, ou une validation). Ajout de « + logo offert », aligné à droite dans le bandeau NEUF, sur la ligne « soit 1 490 F la création ».
