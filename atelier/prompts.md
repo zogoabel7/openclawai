@@ -66,3 +66,21 @@ FRAMING: the top of her bun is at about 20% from the top of the image (the top 1
 
 Real photograph, magazine cover quality, not CGI, not illustration, not plastic skin.
 ```
+
+## NEUF affiche 1 « Lambeaux » : planche de papiers déchirés (à générer dans ChatGPT, gratuit)
+Sert de matière : la surface magenta est remplacée en code par l'ancienne affiche, le blanc devient la fibre, et le fond vert est supprimé.
+```
+Top-down studio photograph of 7 separate torn pieces of thick poster paper, laid flat on a perfectly uniform pure chroma-green background (#00FF00), evenly lit, no shadows on the background, nothing else in the image. NO TEXT, NO LETTERS, NO PRINT, NO LOGOS.
+
+The front side of every piece is printed with ONE flat, solid, uniform magenta ink (#FF00FF), no pattern. Every torn edge shows a thick, irregular band of raw white paper fibers (3 to 10 mm), fuzzy and fibrous, like a poster ripped off a wall, with tiny loose fibers.
+
+The pieces, well spaced apart, never touching or overlapping each other:
+1. a long narrow vertical strip, about 4 times taller than wide, torn on both long sides;
+2. a long narrow horizontal strip, torn on both long sides;
+3. a large irregular piece, roughly triangular, torn on all sides;
+4. a medium piece with one corner peeled and curled back, showing the plain white back side of the paper with a soft natural shadow under the curl;
+5. a medium piece with gentle wrinkles and a crease;
+6. and 7. two small scraps.
+
+Real paper texture, subtle wrinkles, soft natural light from the top-left, sharp focus, high resolution. Square 1:1 image.
+```
