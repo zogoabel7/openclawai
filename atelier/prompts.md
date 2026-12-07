@@ -52,3 +52,17 @@ TYPOGRAPHY (sharp, perfectly spelled, verbatim, no other text anywhere):
 
 Keep the top 10% of the image free of important elements. Overall feeling: calm, warm, premium, trustworthy, human.
 ```
+
+## NEUF affiche 1 « La déchirure » : photo propre du mannequin (essai 3, à générer dans ChatGPT ou ElevenLabs 4:5)
+La déchirure, la version faible et tout le texte sont faits en code : l'IA ne fournit que la belle photo, sur fond uni pour un détourage propre.
+```
+Vertical 4:5 portrait photograph (1080x1350), premium editorial fashion studio shot. NO TEXT, NO LETTERS, NO LOGOS, NO WATERMARK anywhere in the image.
+
+BACKDROP: a perfectly plain, seamless, deep vivid Klein blue paper backdrop (#2B3BFF), evenly lit, no props, no gradient, no shadows on the backdrop. Subtle film grain only.
+
+MODEL: one young Black Cameroonian woman in her twenties, seen from the waist up, centered horizontally, facing the camera. Strong fashion attitude: with her right hand she pulls oversized cream-white rectangular sunglasses down her nose and looks over them straight into the camera with a confident, defiant, playful gaze, lips slightly pursed. Her hand and all five fingers are clearly visible near her face, elegant manicure. Hair: long sculpted box braids gathered into a compact high bun on top of her head. Styling: large gold hoop earrings, stacked gold bangles on the raised wrist, a sculptural strapless top made of crumpled cream paper. Rich natural skin texture, crisp beauty lighting with a soft key light from the front-left and a subtle rim light, shot on an 85mm lens, sharp focus.
+
+FRAMING: the top of her bun is at about 20% from the top of the image (the top 18% is plain empty blue backdrop). Her whole torso is visible, cropped at the waist at the very bottom edge of the frame. Both shoulders and both arms fully inside the frame, with plain blue space on both sides of her.
+
+Real photograph, magazine cover quality, not CGI, not illustration, not plastic skin.
+```
