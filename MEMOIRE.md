@@ -212,3 +212,17 @@
   - sous le prix : « par mois · je refais tes visuels » ;
   - appel à l'action : « ENVOIE-MOI TON AFFICHE ACTUELLE ».
 - Note estimée : 8,5/10. Limite connue : le côté faible occupe environ 37 % de l'image (toute ligne qui traverse le visage coupe l'image à peu près en deux).
+
+### NEUF affiche 1 : « Lambeaux » v4 (07/12) → `livrables/NEUF_affiche1_lambeaux_v4.png`
+- L'utilisateur a noté la v3 « Déchirure » **5/10** et j'étais d'accord après coup :
+  - 40 % de l'affiche était laide, la coupe en deux triangles était statique, le papier fait en code sonnait faux, et le bloc d'offres faisait liste de site web ;
+  - **je me surnotais** : il faut roaster comme un client qui scrolle, pas comme le fabricant.
+- Direction choisie : **la belle affiche fait environ 80 % de l'image**. L'ancienne affiche criarde ne reste qu'en **lambeaux de vrai papier** : une bande à droite, un triangle sur l'œil droit, un coin qui se décolle, un morceau froissé en bas et des petits bouts.
+- **Méthode « planche de papiers »** (`planche_papiers.png`, générée par l'utilisateur dans ChatGPT avec le prompt de `prompts.md`) :
+  - morceaux déchirés en **magenta uni sur fond vert chroma** ;
+  - `pieces.py` découpe chaque morceau (scipy label), le met à l'échelle, le tourne et le place ;
+  - le magenta est remplacé par l'ancienne affiche **alignée sur la même position**, donc le lambeau sur l'œil montre le même œil en version criarde ;
+  - les plis viennent de la luminance du magenta, les fibres blanches sont désaturées (sinon il reste un liseré rose), et l'ombre portée est floutée et décalée ;
+  - une bande du même papier, remplie en crème, porte le numéro WhatsApp.
+- Liste d'offres numérotée 01 à 04 (style magazine) au lieu de tirets. Tampon AVANT vertical sur la bande de droite.
+- L'utilisateur a épuisé son quota ChatGPT du jour.
