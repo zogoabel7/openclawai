@@ -202,3 +202,13 @@
   - Un dégradé CSS sur un calque plein écran découpé paraît uni : il faut placer les arrêts en px sur la zone du rabat.
   - `transform: scaleX(-1)` sur un calque découpé fait apparaître la forme en miroir de l'autre côté de l'image.
   - Une main « pro » posée sur le côté faible crée une couture visible au poignet : abandonné.
+
+### NEUF affiche 1 : v3 après auto-roast (07/12) → `livrables/NEUF_affiche1_dechirure_v3.png`
+- L'utilisateur m'a demandé de me roaster moi-même (« je veux pas trop parler ») : il attend de l'autonomie, roast + correction directe.
+- Roast v2 : 7/10. Le message pouvait se lire comme une promo de boutique (PROMO -50 % trop dominant), le service n'était pas dit clairement, l'appel à l'action était mou et « /mois » chevauchait les tresses.
+- Corrections :
+  - version faible délavée (saturation 0,82 et voile papier à 16 %) et PROMO réduit de 132 à 112 px ;
+  - tampon AVANT agrandi à 46 px ;
+  - sous le prix : « par mois · je refais tes visuels » ;
+  - appel à l'action : « ENVOIE-MOI TON AFFICHE ACTUELLE ».
+- Note estimée : 8,5/10. Limite connue : le côté faible occupe environ 37 % de l'image (toute ligne qui traverse le visage coupe l'image à peu près en deux).
