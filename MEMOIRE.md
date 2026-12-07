@@ -307,3 +307,14 @@
   - **les autres offres doivent rester pour la comparaison (stratégie leurre et ancre).**
 - **Comparaison avec une unité commune, la « création »** : Rafraîchi 3 créations à 9 900 F, NEUF 10 créations (6 visuels + 4 stories) à 14 900 F, Flambant neuf 20 créations (12 visuels + 8 stories) à 39 900 F. NEUF ressort tout seul comme la meilleure affaire (1 490 F la création, contre 3 300 F et 1 995 F).
 - Carte : L'OFFRE NEUF / 14 900 F/mois / « 10 créations + ton logo offert. » / petit tableau des deux autres offres. Bande WhatsApp agrandie (morceau 2 à l'échelle 0,9), flyer AVANT placé au-dessus.
+
+### NEUF affiche 1 : v10 (07/12) → `livrables/NEUF_affiche1_v10.png`
+- Demande de l'utilisateur :
+  - réduire le prix NEUF ;
+  - **mettre toutes les offres à la même taille, avec leurs avantages, de la moins chère à la plus chère** ;
+  - **mettre NEUF en avant en indiquant son prix à l'unité.**
+- Carte : trois lignes identiques (nom et prix en Unbounded 600 28 px, avantages en Jost 27 px) :
+  - Rafraîchi 9 900 F : « 3 créations · livré en 72 h » ;
+  - **NEUF 14 900 F, sur un bandeau bleu Klein** : « 10 créations · logo offert · 48 h » et « soit 1 490 F la création » ;
+  - Flambant neuf 39 900 F : « 20 créations · 24 h · publication ».
+- Règle retenue pour les tableaux de prix : même taille pour toutes les offres, ordre croissant, l'offre phare mise en avant par la couleur et le prix à l'unité, pas par la taille.
