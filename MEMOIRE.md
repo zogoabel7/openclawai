@@ -318,3 +318,14 @@
   - **NEUF 14 900 F, sur un bandeau bleu Klein** : « 10 créations · logo offert · 48 h » et « soit 1 490 F la création » ;
   - Flambant neuf 39 900 F : « 20 créations · 24 h · publication ».
 - Règle retenue pour les tableaux de prix : même taille pour toutes les offres, ordre croissant, l'offre phare mise en avant par la couleur et le prix à l'unité, pas par la taille.
+
+### NEUF affiche 1 : v11 (07/12) → `livrables/NEUF_affiche1_v11.png`
+- Demande de l'utilisateur : le flyer AVANT ne faisait pas assez amateur. Je l'ai poussé à fond (`essai3/amateur.html`, rendu `amateur_full.png`, puis `flyer.png`) avec les marqueurs typiques d'un flyer amateur :
+  - **mannequin étiré à 122 % en largeur**, détouré à la va-vite avec un halo blanc épais, sursaturé et trop net ;
+  - titre « GRANDE PROMO » en dégradé arc-en-ciel (Chango) avec contour blanc et ombre noire, qui passe à la ligne et chevauche le sous-titre ;
+  - script fluo « Chic & Glamour Boutique », badge -50 % à bord pointillé, étoile « PRIX CHOC !!! », émojis 🔥😍👗💯 ;
+  - « PROMO !!! » sur le visage ;
+  - bande bleue « Livraison dispo 🚚 Venez nombreux !!! Prix imbattable ⭐⭐⭐ » ;
+  - fond dégradé avec rayons et paillettes ;
+  - **image pixelisée (réduite puis agrandie sans lissage), JPEG qualité 18, papier froissé.**
+- Polices disponibles pour de l'« amateur » : Chango, Luckiest Guy, Bungee, Fredoka, Righteous, Great Vibes, plus Noto Color Emoji (police système).
