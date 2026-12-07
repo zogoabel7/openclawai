@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:U;font-weight:800;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:U;font-weight:600;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-600-normal.woff2)}
+@font-face{font-family:Fr;font-weight:600;font-style:italic;src:url(../../../tools/node_modules/@fontsource/fraunces/files/fraunces-latin-600-italic.woff2)}
+@font-face{font-family:Jost;font-weight:500;src:url(../../../tools/node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2)}
+@font-face{font-family:Jost;font-weight:600;src:url(../../../tools/node_modules/@fontsource/jost/files/jost-latin-600-normal.woff2)}
+@font-face{font-family:Bc;font-weight:600;src:url(../../../tools/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cr:#F3EDE2;--ink:#14120f;--kb:#2B3BFF}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#1f2ee0}
+.L{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.t{position:absolute;left:6px;top:60px;width:1000px;text-align:center;font-family:U;font-weight:800;font-size:290px;letter-spacing:-10px;line-height:1;color:var(--cr);text-shadow:0 18px 40px rgba(0,0,40,.45)}
+.mic{position:absolute;font-family:Bc;font-weight:600;font-size:17px;letter-spacing:3.5px;color:var(--cr);text-transform:uppercase;line-height:1.3}
+.tag{position:absolute;left:44px;top:30px;font-family:U;font-weight:800;font-size:15px;letter-spacing:4px;padding:6px 11px 5px;background:var(--cr);color:var(--kb)}
+.slog{position:absolute;left:44px;top:330px;font-family:Fr;font-style:italic;font-weight:600;font-size:44px;line-height:1.02;color:var(--cr);text-shadow:0 4px 16px rgba(0,0,40,.35)}
+.off{position:absolute;left:44px;top:450px;width:310px;color:var(--cr)}
+.off small{display:block;font-family:Bc;font-weight:600;font-size:17px;letter-spacing:4px}
+.off .p{font-family:U;font-weight:800;font-size:52px;letter-spacing:-2px;line-height:1;margin-top:4px;white-space:nowrap}
+.off .p i{font-family:Fr;font-style:italic;font-weight:600;font-size:26px;letter-spacing:0}
+.off ul{list-style:none;margin-top:12px;font-family:Jost;font-weight:500;font-size:21px;line-height:1.42}
+.off ul li:before{content:"";display:inline-block;width:12px;height:2px;background:var(--cr);margin:0 9px 6px 0}
+/* cheap layer */
+.cw{position:absolute;inset:0;filter:drop-shadow(-9px -11px 13px rgba(0,0,40,.6))}
+.fib{position:absolute;inset:0;background:#fbf7ee}
+.cp{position:absolute;inset:0;background:url(cheap_final.png)}
+.stamp{position:absolute;left:820px;top:838px;font-family:U;font-weight:800;font-size:34px;letter-spacing:7px;color:#d8142c;border:5px solid #d8142c;padding:8px 14px 6px 20px;transform:rotate(-14deg);opacity:.9;mix-blend-mode:multiply;background:rgba(255,255,255,.55)}
+/* WhatsApp strip */
+.strip{position:absolute;left:-20px;top:1196px;width:600px;height:128px;transform:rotate(-3deg);background:var(--cr);padding:18px 26px 0 52px;
+ clip-path:polygon(0 6%,8% 0,22% 5%,38% 1%,55% 6%,70% 0,86% 5%,100% 2%,99% 30%,100% 60%,98% 100%,80% 95%,62% 100%,45% 94%,28% 100%,12% 95%,0 100%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.sw{position:absolute;left:-20px;top:1196px;width:640px;height:132px;transform:rotate(-3deg);filter:drop-shadow(0 10px 12px rgba(0,0,30,.5))}
+.sw .in{width:100%;height:100%;background:#F3EDE2;padding:16px 26px 0 52px;
+ clip-path:polygon(0 6%,8% 0,22% 5%,38% 1%,55% 6%,70% 0,86% 5%,100% 2%,99% 30%,100% 60%,98% 100%,80% 95%,62% 100%,45% 94%,28% 100%,12% 95%,0 100%)}
+.cta{font-family:Bc;font-weight:600;font-size:17px;letter-spacing:3.5px;color:var(--kb)}
+.num{display:flex;align-items:center;gap:10px;font-family:U;font-weight:800;font-size:36px;color:var(--ink);letter-spacing:-.5px;margin-top:2px}
+.num svg{width:34px;height:34px}
+.aussi{font-family:Jost;font-weight:500;font-size:19px;color:var(--ink);margin-top:5px}
+.aussi b{font-weight:600}
+.tape{position:absolute;width:130px;height:40px;background:rgba(232,224,200,.78);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.fw{position:absolute;inset:0;filter:drop-shadow(-16px -9px 12px rgba(0,0,30,.62))}
+.fl{position:absolute;inset:0}
+.isl{position:absolute;inset:0;filter:drop-shadow(-3px -3px 4px rgba(0,0,40,.45))}
+.grain{position:absolute;inset:0;background:url(grain.png);mix-blend-mode:overlay;opacity:.35}
+</style></head><body>
+<img class="L" src="after.png">
+<div class="t">NEUF</div>
+<img class="L" src="model.png">
+<div class="tag">APRÈS</div>
+<div class="mic" style="left:176px;top:34px">Affiche N°01 · avant / après</div>
+<div class="mic" style="right:40px;top:34px;text-align:right">Design de marque · Réseaux sociaux</div>
+<div class="slog">Ta marque,<br>version 9/10.</div>
+<div class="off"><small>L'OFFRE NEUF</small>
+<div class="p">14 900 F <i>/mois</i></div>
+<ul><li>6 visuels + 4 stories</li><li>Logo redessiné offert</li><li>Textes inclus · livré en 48 h</li><li>Sans engagement</li></ul></div>
+
+<div class="cw"><div class="fib" id="fib"></div><div class="cp" id="cp"></div></div>
+<div id="flaps"></div>
+<div class="stamp">AVANT</div>
+<div class="sw"><div class="in"><div class="cta">ÉCRIS-MOI SUR WHATSAPP</div>
+<div class="num"><svg viewBox="0 0 24 24" fill="#1faa53"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>682 61 12 16</div>
+<div class="aussi">Aussi : <b>Rafraîchi</b> 9 900 F · <b>Flambant neuf</b> 39 900 F</div></div></div>
+<div class="tape" style="left:520px;top:1178px;transform:rotate(58deg)"></div>
+<div class="grain"></div>
+<script>
+let s=13;const r=()=>((s=(s*16807)%2147483647)/2147483647);
+const line=x=>1380-x;
+// tear: random walk perpendicular offset, low + high frequency
+const P=[];let lo=0,v=0;
+for(let x=-40;x<=1120;x+=5){v+= (r()-.5)*3.2; v*=.93; lo+=v; lo=Math.max(-26,Math.min(26,lo)); const hi=(r()-.5)*5;
+ const o=lo+hi; P.push([x+o*.7,line(x)+o*.7]);}
+const poly=a=>'polygon('+a.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
+const close=[[1120,1420],[-40,1420]];
+document.getElementById('cp').style.clipPath=poly(P.concat(close));
+// fiber: offset toward upper-left by variable width 3..14
+let w=6;const P2=P.map(p=>{w+= (r()-.5)*2.4; w=Math.max(2,Math.min(15,w)); return [p[0]-w*.7,p[1]-w*.7]});
+document.getElementById('fib').style.clipPath=poly(P2.concat(close));
+// helpers
+const FL=document.getElementById('flaps');
+function add(cls,inner){const d=document.createElement('div');d.className=cls;d.innerHTML=inner;FL.appendChild(d);return d}
+function qpts(a,c,b,n){const o=[];for(let i=0;i<=n;i++){const t=i/n;o.push([(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1]])}return o}
+function flap(x1,x2,h,bend){const a=[x1,line(x1)],b=[x2,line(x2)];const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ const n=[-0.7071,-0.7071];const c=[m[0]+n[0]*h*1.7+bend,m[1]+n[1]*h*1.7-bend];
+ const tip=[m[0]+n[0]*h*.85+bend*.5,m[1]+n[1]*h*.85];
+ const out=[];let j=0;for(let i=0;i<=40;i++){const t=i/40;const x=(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],y=(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1];
+  j+=(r()-.5)*3;j*=.8;out.push([x+n[0]*(j+(r()-.5)*4),y+n[1]*(j+(r()-.5)*4)]);}
+ const T=p=>((1147-p[0])+(1282-p[1]))/1.4142;const t0=T(m),t1=T(tip);const st=f=>(t0+(t1-t0)*f).toFixed(0)+'px';
+ const grad='linear-gradient(315deg,#d8cdb5 '+st(0)+',#fffaf1 '+st(.25)+',#f4ecdc '+st(.55)+',#c9bda4 '+st(.9)+',#a89b80 '+st(1.02)+')';
+ add('fw','<div class="fl" style="clip-path:'+poly(out)+';background:'+grad+'"></div>');
+}
+flap(300,480,105,-8);
+flap(1005,1100,48,0);
+// leftover scraps of the old poster stuck on the new one
+function scrap(cx,cy,R){const pts=[];const n=11;for(let i=0;i<n;i++){const a=i/n*6.283;const rr=R*(.55+r()*.6);pts.push([cx+Math.cos(a)*rr*1.3,cy+Math.sin(a)*rr*.8])}
+ add('isl','<div class="fl" style="clip-path:'+poly(pts.map(p=>[p[0]+2,p[1]+2]))+';background:#fbf7ee"></div><div class="fl" style="clip-path:'+poly(pts)+';background:url(cheap_final.png)"></div>');}
+scrap(800,520,24);scrap(860,470,13);scrap(205,1112,11);
+</script>
+</body></html>

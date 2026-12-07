@@ -190,3 +190,15 @@
 - L'utilisateur a généré la photo dans ChatGPT avec le prompt « blazer crème + bustier satin » (fichier `atelier/projets/neuf-affiche1/essai3_photo_chatgpt.png`). Il reste « sur sa faim » face à la réf 1.
 - Mon roast : 6,5/10. Photo propre et détourable, mais c'est un portrait catalogue : vue de face, de trop loin, lumière douce et lisse « IA », une seule main, une tenue d'influenceuse sans lien avec le concept, et un décolleté qui attire l'œil avant le regard.
 - Leçon : l'énergie de la réf vient de la **plongée** (appareil au-dessus, menton baissé, regard levé), du **flash direct et dur**, du **cadrage serré**, des **deux mains** qui encadrent le visage, d'une **matière liée au concept** (le bustier en papier journal) et d'une peau brillante très contrastée. La robe en papier venait de la réf : je l'avais mal formulée (papier crème uni au lieu de papier journal imprimé).
+
+### NEUF affiche 1 : v2 livrée (07/12) → `livrables/NEUF_affiche1_dechirure_v2.png`
+- Photo retenue : la 2e de ChatGPT, prompt v2 (vue de dessus, flash dur, deux mains, bustier en papier journal). La 1re était refusée : chignon collé en haut, décolleté trop présent, rendu lisse.
+- Tout est monté en code (`atelier/projets/neuf-affiche1/essai3/`) :
+  - `cheap.html` : la même photo en version « affiche faible » (fond dégradé jaune-rouge à rayons, halo blanc, sursaturation, PROMO 3D, badge -50 %, ruban « Nouvelle Collection » en script doré, étoiles). Rendue, puis réduite de moitié, recompressée en JPEG qualité 22 (effet « flyer transféré sur WhatsApp »), puis froissée avec `crease.png`.
+  - `affiche.html` : déchirure le long de y = 1380 − x, qui traverse le visage entre les yeux. Bord en marche aléatoire (basse et haute fréquence) avec une fibre blanche d'épaisseur variable et une ombre portée sur la version pro. Deux rabats courbés (dégradé calculé en px le long de la normale), des lambeaux de vieille affiche restés collés, un tampon AVANT et une étiquette APRÈS.
+  - NEUF en Unbounded 800, 290 px, left 6 et top 60, derrière le chignon : E recouvert à 23 %, U à 21 %, N et F à 0 %.
+  - Offres en colonne à gauche (14 900 F/mois et 4 puces). WhatsApp et « Aussi » sur une bande de papier crème déchirée en bas à gauche, avec un morceau de scotch.
+- Leçons :
+  - Un dégradé CSS sur un calque plein écran découpé paraît uni : il faut placer les arrêts en px sur la zone du rabat.
+  - `transform: scaleX(-1)` sur un calque découpé fait apparaître la forme en miroir de l'autre côté de l'image.
+  - Une main « pro » posée sur le côté faible crée une couture visible au poignet : abandonné.
