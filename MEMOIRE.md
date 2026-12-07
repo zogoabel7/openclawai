@@ -244,3 +244,18 @@
   - lambeaux de l'ancienne affiche à droite et sur l'œil.
 - `pieces.py` prend maintenant une config JSON `[id_morceau, échelle, angle, cx, cy, "cheap"|"cream"|"black"]` et un nom de sortie. Un même morceau de la planche peut servir plusieurs fois.
 - `atelier/outils/couverture_lettres.js` mesure le recouvrement par lettre : mettre une classe `.cov` sur le titre et `.c` sur chaque lettre.
+
+### NEUF affiche 1 : v6 (07/12) → `livrables/NEUF_affiche1_v6.png`
+- L'utilisateur a noté la v5 **6,5/10** :
+  - la pile d'infos n'est ni ordonnée ni attirante ;
+  - **on voit plus le prix que ce qu'on gagne**, alors que la valeur est énorme (je refais OU je crée des visuels) ;
+  - **le typologo est absent** ;
+  - il manque de la profondeur et l'effet wouah ;
+  - l'espace est mal utilisé.
+- Réponses dans la v6 :
+  - **le typologo NEUF devient le titre géant** derrière le chignon : NE en bleu pâle #8f97f0 comme un avant, UF en crème. La barre « / » noire de 26 px passe **devant** le chignon pendant que les lettres passent derrière : profondeur et logo d'un coup ;
+  - accroche en haut : « Je refais tes visuels ratés. Ou je t'en crée. » ;
+  - **grille de valeur 2×2 avec filets** (« CHAQUE MOIS, TU REÇOIS » : 6 visuels, 4 stories, 1 logo redessiné, 48 h livré), chiffres en Anton 112 px, donc plus gros que le prix ;
+  - carte : « TOUT ÇA, SANS ENGAGEMENT » / « 6 visuels à l'unité : ~~41 400 F~~ » (6 × 6 900 F, le repère à l'unité) / 14 900 F/mois en 94 px / l'échelle des prix.
+- Règle : **la valeur doit être visuellement plus grosse que le prix.**
+- À faire confirmer : que le prix à l'unité de 6 900 F est bien réel, sinon retirer le prix barré.
