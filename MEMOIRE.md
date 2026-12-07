@@ -335,3 +335,15 @@
   - **le typologo perd son caractère si « NE » est trop visible** : on revient à « NE » en #8f97f0 sur le bleu, avec un vrai contraste avant/après. L'utilisateur préfère le caractère du logo à la lisibilité parfaite demandée par le relecteur ;
   - ajouter le titre « L'OFFRE NEUF » au-dessus de la grille ;
   - remettre « /mois » sur chaque prix du tableau. Lignes en `nowrap`, Unbounded 600 26 px, « /mois » en Fraunces italique 25 px.
+
+### NEUF affiche 1 : v13 (07/12) → `livrables/NEUF_affiche1_v13.png`
+- Retours de l'utilisateur :
+  - Rafraîchi et 9 900 F touchaient le bord du papier ;
+  - retirer « logo offert » de la ligne NEUF et corriger l'alignement ;
+  - **« livré en … » partout** ;
+  - « publication incluse » au lieu de « publication ». **Il m'a reproché de ne pas avoir expliqué ce que ça implique** : il faut toujours expliquer ce qu'une offre engage concrètement.
+- **Bug corrigé : `Image.rotate(angle)` de PIL tourne dans le sens inverse des aiguilles d'une montre, `rotate()` de CSS dans le sens des aiguilles.** Le texte posé sur un papier tourné de −3° dans `pieces.py` doit avoir `rotate(3deg)` en CSS, sinon il « glisse » sur le papier.
+- Lignes du tableau :
+  - Rafraîchi : « 3 créations · livré en 72 h » ;
+  - NEUF : « 10 créations · livré en 48 h » / « soit 1 490 F la création » ;
+  - Flambant neuf : « 20 créations · livré en 24 h » / « publication incluse ».
