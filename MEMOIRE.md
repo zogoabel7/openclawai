@@ -347,3 +347,13 @@
   - Rafraîchi : « 3 créations · livré en 72 h » ;
   - NEUF : « 10 créations · livré en 48 h » / « soit 1 490 F la création » ;
   - Flambant neuf : « 20 créations · livré en 24 h » / « publication incluse ».
+
+### NEUF affiche 1 : v14 (08/12) → `livrables/NEUF_affiche1_v14.png`
+- Retours de l'utilisateur : l'œil doit circuler naturellement, et des éléments sortaient du cadre du papier.
+- Corrections :
+  - papier de la carte **droit** (angle 0, échelle 1,08) et texte droit ;
+  - noms alignés à gauche, prix alignés à droite sur une même colonne ;
+  - filets fins entre les offres ;
+  - bandeau NEUF qui déborde de 14 px des deux côtés mais reste dans le papier ;
+  - tout le texte se trouve dans la zone sûre du papier.
+- Règle : **un tableau de prix sur papier déchiré doit rester droit et aligné.** L'inclinaison casse la lecture, et le texte ne doit jamais toucher les bords déchirés (prévoir 20 px de marge).
