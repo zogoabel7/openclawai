@@ -19,8 +19,10 @@ fib[...,1]=np.minimum(fib[...,1],np.maximum(fib[...,0],fib[...,2]))
 # cheap content without extra crease
 c=Image.open('cheap_full.png').convert('RGB').resize((540,675)).resize((W,H))
 bb=io.BytesIO();c.save(bb,'JPEG',quality=22);c=Image.open(bb).convert('RGB')
-c=ImageEnhance.Color(c).enhance(.85)
-cheap=np.asarray(c).astype(float)*0.88+np.array([238,226,200])*0.12
+import os
+FADE=float(os.environ.get('FADE','0.12'));SAT=float(os.environ.get('SAT','0.85'))
+c=ImageEnhance.Color(c).enhance(SAT)
+cheap=np.asarray(c).astype(float)*(1-FADE)+np.array([238,226,200])*FADE
 cream=np.zeros((H,W,3))+np.array([243,237,226])
 black=np.zeros((H,W,3))+np.array([22,20,18])
 def piece(label,scale,ang,cx,cy,fill):

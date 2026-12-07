@@ -259,3 +259,19 @@
   - carte : « TOUT ÇA, SANS ENGAGEMENT » / « 6 visuels à l'unité : ~~41 400 F~~ » (6 × 6 900 F, le repère à l'unité) / 14 900 F/mois en 94 px / l'échelle des prix.
 - Règle : **la valeur doit être visuellement plus grosse que le prix.**
 - À faire confirmer : que le prix à l'unité de 6 900 F est bien réel, sinon retirer le prix barré.
+
+### NEUF affiche 1 : v7 (07/12) → `livrables/NEUF_affiche1_v7.png`
+- Retour de l'utilisateur sur la v6 :
+  - « **Ça crie, ça fait pas marque haut de gamme** » ;
+  - il n'aime pas l'accroche du haut (« Je refais tes visuels ratés… ») ;
+  - la barre du typologo traversait les cheveux au lieu de passer **derrière**.
+- Leçons haut de gamme :
+  - **pas d'Anton ni de condensé ultra-gras**, rester sur les polices de la marque en graisses mesurées : Unbounded 500/700, Fraunces italique 400, Jost 400/500 ;
+  - pas de rouge vif ni de prix barré rouge ;
+  - des filets de 1 px, du vide, et des éléments « avant » délavés (FADE 0.3, SAT 0.6 dans `pieces.py`).
+- Changements :
+  - accroche supprimée ;
+  - barre noire placée sous `model.png` ;
+  - grille en Unbounded 500, 68 px ;
+  - carte : « L'OFFRE NEUF · SANS ENGAGEMENT » / 14 900 F en Unbounded 700, 72 px / « soit 1 490 F la création. » (14 900 F ÷ 10 créations, un calcul vrai qui remplace le prix barré) / l'échelle des prix sur deux lignes ;
+  - un lambeau retiré et tampon AVANT discret.
