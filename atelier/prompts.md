@@ -1,0 +1,54 @@
+# Prompts qui ont fonctionné
+
+Principe : **aucun texte dans l'image** (sauf exception), un style photo réel, une palette 60/30/10 avec codes hex, et des zones réservées au texte décrites explicitement. Tout le texte est ensuite posé en code.
+
+## Carelle Restaurant : version 2, validée (générée par l'utilisateur dans ChatGPT, 9:16)
+```
+Vertical 9:16 food photograph (1080x1920 portrait), NO TEXT, NO LETTERS, NO LOGOS anywhere in the image. Editorial restaurant campaign photography, like a premium food magazine cover. Real photo, shot on a 50mm lens at f/2.2, shallow depth of field, subtle film grain, slightly desaturated natural colors. Not CGI, not plastic, not glossy.
+
+LIGHT: moody chiaroscuro. A single warm soft light from the upper left, like late-evening window light. Deep shadows on the right side, the background falls off into near-black warm brown. Backlit steam rising from the hero dish.
+
+COMPOSITION: close and generous, one clear hero.
+- HERO, large, filling the middle and lower-middle of the frame, seen from a 45-degree angle: a handmade white ceramic plate with a rough edge of Cameroonian "taro sauce jaune". Smooth pounded taro shaped as a ring, filled with glossy bright yellow palm-oil sauce. Tender braised beef pieces and dark green sautéed vegetables beside it. Realistic textures, small drips of sauce on the plate rim.
+- A Black woman's hand with a mustard-yellow sleeve is placing the plate on the table, entering from the right (natural skin, real hand, five fingers).
+- Background, out of focus: a golden roasted chicken on the left and a grilled whole fish on the right, both heavily blurred and partially cut by the frame.
+- Foreground, out of focus and cropped by the bottom edge: a few slices of fried ripe plantain and a red chili pepper.
+- Far background right, very blurred and dark: a red beer crate with brown bottles, no labels visible.
+- Props: dark worn wooden table, a folded piece of African wax-print fabric (burgundy and mustard pattern) as a napkin under the plate, a wooden spoon.
+
+COLOR (strict 60/30/10): 60% deep dark burgundy and warm brown shadows (#1e0a08 to #4a1410), 30% warm cream and natural food tones, 10% mustard yellow (#e8b23a) from the sauce, the sleeve and the wax print. The tablecloth/background must NOT be bright red.
+
+SPACE FOR TEXT: keep the top 40% of the image as calm, dark, softly lit background (blurred wall and dark wood) with no objects except the very top edge of the hero plate's steam. Keep the bottom 15% darker and uncluttered.
+```
+La version 1 de ce prompt, avec le texte écrit par l'IA, a été rejetée : tout rouge, effet buffet, lumière plate, texte simplement posé.
+
+## Bidi-Bidi recrutement (ElevenLabs gpt-image-2, 4:5, 1K, ≈248 crédits)
+```
+Vertical 4:5 photograph, NO TEXT, NO LETTERS, NO LOGOS anywhere in the image. Editorial lifestyle photography for a restaurant recruitment campaign, like a premium hospitality brand. Real photo, shot on a 50mm lens at f/2, shallow depth of field, subtle film grain, natural skin tones. Not CGI, not plastic.
+
+SUBJECT: a young Black Cameroonian woman in her early twenties, natural hair tied back, warm genuine confident smile, looking straight at the camera. She wears a plain black t-shirt and a plain black apron with no print. She stands slightly turned, holding a round wooden serving tray with two plates of food (golden fries, grilled chicken, rice) at chest level. She is placed in the RIGHT half of the frame, visible from head to waist, her head at about 35% from the top.
+
+SETTING: a cozy modern restaurant at evening, behind her heavily blurred: warm wooden shelves, a bar counter, and orange pendant lamps creating soft orange bokeh. Warm key light from the left on her face, gentle rim light on her shoulder.
+
+COLOR (strict 60/30/10): 60% deep warm black and dark charcoal brown (#0f0b09 to #2a1d16), 30% warm cream, skin and wood tones, 10% vivid orange (#f47a1f) only from the lamps and small touches.
+
+SPACE FOR TEXT: keep the LEFT 50% of the image calm, dark and softly blurred (no objects, no people) from top to bottom. Keep the top 12% and the bottom 22% darker and uncluttered.
+```
+
+## Arrdee Streaming (ElevenLabs gpt-image-2, 9:16, 2K, ≈267 crédits) : exception, texte écrit par l'IA
+Le premier essai, avec « NETFLIX » et « prime video » dans le prompt, a été **bloqué par le filtre** : les logos ont été ajoutés ensuite en code.
+```
+Premium vertical 9:16 social media story advertisement for a home movie streaming offer, designed by a senior art director in Photoshop: soft, elegant, editorial, like a high-end brand campaign. NOT a busy market flyer, NOT a web page: no UI cards, no glowing effects, no gradient gold text, no icon rows.
+
+SCENE (real photograph look, shot on a 50mm lens, shallow depth of field, subtle film grain): a cozy living room on Christmas night, lit mostly by the warm glow of a TV screen. In the lower-middle of the frame, a young Black African woman in her twenties, natural hair, wrapped in a soft cream knitted plaid on a sofa, holding a mug, smiling softly and relaxed, looking toward the TV which is on the right side of the frame. Behind her, out of focus, a Christmas tree with warm golden fairy-light bokeh. The TV on the right shows a generic movie catalog interface: rows of colorful blurred film thumbnails on a dark background, with an empty dark rectangular banner area at the top of the screen (no text, no logos on the TV at all).
+
+COLOR: a single warm environment, deep burgundy and wine tones (#2a0a10 to #5a1420) dominating, warm cream skin and plaid highlights, small touches of soft gold from the lights. Gentle vignette.
+
+TYPOGRAPHY (sharp, perfectly spelled, verbatim, no other text anywhere):
+- Near the top, small, cream, widely letter-spaced elegant sans serif: "ARRDEE STREAMING".
+- Below it, the large title on two lines, set in the upper third of the image over the dark calm wall: first line "Ton Noël" in an elegant high-contrast serif italic, cream; second line "en mode cinéma" in the same serif, upright. The title partially passes BEHIND the woman's head or the tree for depth, but stays fully readable.
+- Right side, a single understated cream price label (simple rectangle, thin gold outline, no glow), integrated with a slight shadow as if printed: small text "OFFRE 3 MOIS", big text "2 500 FCFA", small text "par plateforme", and under it in small text "ou 1 000 FCFA / mois".
+- Lower area (keep the last 12% of the image empty of text): a slim cream line of text: "Commande sur WhatsApp · 691 825 047".
+
+Keep the top 10% of the image free of important elements. Overall feeling: calm, warm, premium, trustworthy, human.
+```

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fr;font-weight:600;src:url(../../tools/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Fr;font-weight:400;font-style:italic;src:url(../../tools/node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2)}
+@font-face{font-family:Fr;font-weight:600;font-style:italic;src:url(../../tools/node_modules/@fontsource/fraunces/files/fraunces-latin-600-italic.woff2)}
+@font-face{font-family:Jost;font-weight:400;src:url(../../tools/node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2)}
+@font-face{font-family:Jost;font-weight:500;src:url(../../tools/node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2)}
+@font-face{font-family:Jost;font-weight:600;src:url(../../tools/node_modules/@fontsource/jost/files/jost-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cr:#f4e7d2;--mu:#e8b23a}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:url(bg.png);font-family:Jost;color:var(--cr)}
+.top{position:absolute;inset:0 0 auto 0;height:640px;background:linear-gradient(180deg,rgba(20,8,6,.55),rgba(20,8,6,.25) 70%,rgba(20,8,6,0))}
+.bot{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(0deg,rgba(18,7,5,.96) 0%,rgba(18,7,5,.9) 38%,rgba(18,7,5,.55) 70%,rgba(18,7,5,0))}
+.eye{position:absolute;top:236px;width:100%;text-align:center;font-size:24px;font-weight:500;letter-spacing:12px;padding-left:12px}
+.eye i{display:inline-block;width:7px;height:7px;background:var(--mu);transform:rotate(45deg);margin:0 18px 5px}
+.title{position:absolute;top:268px;width:100%;text-align:center;font-family:Fr;font-weight:600;font-size:250px;letter-spacing:-6px;line-height:1;color:var(--cr);
+  text-shadow:0 10px 40px rgba(0,0,0,.45);font-variation-settings:"SOFT" 100}
+.steam{position:absolute;inset:0;background:url(steam.png);mix-blend-mode:screen}
+.tag{position:absolute;top:546px;width:100%;text-align:center;font-family:Fr;font-style:italic;font-weight:400;font-size:44px;color:var(--mu)}
+.beer{position:absolute;left:742px;top:600px;width:270px;padding:16px 10px 14px;background:#efe2c8;color:#3a120c;text-align:center;transform:rotate(-4deg);
+  box-shadow:0 14px 24px rgba(0,0,0,.55);outline:2px solid var(--mu);outline-offset:-9px}
+.beer small{display:block;font-size:17px;font-weight:600;letter-spacing:3px}
+.beer b{display:block;font-family:Fr;font-weight:600;font-size:46px;line-height:1.05;letter-spacing:-1px}
+.beer:before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:24px;background:#c9a15c}
+.menu{position:absolute;top:1508px;width:100%;text-align:center}
+.menu h4{font-size:20px;font-weight:600;letter-spacing:9px;color:var(--mu);margin-bottom:12px;padding-left:9px}
+.menu p{font-size:29px;line-height:1.5;color:var(--cr)}
+.menu p i{display:inline-block;width:6px;height:6px;background:var(--mu);border-radius:50%;margin:0 14px 6px;opacity:.9}
+.rule{position:absolute;top:1652px;left:390px;width:300px;height:1px;background:rgba(232,178,58,.5)}
+.ct{position:absolute;top:1680px;width:100%;text-align:center}
+.ct .ad{font-size:27px;letter-spacing:1px;opacity:.92}
+.ct .ph{margin-top:6px;font-family:Fr;font-weight:600;font-size:62px;letter-spacing:1px;display:flex;justify-content:center;align-items:center;gap:18px}
+.ct .ph svg{width:44px;height:44px}
+.beer b em{font-style:normal;font-family:Jost;font-weight:600;font-size:20px;letter-spacing:1px;margin-left:6px;vertical-align:middle}
+</style></head><body>
+<div class="top"></div><div class="bot"></div>
+<div class="eye">RESTAURANT</div>
+<div class="title">Carelle</div>
+<div class="steam"></div>
+<div class="tag">Le vrai goût du bonheur</div>
+<div class="beer"><small>CASIER DE BIÈRES</small><b>10 000<em>FCFA</em></b></div>
+<div class="menu"><h4>AU MENU</h4>
+<p>Taro sauce jaune<i></i>Bouillon patate de bœuf<i></i>Poulet rôti<br>Poisson à la poêle<i></i>Plantain vapeur &amp; riz<i></i>Frites &amp; plantain</p></div>
+<div class="rule"></div>
+<div class="ct"><div class="ad">Logbessou, derrière le campus D</div>
+<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#e8b23a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>693 71 80 52</div></div>
+</body></html>

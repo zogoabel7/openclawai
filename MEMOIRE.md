@@ -1,0 +1,176 @@
+# MÉMOIRE DU PROJET : atelier de visuels + marque NEUF
+
+> Mémoire vivante. À relire en début de session, à mettre à jour à chaque étape (décision, livrable, retour, leçon).
+> Dernière mise à jour : 2026-12-07
+
+---
+
+## 1. L'utilisateur et sa façon de travailler
+
+- Francophone, au Cameroun (Yaoundé et Douala). Il veut que je travaille comme **une équipe de designers, graphistes, motion designers et community managers**.
+- Son activité : il récupère des visuels faibles vus en statut ou sur Facebook, les **refait en mieux** et les propose aux propriétaires (démarchage). Il lance sa propre marque de service : **NEUF** (voir §5).
+- **Ses règles et préférences (à appliquer sans qu'il les répète)**
+  - « S'il y a des questions, pose-les plutôt que d'inventer des informations. »
+  - Règle **60/30/10** des couleurs.
+  - **Jamais de crédits ElevenLabs dépensés sans estimation ET accord explicite.** Il a été très fâché par une génération de 2 080 crédits lancée sans prévenir.
+  - Il déteste le **générique, le « typiquement IA », le template, le look interface web**. Il veut du « soft et professionnel », dans l'esprit de ses références.
+  - Il n'aime pas le **vouvoiement** dans les accroches et les appels à l'action, ni l'écriture inclusive avec points médians.
+  - Il veut des **formulations courtes qui disent tout**.
+  - Il apprécie le **roast** (critique notée sur 10) avant chaque refonte.
+  - Pour les commentaires de prospection : il aime les phrases **qui piquent**.
+  - Lisibilité **sur téléphone** avant tout. Exemple : des avant/après en paysage ont été jugés illisibles, il a fallu les refaire en vertical.
+
+## 2. Ce qui fait un 9/10 (leçons apprises de ses références et de ses retours)
+
+**Ce que ses références ont en commun :**
+- Une **vraie photo, de la matière** (papier, déchirure, journal, post-it, scotch), un **visage humain avec de l'attitude**.
+- Une **composition en couches** : le titre passe DERRIÈRE le sujet (une tête, une assiette, de la vapeur), des éléments se chevauchent.
+- La **couleur utilisée comme environnement**, pas comme des aplats d'interface. Une seule couleur d'accent, mais osée.
+- Des **polices de caractère** : condensées géantes, serif italique, script. La typo se mêle à l'image (coupée, découpée en tranches, glitch).
+- Les **infos en fragments** : micro-textes de 2 ou 3 mots dans les coins, façon magazine. Jamais de paragraphes.
+- Du **grain et de la texture**.
+
+**Ce qu'il a rejeté :**
+- Des cartes et pastilles d'interface, des dégradés dorés sur le texte, des rangées d'icônes, du « glow ».
+- Les concepts « objet mis en scène » trop sages : cadeau, musée, menu de restaurant.
+- Les affiches qui **crient** : prix barré, urgence, appel à l'action en plusieurs étapes.
+
+**Pour les commerces locaux :**
+- Les défauts typiques : trop de texte (contrat de travail), 4 slogans, mélange tu/vous, pack « coups de pinceau », clip-art, 40 % de la couleur d'accent, contact caché en bas.
+- Le détail (tâches, menu complet) va dans la **légende du post**, pas dans l'image.
+
+## 3. Méthode technique (ce qui marche)
+
+### 3.1 Le pipeline gagnant
+1. **Roast** du visuel d'origine, puis direction artistique et questions à l'utilisateur.
+2. **L'IA génère la scène SANS AUCUN TEXTE**, ni lettre, ni logo. Le prompt précise :
+   - le style photo réel (« 50mm, f/2, shallow depth of field, subtle film grain, not CGI ») ;
+   - la lumière (clair-obscur, une source chaude) ;
+   - un héros clair ;
+   - la palette 60/30/10 avec codes hex ;
+   - **les zones vides réservées au texte** (« keep the left 50% dark and calm », « top 40% calm », etc.).
+3. **Toute la typo, le logo, les prix et les numéros sont posés en HTML/CSS**, rendus en PNG avec Playwright via `atelier/render.js`. L'orthographe et les infos sont ainsi garanties.
+4. Les effets de profondeur se font en code. Exemple : la vapeur extraite de la photo et repassée devant le titre, avec `atelier/outils/vapeur_carelle.py`.
+5. **Vérification visuelle** du rendu (lecture du PNG), corrections, puis livraison et commit.
+
+**Les fichiers de l'atelier :**
+- Rendu : `node atelier/render.js page.html sortie.png LARGEUR HAUTEUR ECHELLE`
+- Polices : `atelier/setup.sh`, qui installe les paquets @fontsource avec npm `--ignore-scripts`.
+- Les gabarits HTML de chaque projet sont dans `atelier/projets/<projet>/`. Les polices sont référencées en `../../tools/node_modules/@fontsource/...`.
+- Polices utiles :
+  - Fraunces : serif chaleureuse, italique superbe ;
+  - Unbounded : titres larges et modernes ;
+  - Jost : texte courant ;
+  - Barlow Condensed : condensée ;
+  - Anton, Bagel Fat One, Righteous, MS Madi (script) ;
+  - Archivo Black, Oswald, Great Vibes, DM Serif Display, Syne, etc.
+
+### 3.2 ElevenLabs (génération d'images)
+- **Modèle : `gpt-image-2`.** Les paramètres `aspect_ratio` (9:16, 4:5…), `resolution` (1K/2K) et `quality` (medium) se règlent par `creative_add_flow_node` ou `creative_update_node`. Sans ça, l'image sort en 16:9 par défaut.
+- Flow utilisé : `UPAxz2yNM2urQUCbpMi2`. Toujours faire **`estimate_only` d'abord**, puis `generations_count: 1`.
+- **Coûts observés :**
+
+| Format | Coût |
+|---|---|
+| 9:16, 2K, medium | ≈ 267 crédits |
+| 4:5, 1K, medium | ≈ 248 crédits (image de 832×1040) |
+| 4:5, 2K, medium | ≈ 457 crédits |
+| 4:5, 2K, high | ≈ 2 079 crédits (à éviter) |
+
+- **Limites :**
+  - Forfait gratuit à 10 000 crédits par mois, avec une **limite quotidienne d'images** (erreur 429 `free_tier_image_limit_reached`). Une génération refusée n'est pas facturée.
+  - **Filtre de conditions d'utilisation** : les marques déposées (logos Netflix, Prime Video…) dans le prompt font bloquer la génération. Il faut générer sans marque, puis ajouter les logos en code.
+- **Solde au 2026-12-07 : environ 4 640 crédits.**
+- Le téléchargement des images passe par `elevenlabsusercontent.com`, autorisé dans l'environnement cloud « openclawai ».
+- **Alternative gratuite** : l'utilisateur peut générer lui-même dans ChatGPT avec mes prompts (`atelier/prompts.md`), quand ChatGPT n'est pas limité.
+
+### 3.3 Retouches d'image IA (projet ZERO2APP)
+- Remplacer un texte sur une image IA : synthétiser un grain identique au reste de l'image (base médiane, plus des points prélevés sur la vraie texture, bords adoucis), puis superposer le texte en HTML.
+- Détourage : modèle ISNet (onnx) avec onnxruntime en Python. Entrée en carré complété de blanc, valeurs divisées par 255, seuil clip((m−0,08)/0,45).
+- Vérifier un QR code avec zxing-cpp (OpenCV ne le décodait pas).
+
+## 4. Historique des projets et état
+
+| Projet | Statut | Fichiers |
+|---|---|---|
+| **CFP NO LIMIT** « Cours du soir » | Livré : v1 et version Noël (bonnet corrigé) | `livrables/CFP_*`, `atelier/projets/cfp/` |
+| **ZERO2APP** (formation IA → apps, lancement sans date, 3 **VOLUMES**) | Livré : affiche v4 4:5, QR vérifié, appel à l'action « COMMENTE « APP » » | `livrables/Zero2App_affiche_v4_4x5.png`, `atelier/projets/zero2app/` |
+| **Arrdee Streaming** (story de Noël) | Livré : v2 | `livrables/Arrdee_Streaming_Noel_story_v2.png`, `atelier/projets/arrdee/` |
+| **Carelle Restaurant** (story) | Livré | `livrables/Carelle_Restaurant_story.png`, `atelier/projets/carelle/` |
+| **Bidi-Bidi** (recrutement, 4:5) | Livré, avec légende Facebook rédigée | `livrables/Bidi-Bidi_recrutement_4x5.png`, `atelier/projets/bidi/` |
+| **Avant/après** de démarchage (×3) | Livré en paysage et en version téléphone | `avant-apres/`, `atelier/projets/avant-apres/` |
+
+**Détails par projet :**
+
+- **ZERO2APP**
+  - **Question restée ouverte** : passer « Créez vos apps avec l'IA » et « Scannez pour rejoindre » au tutoiement. Ne rien faire sans sa réponse.
+- **Arrdee Streaming**
+  - Les infos : 1 mois = 1 000 F par plateforme, 3 mois = 2 500 F pour UNE plateforme, WhatsApp 691 825 047, « Accès rapide · Sans engagement ».
+  - Le visuel : salon de Noël, une femme dans un plaid, une télé avec les logos ajoutés en code.
+  - **Reste à faire si le client accepte** : remonter la ligne WhatsApp, trop basse (zone de la barre « Répondre »).
+- **Carelle Restaurant**
+  - Les infos : Logbessou, derrière le campus D, 693 71 80 52, casier de bières à 10 000 F, 6 plats.
+  - Le visuel : une photo générée par l'utilisateur dans ChatGPT (taro sauce jaune en héros, une main en manche moutarde, pagne wax). Le titre « Carelle » est en Fraunces, avec la vapeur repassée devant.
+- **Bidi-Bidi**
+  - Les infos : Aide-restauration, Yaoundé Nyom (dispensaire Messassi, deux boutiques derrière l'université IUSTY), 680 84 29 16 et 691 64 51 17, @bidi-bidi.restaurant.
+  - Le visuel : une photo ElevenLabs (serveuse souriante, plateau, fond sombre). Le logo cloche est redessiné en SVG (`atelier/projets/bidi/logo.html`). Titre « Rejoins l'équipe. ».
+- **Commentaire de prospection retenu** pour Bidi-Bidi : *« Le ventre d'abord, d'accord ! Mais l'œil mange en premier… et là, il est resté sur sa faim 😉 »*. Suite possible : *« Petite proposition de refonte 👇 Le chef, c'est vous. L'assiette, je m'en occupe 📩 »*.
+- **Conseils de démarchage** : n'envoyer que l'avant/après, jamais la HD avant accord. Flouter les numéros ou demander l'accord avant de publier en public.
+
+## 5. La marque NEUF (son service)
+
+- **Nom : NEUF.** Double sens : 9/10, la note visée, et « remis à neuf », la refonte.
+- **Slogan** : *« Ta marque, version 9/10. »* Variante : *« On remet ta marque à neuf. »*
+- **Logo retenu : piste 01 « La coupe »**
+  - « NEUF » en Unbounded 800. Une barre **bleu Klein** coupe le mot en diagonale entre E et U : « NE » pâle comme un avant (#cfc6b6 sur fond crème, #4a4540 sur fond noir), « UF » net comme un après.
+  - Avatar : le « N » coupé de la même façon.
+  - Fichiers : `NEUF/` (fond crème, fond noir, transparent, avatar WhatsApp 2048). Sources : `atelier/projets/neuf/`.
+  - Les pistes 02 (sceau « 9/10 ») et 03 (« neuf/ » éditorial) n'ont pas été retenues. Le sceau 9/10 reste possible comme élément secondaire.
+- **Couleurs (60/30/10)** : crème papier **#F3EDE2** à 60 %, encre noire **#141210** à 30 %, bleu Klein **#2B3BFF** à 10 %.
+- **Polices** : Unbounded (titres, chiffres), Fraunces italique (mots qui touchent), Jost (texte).
+- **Ton** : tutoiement, phrases courtes, un peu piquant.
+- **Contact : WhatsApp 682 61 12 16** (son numéro actuel, pour commencer). Pas encore d'Instagram, Facebook ou TikTok.
+  - Conseils donnés : passer sur WhatsApp Business (catalogue, message d'accueil, réponses rapides, étiquettes), envisager une deuxième puce, créer plus tard un Instagram « vitrine ».
+  - Le vrai moteur, c'est la prospection directe (refonte, avant/après, commentaire, DM).
+
+### 5.1 Les offres (validées implicitement, à reconfirmer si doute)
+
+| Offre | Contenu | Prix par mois |
+|---|---|---|
+| **Rafraîchi** (leurre) | 3 visuels, 72 h | **9 900 F** |
+| ⭐ **Neuf** (l'offre généreuse) | 6 visuels + 4 stories, logo redessiné offert, textes des posts rédigés, 48 h, sans engagement | **14 900 F** |
+| **Flambant neuf** (ancre) | 12 visuels + 8 stories, 24 h, publication et réponses aux commentaires | **39 900 F** |
+
+- **Repère à l'unité : 6 900 F le visuel.**
+- Prix non arrondis, en « 900 », pour donner l'impression d'une remise.
+- Mécanismes de conversion : 1er mois sans engagement, satisfait ou refait, places limitées, visuel à l'unité déduit si le client passe à « Neuf » sous 7 jours. Ces deux derniers points se disent à l'oral, pas sur l'affiche.
+- **Offre de Noël et fin d'année** (proposée : « Neuf » à 11 900 F le premier mois, avec un visuel de Noël offert) : **REPORTÉE**, ce sera pour plus tard.
+
+**Repères de prix du marché (recherche du 2026-12-07) :**
+- affiche à 3 500–5 500 F dans les groupes Facebook ;
+- « flyers illimités pendant 1 mois » à 25 000 F ;
+- community manager freelance à 50 000–120 000 F par mois ;
+- agences à 250 000–700 000 F par mois, avec 12 mois d'engagement.
+
+### 5.2 La série d'affiches de l'offre NEUF (EN COURS)
+
+- Format **4:5** (1080×1350), qui sert aussi pour WhatsApp. Budget : **2 000 crédits maximum** par affiche.
+- **Contenu à placer en fragments, sans remplir et sans démarche à faire :**
+  - le titre *« Ta marque, version 9/10. »* ;
+  - les fragments : `6 VISUELS + 4 STORIES / MOIS` · `LOGO REDESSINÉ OFFERT` · `TEXTES INCLUS` · `LIVRÉ EN 48 H` · `SANS ENGAGEMENT` ;
+  - le prix en un seul élément fort : **14 900 F / mois** ;
+  - en micro-texte : `Aussi : Rafraîchi 9 900 F · Flambant neuf 39 900 F` ;
+  - le contact : logo WhatsApp + **682 61 12 16**, sans « écris NEUF » ni étapes.
+- **Les trois concepts, à faire tous, un par jour, chacun portant de nouvelles infos :**
+  1. **« La déchirure »** (ref : poster jaune « DIFFERENTENT by design », avec papier déchiré et journal). Un portrait de mode d'une personne camerounaise qui regarde l'objectif, déchiré en diagonale comme la barre du logo : d'un côté un vieux flyer criard qui recouvre le visage (l'avant), de l'autre la vraie photo éditoriale (l'après). Bords de déchirure bleu Klein, « NEUF » géant. **À faire aujourd'hui (2026-12-07).**
+  2. **« La coupe »** (ref : poster « фотовыставка » avec lettres découpées en tranches). Un panneau crème avec texte vertical et colonne de micro-infos. Les lettres N-E-U-F découpées en tranches passent par-dessus le visage. La moitié du visage en noir et blanc terne (avant), l'autre en couleur (après). Le prix en étiquette avec code-barres.
+  3. **« Le collage »** (ref : « SMOB »). Un portrait reconstitué en tirages découpés et scotchés, des post-it bleu Klein écrits à la main pour les infos, le prix sur une étiquette.
+- Il reste à **demander le genre du personnage** (homme ou femme) s'il ne l'a pas précisé.
+
+## 6. Tâches ouvertes (à jour)
+- [ ] Affiche NEUF concept 1 « La déchirure » : estimer, demander l'accord, générer en 1K, puis en 2K si validé, puis composer en code.
+- [ ] Affiches NEUF concepts 2 et 3 (les jours suivants).
+- [ ] Offre de Noël NEUF (plus tard).
+- [ ] ZERO2APP : tutoiement de 2 lignes (attend sa réponse).
+- [ ] Arrdee : remonter la ligne WhatsApp si le client accepte.
+- [ ] Proposé, pas encore demandé : un kit de test (avant/après publics avec sceau et numéros floutés, messages types, tableau de suivi des prospects).
