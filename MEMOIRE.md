@@ -166,6 +166,11 @@
   2. **« La coupe »** (ref : poster « фотовыставка » avec lettres découpées en tranches). Un panneau crème avec texte vertical et colonne de micro-infos. Les lettres N-E-U-F découpées en tranches passent par-dessus le visage. La moitié du visage en noir et blanc terne (avant), l'autre en couleur (après). Le prix en étiquette avec code-barres.
   3. **« Le collage »** (ref : « SMOB »). Un portrait reconstitué en tirages découpés et scotchés, des post-it bleu Klein écrits à la main pour les infos, le prix sur une étiquette.
 - Il reste à **demander le genre du personnage** (homme ou femme) s'il ne l'a pas précisé.
+- **Essai 1 du concept 1 (2026-12-07, 248 crédits) : REJETÉ.** Photo : `atelier/projets/neuf-affiche1/essai1_photo.png`. Ce que l'utilisateur voulait vraiment :
+  1. D'un côté de la déchirure, **une affiche faible et froissée** ; de l'autre, **LA MÊME affiche retravaillée** (pro). C'est une affiche contre une affiche, pas un visage couvert de formes abstraites.
+  2. **De vrais effets de profondeur** : couches de papier, rabat déchiré qui se soulève avec une ombre portée, sujet qui déborde du cadre et passe devant le titre, titre derrière la tête.
+  3. **Un mannequin qui exprime quelque chose**, comme la ref 1 : pose dynamique, mains en action (lunettes baissées), stylisme fort (accessoires, tenue en papier ou journal), attitude, expression. Mon essai était un portrait figé, façon photo d'identité, épaules nues : rien à voir.
+  - Ce qui a marché techniquement : « NEUF » en Unbounded 800 de 318 px derrière l'afro, avec un masque par distance à la couleur du fond crème (l'outil de détourage ISNet ratait l'afro), plus la déchirure bleue ajoutée au masque.
 
 ## 6. Tâches ouvertes (à jour)
 - [ ] Affiche NEUF concept 1 « La déchirure » : estimer, demander l'accord, générer en 1K, puis en 2K si validé, puis composer en code.
