@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fr;font-weight:400;font-style:italic;src:url(../../../tools/node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2)}
+@font-face{font-family:U;font-weight:300;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-300-normal.woff2)}
+@font-face{font-family:U;font-weight:500;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-500-normal.woff2)}
+@font-face{font-family:U;font-weight:600;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-600-normal.woff2)}
+@font-face{font-family:U;font-weight:700;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2)}
+@font-face{font-family:U;font-weight:800;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:J;font-weight:400;src:url(../../../tools/node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2)}
+@font-face{font-family:J;font-weight:500;src:url(../../../tools/node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cr:#F3EDE2;--ink:#161412;--kb:#2B3BFF}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#1f2ee0}
+.L{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.t{position:absolute;left:6px;top:10px;width:1000px;text-align:center;font-family:U;font-weight:800;font-size:290px;letter-spacing:-10px;line-height:1;white-space:nowrap}
+.ne{color:#8f97f0;clip-path:polygon(0 0,601px 0,186px 1350px,0 1350px)}
+.uf{color:var(--cr);clip-path:polygon(601px 0,1080px 0,1080px 1350px,186px 1350px);text-shadow:0 18px 40px rgba(0,0,40,.4)}
+.grid{position:absolute;left:40px;top:440px;width:326px;color:var(--cr)}
+.prom{position:absolute;left:44px;top:284px;font-family:Fr;font-style:italic;font-weight:400;font-size:40px;line-height:1.12;color:var(--cr)}
+.prom span{display:block;font-size:34px;margin-top:4px}
+.prom b{font-weight:400;font-family:U;font-style:normal;font-weight:700;font-size:33px;letter-spacing:-1px;display:block;margin-top:6px}
+.grid small{display:block;font-family:J;font-weight:500;font-size:27px;letter-spacing:3px;margin-bottom:10px}
+.cells{display:grid;grid-template-columns:146px 186px;border-top:1px solid rgba(243,237,226,.5)}
+.cell{padding:8px 0 10px;border-bottom:1px solid rgba(243,237,226,.5)}.cell:nth-child(odd){border-right:1px solid rgba(243,237,226,.5)}.cell:nth-child(even){padding-left:14px}
+.cell b{display:block;font-family:U;font-weight:500;font-size:54px;line-height:1;letter-spacing:-2px;white-space:nowrap}
+.cell span{display:block;font-family:Fr;font-style:italic;font-weight:400;font-size:32px;line-height:1;margin-top:4px}
+.card{position:absolute;left:38px;top:976px;width:484px;transform:none;color:var(--ink)}
+.card small{display:block;font-family:J;font-weight:500;font-size:27px;letter-spacing:1.2px;white-space:nowrap;margin:0 0 4px 12px;color:var(--kb)}
+.card .p{font-family:U;font-weight:700;font-size:72px;letter-spacing:-3px;line-height:1.1;white-space:nowrap}
+.card .p i{font-family:Fr;font-style:italic;font-weight:400;font-size:34px;letter-spacing:0;margin-left:8px}
+.card .s{font-family:Fr;font-style:italic;font-size:30px;margin-top:0}
+.of{padding:12px 0 13px;border-bottom:1.5px solid rgba(22,20,18,.3)}
+.of .r{display:flex;justify-content:space-between;font-family:U;font-weight:600;font-size:26px;letter-spacing:-1px;line-height:1.05;white-space:nowrap;gap:10px}
+.of .r i{font-family:Fr;font-style:italic;font-weight:400;font-size:25px;letter-spacing:0;margin-left:3px}
+.of .a{font-family:J;font-weight:500;font-size:27px;line-height:1.02;opacity:.85}
+.nf{background:var(--kb);color:var(--cr);margin:0 -14px;padding:12px 14px 13px;border-bottom:none;box-shadow:0 6px 14px rgba(0,0,40,.3)}
+.nf .a{opacity:1}
+.nf .u{font-family:Fr;font-style:italic;font-size:28px;line-height:1.05}
+.card .tb{display:grid;grid-template-columns:1fr auto;column-gap:12px;width:466px;align-items:baseline;margin-top:10px;padding-top:8px;border-top:1px solid rgba(22,20,18,.35);font-family:J;font-weight:500;font-size:27px;line-height:1.25;opacity:.9}
+.card .tb b{font-family:U;font-weight:500;font-size:24px;letter-spacing:-.5px;text-align:right;line-height:1.25;white-space:nowrap}
+.card .s2{font-family:J;font-weight:500;font-size:28px;margin-top:6px}
+.card .lad{font-family:J;font-weight:400;font-size:27px;line-height:1.15;margin-top:6px;opacity:.85}
+.wa{position:absolute;left:44px;top:1294px;transform:rotate(-2deg);transform-origin:left top;color:var(--cr);display:flex;align-items:center;gap:14px;white-space:nowrap}
+.wa .l{font-family:J;font-weight:500;font-size:27px;letter-spacing:1px;line-height:1}
+.wa .n{font-family:U;font-weight:500;font-size:40px;letter-spacing:-1px}
+.wa svg{width:40px;height:40px}
+.stamp{position:absolute;left:900px;top:990px;font-family:U;font-weight:700;font-size:30px;letter-spacing:8px;color:#a3142a;border:3px solid #a3142a;padding:5px 12px 3px 18px;transform:rotate(-86deg);opacity:.7;mix-blend-mode:multiply}
+.fly{position:absolute;left:742px;top:858px;width:330px;height:412px;transform:rotate(5deg);box-shadow:-10px 16px 22px rgba(0,0,30,.5)}
+.fly img{width:330px;height:412px;display:block}
+.tape{position:absolute;width:110px;height:36px;background:rgba(236,230,212,.82);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.tg{position:absolute;font-family:U;font-weight:700;font-size:28px;letter-spacing:5px;padding:9px 16px 7px 20px;background:var(--cr);color:var(--ink);box-shadow:0 6px 12px rgba(0,0,30,.35)}
+.av{left:-18px;bottom:28px;transform:rotate(-8deg);background:var(--ink);color:var(--cr)}
+.ap{left:792px;top:598px;transform:rotate(5deg);color:var(--kb)}
+.grain{position:absolute;inset:0;background:url(grain.png);mix-blend-mode:overlay;opacity:.3}
+</style></head><body>
+<img class="L" src="after.png">
+<div class="t ne">NEUF</div><div class="t uf">NEUF</div>
+<svg class="L" viewBox="0 0 1080 1350"><line x1="594" y1="18" x2="530" y2="240" stroke="#161412" stroke-width="22" stroke-linecap="round"/></svg>
+<img class="L" src="model.png">
+<div class="prom">Ton affiche fait amateur ?<br><b>Je la rends pro.</b><span>Ou je t'en crée une.</span></div>
+<div class="grid"><small>L'OFFRE NEUF</small><div class="cells">
+<div class="cell"><b>6</b><span>visuels<br>par mois</span></div><div class="cell"><b>4</b><span>stories<br>par mois</span></div>
+<div class="cell"><b>48h</b><span>livraison</span></div><div class="cell"><b>Sans</b><span>engagement</span></div></div></div>
+<div class="tg ap">APRÈS</div>
+<img class="L" src="card6_sh.png" style="opacity:.8"><img class="L" src="card6.png">
+<div class="card"><div class="of"><div class="r"><b>Rafraîchi</b><b>9 900 F<i>/mois</i></b></div><div class="a">3 créations · livré en 72 h</div></div>
+<div class="of nf"><div class="r"><b>NEUF</b><b>14 900 F<i>/mois</i></b></div><div class="a">10 créations · livré en 48 h</div><div class="u" style="display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap"><span>soit 1 490 F la création</span><b style="font-family:J;font-style:normal;font-weight:500;font-size:27px">+ logo offert</b></div></div>
+<div class="of" style="border-bottom:none"><div class="r"><b>Flambant neuf</b><b>39 900 F<i>/mois</i></b></div><div class="a">20 créations · livré en 24 h<br>publication incluse</div></div></div>
+<div class="wa"><svg viewBox="0 0 24 24" fill="#F3EDE2"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg><div class="l">ENVOIE TON AFFICHE<br>OU TON IDÉE</div><div class="n">682 61 12 16</div></div>
+<div class="fly"><img src="flyer.png"><div class="tape" style="left:-26px;top:-8px;transform:rotate(-38deg)"></div><div class="tape" style="right:-26px;top:-6px;transform:rotate(36deg)"></div><div class="tg av">AVANT</div></div>
+<div class="grain"></div>
+</body></html>

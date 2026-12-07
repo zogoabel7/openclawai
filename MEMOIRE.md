@@ -364,3 +364,7 @@
 - Règle : **garder une marge d'air autour du visage. Aucun bloc d'infos ne s'approche à moins de 30 px du menton ou de la bouche.**
 - v16 (08/12) → `livrables/NEUF_affiche1_v16.png` : la v15 était bonne (« le visage respire plus » était un compliment, ou une validation). Ajout de « + logo offert », aligné à droite dans le bandeau NEUF, sur la ligne « soit 1 490 F la création ».
 - v17 (08/12) → `livrables/NEUF_affiche1_v17.png` : offres plus espacées (padding de 9/10 px par ligne), interlignes resserrés à 1,02–1,05 pour compenser, texte de la carte à partir de y = 978. Tout reste dans le papier.
+- v18 (08/12) → `livrables/NEUF_affiche1_v18.png` :
+  - offres encore plus espacées (padding de 12/13 px) ;
+  - papier décalé vers la gauche (centre x 262, y 1142), qui peut remonter sans toucher le menton : Rafraîchi est bien dans le papier ;
+  - bande WhatsApp descendue (centre y 1344, texte à y 1294, interligne 1).
