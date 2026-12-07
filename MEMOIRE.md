@@ -357,3 +357,8 @@
   - bandeau NEUF qui déborde de 14 px des deux côtés mais reste dans le papier ;
   - tout le texte se trouve dans la zone sûre du papier.
 - Règle : **un tableau de prix sur papier déchiré doit rester droit et aligné.** L'inclinaison casse la lecture, et le texte ne doit jamais toucher les bords déchirés (prévoir 20 px de marge).
+
+### NEUF affiche 1 : v15 (08/12) → `livrables/NEUF_affiche1_v15.png`
+- Retour de l'utilisateur : « le visage respire plus ». La carte agrandie touchait le menton. Je l'ai compris comme « ne respire plus » : **à confirmer si l'utilisateur voulait au contraire faire un compliment.**
+- Correction : carte descendue (papier centré en y = 1158, texte à partir de y = 990), bande WhatsApp descendue (centre en y = 1338), espacements resserrés. Le menton et le collier sont dégagés.
+- Règle : **garder une marge d'air autour du visage. Aucun bloc d'infos ne s'approche à moins de 30 px du menton ou de la bouche.**
