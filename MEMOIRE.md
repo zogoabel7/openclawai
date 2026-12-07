@@ -185,3 +185,8 @@
 - [ ] ZERO2APP : tutoiement de 2 lignes (attend sa réponse).
 - [ ] Arrdee : remonter la ligne WhatsApp si le client accepte.
 - [ ] Proposé, pas encore demandé : un kit de test (avant/après publics avec sceau et numéros floutés, messages types, tableau de suivi des prospects).
+
+### NEUF affiche 1 : essai 3 (photo ChatGPT, 07/12)
+- L'utilisateur a généré la photo dans ChatGPT avec le prompt « blazer crème + bustier satin » (fichier `atelier/projets/neuf-affiche1/essai3_photo_chatgpt.png`). Il reste « sur sa faim » face à la réf 1.
+- Mon roast : 6,5/10. Photo propre et détourable, mais c'est un portrait catalogue : vue de face, de trop loin, lumière douce et lisse « IA », une seule main, une tenue d'influenceuse sans lien avec le concept, et un décolleté qui attire l'œil avant le regard.
+- Leçon : l'énergie de la réf vient de la **plongée** (appareil au-dessus, menton baissé, regard levé), du **flash direct et dur**, du **cadrage serré**, des **deux mains** qui encadrent le visage, d'une **matière liée au concept** (le bustier en papier journal) et d'une peau brillante très contrastée. La robe en papier venait de la réf : je l'avais mal formulée (papier crème uni au lieu de papier journal imprimé).
