@@ -329,3 +329,9 @@
   - fond dégradé avec rayons et paillettes ;
   - **image pixelisée (réduite puis agrandie sans lissage), JPEG qualité 18, papier froissé.**
 - Polices disponibles pour de l'« amateur » : Chango, Luckiest Guy, Bungee, Fredoka, Righteous, Great Vibes, plus Noto Color Emoji (police système).
+
+### NEUF affiche 1 : v12 (07/12) → `livrables/NEUF_affiche1_v12.png`
+- Retours de l'utilisateur :
+  - **le typologo perd son caractère si « NE » est trop visible** : on revient à « NE » en #8f97f0 sur le bleu, avec un vrai contraste avant/après. L'utilisateur préfère le caractère du logo à la lisibilité parfaite demandée par le relecteur ;
+  - ajouter le titre « L'OFFRE NEUF » au-dessus de la grille ;
+  - remettre « /mois » sur chaque prix du tableau. Lignes en `nowrap`, Unbounded 600 26 px, « /mois » en Fraunces italique 25 px.
