@@ -172,6 +172,12 @@
   3. **Un mannequin qui exprime quelque chose**, comme la ref 1 : pose dynamique, mains en action (lunettes baissées), stylisme fort (accessoires, tenue en papier ou journal), attitude, expression. Mon essai était un portrait figé, façon photo d'identité, épaules nues : rien à voir.
   - Ce qui a marché techniquement : « NEUF » en Unbounded 800 de 318 px derrière l'afro, avec un masque par distance à la couleur du fond crème (l'outil de détourage ISNet ratait l'afro), plus la déchirure bleue ajoutée au masque.
 
+- **Essai 2 (248 crédits) : retenu pour une v1** → `livrables/NEUF_affiche1_dechirure_v1.png`, sources dans `atelier/projets/neuf-affiche1/` (`affiche.html`, `bg2.png`, `fg2.png`).
+  - Le côté cheap est réussi (PROMO, -50 %, Nouvelle Collection) ; le mannequin a de l'attitude (lunettes crème baissées, chignon de tresses, haut en papier).
+  - Défauts de l'IA : la déchirure ne traverse pas le mannequin (la version cheap ne la montre pas), elle penche en « \ » au lieu de « / », la main ne sort pas de l'affiche, le rabat est discret.
+  - Règle de l'utilisateur : **aucune lettre de NEUF recouverte à plus de 30 %**. Mesuré au pixel avec `cov.js` (rendu lettre par lettre) : E 18 %, U 17,5 %. Réglage : Unbounded 800 à 262 px, left 100, top 14.
+  - **Attention** : une génération en 2K produit une NOUVELLE image, ce n'est pas un agrandissement.
+
 ## 6. Tâches ouvertes (à jour)
 - [ ] Affiche NEUF concept 1 « La déchirure » : estimer, demander l'accord, générer en 1K, puis en 2K si validé, puis composer en code.
 - [ ] Affiches NEUF concepts 2 et 3 (les jours suivants).
