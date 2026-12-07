@@ -22,6 +22,7 @@ bb=io.BytesIO();c.save(bb,'JPEG',quality=22);c=Image.open(bb).convert('RGB')
 c=ImageEnhance.Color(c).enhance(.85)
 cheap=np.asarray(c).astype(float)*0.88+np.array([238,226,200])*0.12
 cream=np.zeros((H,W,3))+np.array([243,237,226])
+black=np.zeros((H,W,3))+np.array([22,20,18])
 def piece(label,scale,ang,cx,cy,fill):
     ys,xs=np.where(lab==label);x0,x1,y0,y1=xs.min()-6,xs.max()+7,ys.min()-6,ys.max()+7
     sl=(slice(y0,y1),slice(x0,x1))
@@ -39,18 +40,13 @@ def piece(label,scale,ang,cx,cy,fill):
     sx0=max(0,-X);sy0=max(0,-Y);dx0=max(0,X);dy0=max(0,Y);dx1=min(W,X+w);dy1=min(H,Y+h)
     for i in range(6): lay[dy0:dy1,dx0:dx1,i]=out[i][sy0:sy0+(dy1-dy0),sx0:sx0+(dx1-dx0)]
     return lay,fill
-P=[ (1,0.85,-2,985,905,'cheap'),
-    (67,0.5,4,972,425,'cheap'),
-    (65,0.55,168,770,768,'cheap'),
-    (193,0.62,-7,860,1245,'cheap'),
-    (191,0.5,15,262,985,'cheap'),
-    (238,0.45,-25,92,1118,'cheap'),
-    (2,0.76,-3,300,1262,'cream')]
+import sys,json
+P=json.loads(sys.argv[1]);OUT=sys.argv[2]
 rgb=np.zeros((H,W,3));alpha=np.zeros((H,W));shadow=np.zeros((H,W))
 for args in P:
     lay,fill=piece(*args)
     a=np.clip(lay[...,3]/255,0,1);m=np.clip(lay[...,4]/255,0,1);sh=lay[...,5]/200
-    src=cheap if fill=='cheap' else cream
+    src={'cheap':cheap,'cream':cream,'black':black}[fill]
     col=src*sh[...,None]**1.1*m[...,None]+np.clip(lay[...,:3],0,255)*(1-m[...,None])
     # shadow of this piece onto everything below
     s=np.asarray(Image.fromarray((a*255).astype('uint8')).filter(ImageFilter.GaussianBlur(7)).transform((W,H),Image.AFFINE,(1,0,-7,0,1,-10))).astype(float)/255
@@ -58,7 +54,7 @@ for args in P:
     shadow=np.maximum(shadow,s)*(1-a)+0  # cleared under piece
     rgb=col*a[...,None]+rgb*(1-a[...,None]); alpha=a+alpha*(1-a)
 out=np.dstack([np.clip(rgb,0,255),alpha*255]).astype('uint8')
-Image.fromarray(out,'RGBA').save('pieces.png')
+Image.fromarray(out,'RGBA').save(OUT+'.png')
 sha=np.dstack([np.zeros((H,W,3)),np.clip(shadow*0.55,0,1)*255]).astype('uint8')
-Image.fromarray(sha,'RGBA').save('pshadow.png')
+Image.fromarray(sha,'RGBA').save(OUT+'_sh.png')
 print('ok')

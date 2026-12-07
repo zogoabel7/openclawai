@@ -226,3 +226,21 @@
   - une bande du même papier, remplie en crème, porte le numéro WhatsApp.
 - Liste d'offres numérotée 01 à 04 (style magazine) au lieu de tirets. Tampon AVANT vertical sur la bande de droite.
 - L'utilisateur a épuisé son quota ChatGPT du jour.
+
+### NEUF affiche 1 : v5 (07/12) → `livrables/NEUF_affiche1_v5.png`
+- Retour de l'utilisateur sur la v4 :
+  - les micro-textes du haut (« APRÈS », « Affiche N°01 », « Design de marque… ») sont inutiles : **pas de décoration textuelle sans fonction** ;
+  - le côté NEUF est générique, on ne comprend pas ce qui est vendu, il n'y a pas de direction artistique ;
+  - les offres sont illisibles.
+- Leçons :
+  - **Lisibilité mobile : l'affiche est vue à environ 1/3 de sa taille. Minimum 27 à 30 px pour le texte secondaire, 50 px et plus pour les infos clés.** 21 px, c'est illisible.
+  - **Le titre doit dire le service.** « Tes visuels ratés, / REMIS À NEUF » : le nom de la marque devient la fin de la phrase.
+  - La direction artistique vient d'objets physiques : l'offre sur une carte de papier crème déchirée (morceau de la planche) et le contact sur une bande noire déchirée, comme les bandes noires de la référence DIFFERENTENT.
+- Mise en page :
+  - accroche en Fraunces italique 48 px, puis « REMIS À NEUF » en Anton 185 px (left 60, top 95) derrière le chignon : S à 23 %, À à 24 % ;
+  - à gauche, la pile « CHAQUE MOIS / 6 VISUELS / + 4 STORIES / LOGO REDESSINÉ / LIVRÉ EN 48 H » en Anton 50 px ;
+  - sur la carte : 14 900 F en Anton 108 px, puis l'échelle des prix (Rafraîchi 9 900 F, Flambant neuf 39 900 F) ;
+  - sur la bande noire : « ENVOIE-MOI TON AFFICHE » et 682 61 12 16 en Anton 56 px ;
+  - lambeaux de l'ancienne affiche à droite et sur l'œil.
+- `pieces.py` prend maintenant une config JSON `[id_morceau, échelle, angle, cx, cy, "cheap"|"cream"|"black"]` et un nom de sortie. Un même morceau de la planche peut servir plusieurs fois.
+- `atelier/outils/couverture_lettres.js` mesure le recouvrement par lettre : mettre une classe `.cov` sur le titre et `.c` sur chaque lettre.
