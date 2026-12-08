@@ -596,3 +596,5 @@
 - Ce qui doit faire acheter : la qualité, le style, puis l'offre.
 - Direction retenue : **copier la référence de l'utilisateur**. Studio gris minimal, portant chromé, 4 maillots de dos qui flottent, ombre floue, micro-textes aux 4 coins et titre au centre. Le node ElevenLabs `iT9WOkzBCkcJK3rWyKdy` est prêt (248 crédits) mais PAS lancé : l'utilisateur veut d'abord un logo.
 - Logos v1 → `atelier/projets/kc-store/logos_v1.png` : 01 Le numéro (Graduate, typo varsity), 02 L'étiquette (étiquette de col tissée), 03 La griffe (Big Shoulders 900 + STORE vertical). En attente de la validation du partenaire.
+- **Logo validé par le partenaire : 03 La griffe** (KC en Big Shoulders 900 + STORE vertical, avec un filet).
+- **Numéro à mettre : 688 33 80 79** (remplace le 698184086).
