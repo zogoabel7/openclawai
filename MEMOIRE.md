@@ -243,7 +243,14 @@
   - micro-fragments : `Arrêt sur image — 1/25 s`, `Tu as 3 secondes.`, `Visuels & motion design` ;
   - CTA : **« Écris au 682 61 12 16 »**, son choix pour cette affiche ;
   - aucun prix.
-- La photo n'est pas encore générée (ChatGPT ou ElevenLabs, à décider).
+- **Photo essai 1** (`atelier/projets/neuf-marketing/essai1_chatgpt.png`, générée par l'utilisateur) : « pas trop convaincu ». Mon roast : 6/10.
+  - Points forts : le visage est net, les tresses font un bel arc.
+  - Points faibles :
+    - ça fait pub de shampoing ou d'école de danse, avec un sourire sage et sans attitude ;
+    - le flou ne dit pas « arrêt sur image » ;
+    - le sujet remplit tout le cadre, il n'y a pas de place pour l'accroche ;
+    - la tenue crème se confond avec le texte crème.
+- **Direction pour un 9/10** : une pose stroboscopique, avec plusieurs expositions nettes et translucides du même mouvement (comme les images clés d'une animation, en écho au UF du logo), un flash dur, de l'attitude, une tenue noire et un sujet plus petit, placé à droite.
 
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
