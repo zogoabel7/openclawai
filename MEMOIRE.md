@@ -216,16 +216,18 @@
 - Le motion design, c'est une **vidéo animée créée de zéro** : storyboard, scènes, typographie cinétique, formes, icônes, produit, logo animé, sound design.
 - **L'animation de flyer est réservée à l'offre leurre**, la plus bas de gamme.
 
-**Offres v2 PROPOSÉES (prix par vidéo, à valider) :**
+**Offres v3 (08/12) :**
+- **Validé par l'utilisateur** : la vedette à 19 900 F avec 1 jour de livraison en plus (6 jours), le leurre à 14 900 F, l'express à +30 %.
+- **Proposé par moi** : les noms, l'ancre, et les durées adaptées.
 
 | Offre | Contenu | Livraison | Prix | Prix par seconde |
 |---|---|---|---|---|
-| Leurre | flyer animé de 10 s, 1 format, 1 retouche | 72 h | 14 900 F | 1 490 F |
-| ⭐ Héros | motion design de 30 s créé de zéro : storyboard validé, scènes sur mesure, typographie animée, musique et sound design, logo animé, 2 formats (9:16 + 4:5), 2 retouches | 5 jours | 39 900 F | 1 330 F, moins cher que le leurre |
-| Ancre | vidéo explicative de 60 s : script écrit, voix off, sous-titres, 3 formats, 3 retouches | 7 jours | 99 900 F | |
+| **Frisson** (leurre) | ton flyer animé de 10 s, 1 format, 1 retouche | 72 h | 14 900 F | 1 490 F |
+| ⭐ **Séquence** (vedette) | motion design de 20 s créé de zéro : storyboard, scènes sur mesure, texte animé, musique et bruitages, logo animé, 2 formats, 2 retouches | 6 jours | 19 900 F | 995 F |
+| **Grand écran** (ancre) | 45 s : script écrit, voix off, sous-titres, 3 formats, 3 retouches | 8 jours | 49 900 F | 1 109 F |
 
-- Option express (délai divisé par deux) : +30 %.
-- À confirmer : outil et capacité, voix off (ElevenLabs = crédits), noms des offres.
+- Express : délai divisé par deux, +30 %. Validé.
+- Noms de rechange : Étincelle / Déclic / Plein cadre.
 - Ensuite viendront l'affiche marketing motion (SANS prix), puis l'affiche de présentation des offres motion.
 
 ## 6. Tâches ouvertes (à jour)
