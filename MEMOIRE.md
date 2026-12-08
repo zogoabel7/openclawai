@@ -327,6 +327,12 @@
       - Grand écran : « 45 s · script + voix off · sous-titres · 3 formats · livré en 8 j ».
     - **Grand écran** : les détails sont DANS le clip noir, agrandi sur 2 lignes. En dessous, on ne voyait pas ce qu'il incluait.
     - Les prix de Frisson et de Séquence sont alignés dans une même colonne, à droite de la tête de lecture.
+  - ❌ v3 jugée « désordonnée, confusion totale » : la timeline éclatée (clips, infos décalées, tête de lecture) mélangeait les offres.
+  - **v4** → `livrables/NEUF_offres_motion_timeline_v4.png` : un **tableau propre, une ligne par offre, la même structure partout**.
+    - Ligne 1 : nom (colonne de 230 px) | barre de durée à l'échelle (400 px = 45 s) avec « 10 s / 20 s / 45 s » | prix aligné à droite.
+    - Ligne 2 : ce qui est inclus (Jost 27), et pour Séquence seulement, « soit 995 F la seconde » à droite.
+    - Séquence dans un bandeau Klein. Filets fins entre les lignes. Plus de règle graduée ni de tête de lecture.
+  - Règle : **un tableau de prix = une ligne par offre, la même structure partout, lecture de gauche à droite, aucun élément qui en traverse un autre.**
 
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
