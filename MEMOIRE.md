@@ -573,3 +573,8 @@
   - descriptions passées à 29px ;
   - CTA « ENVOIE TON AFFICHE OU TON IDÉE » ;
   - barres de durée proportionnelles, avec 45 s = 300 px.
+- **v10 (2026-12-08) :**
+  - tableau remonté de 40 px et lignes aérées (padding 17/18) ;
+  - sauteur réduit à 0,94 autour du poing (505,240) pour libérer les baskets : `saut5.png` et `saut5_bras.png`, fond comblé avec un flou ;
+  - formats dits en usage et non en jargon : « pour ton statut », « pour statut + post », « pour statut, post et YouTube » (vertical, carré et paysage, ce n'est pas compris) ;
+  - descriptions sur une seule ligne, numéro plus loin du bord bas.
