@@ -551,3 +551,8 @@
 - 11–13 s la barre rejoint sa place dans le logo NEUF, lettres qui tombent, CTA WhatsApp 682 61 12 16 ; tout posé à 13 s, 2 s immobiles.
 - Technique : `render(t)` + frames.js à 120 i/s, flou de mouvement = moyenne de 2 sous-images (obturateur 180°), 30 i/s, ffmpeg. Source : `atelier/projets/neuf-motion/motion_15s_v2_build.py`. Livrable : `livrables/NEUF_motion_15s_v2.mp4` (sans son).
 - En attente : retour utilisateur ; son (ElevenLabs avec devis d'abord, ou CapCut).
+- **Retour v2 (2026-12-08) : rejetée.** « Encore trop simple » et « il faut regarder plusieurs fois pour comprendre ». Rappel : on vend la vidéo à plus de 900 F la seconde, donc la pub doit avoir ce niveau. Leçons :
+  - pas de typo plate façon HTML ;
+  - 6 scènes et 6 messages en 15 s, c'est trop ;
+  - les maquettes grises font wireframe ;
+  - il faut de la vraie matière et de la profondeur, un plan continu, et le montage calé sur le son.
