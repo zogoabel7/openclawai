@@ -605,3 +605,11 @@
   - logo griffe petit, puis « TON NOM. TON NUMÉRO. » (Archivo Black 66) et la ligne qualité ;
   - étiquette « 4e OFFERT » sur le 4e maillot ;
   - bas : 12 000 F floqué à ton nom | 688 33 80 79, la ligne 10 000 F sans flocage et 3 achetés = 4e offert, signature « VISUEL : NEUF ».
+- Roast indépendant de la v1 : 8,5/10. Infos confirmées par l'utilisateur : le 4e est offert **sans flocage**, la livraison est offerte **à Douala**, les 4 maillots de l'image **sont en stock**.
+- **v2** → `livrables/kc-store/KC-STORE_affiche_v2.png` :
+  - image `portant_v2.png` : descendue de 60 px, sol nettoyé, ombre douce qui fait flotter les maillots (silhouette écrasée et floutée) ;
+  - sous-titre « Respirants, légers, ils évacuent la sueur. » ;
+  - coin « LIVRAISON OFFERTE À DOUALA » ;
+  - étiquette agrandie, posée sur le bas du 4e maillot : « 4e OFFERT pour 3 achetés (sans flocage) » ;
+  - ligne centrale du bas supprimée, « 10 000 F sans flocage » passé sous le prix ;
+  - icône WhatsApp devant le numéro.
