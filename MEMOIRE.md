@@ -265,6 +265,12 @@
     - échos du F limités à la zone après le F ;
     - « Tu as 3 secondes. » retiré (l'utilisateur ne l'aime pas) ; le minutage repasse à gauche.
   - v4 (`livrables/NEUF_marketing_motion_v4.png`) : barre du logo refaite **fidèle au logo officiel** (l'utilisateur a renvoyé `NEUF_logo_fond_creme`). Elle dépasse au-dessus des lettres (jusqu'au bord) et descend loin sous la ligne de base, avec un **bout arrondi en bas** et un bout droit en haut. Elle suit exactement la ligne de coupe NE/UF (pente 0,307). Épaisseur d'environ 11 % de la hauteur des capitales.
+  - **Correction de l'utilisateur (« garde la cohérence du logo »)** : en v4, le U couvrait la barre et la barre n'était pas à l'échelle. **Règle : le typologo sur affiche = la géométrie EXACTE du logo officiel**, mise à l'échelle avec `atelier/outils/typologo_neuf.py` :
+    - SVG officiel : Unbounded 800, 190, sans approche négative ;
+    - coupe (478,0)→(412,300) ;
+    - barre (490,−10)→(400,310), épaisseur 16, bouts ronds, **PAR-DESSUS les lettres** ;
+    - sur fond bleu : NE #8f97f0, UF crème, barre encre.
+  - Versions mises à jour : affiche marketing **v5** (`livrables/NEUF_marketing_motion_v5.png`) et affiche 1 **v19** (`livrables/NEUF_affiche1_v19.png`, = v18 validée + logo officiel ; la barre passe derrière le chignon).
   - Leçon : **ne jamais redimensionner le typologo sans recalculer la barre et les clip-path** (ils sont en px absolus).
   - Piste suivante : une **vraie version vidéo** animée en code (HTML + Playwright + ffmpeg, 0 crédit).
 - **Direction pour un 9/10** : une pose stroboscopique, avec plusieurs expositions nettes et translucides du même mouvement (comme les images clés d'une animation, en écho au UF du logo), un flash dur, de l'attitude, une tenue noire et un sujet plus petit, placé à droite.
