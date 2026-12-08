@@ -578,3 +578,21 @@
   - sauteur réduit à 0,94 autour du poing (505,240) pour libérer les baskets : `saut5.png` et `saut5_bras.png`, fond comblé avec un flou ;
   - formats dits en usage et non en jargon : « pour ton statut », « pour statut + post », « pour statut, post et YouTube » (vertical, carré et paysage, ce n'est pas compris) ;
   - descriptions sur une seule ligne, numéro plus loin du bord bas.
+
+## 6. Partenaire KC-STORE (2026-12-08)
+- Vendeur de maillots de foot, partenaire de com : il publie et mentionne que l'affiche est réalisée par NEUF.
+- Infos (données par lui) :
+  - pas de logo ;
+  - couleurs sobres, noir et blanc ;
+  - 10 000 F le maillot, livraison offerte ; 12 000 F avec flocage, livraison offerte ;
+  - 3 maillots achetés, le 4e offert au choix du client ;
+  - contact 698184086 (vu sur son ancienne affiche, à confirmer comme WhatsApp).
+- Ses photos : des captures d'écran de mauvaise qualité, et il n'en a pas d'autres, donc on génère.
+- La Coupe du monde 2026 est passée : il ne faut plus vendre « maillots Coupe du monde ».
+- Mes propositions rejetées : « banal, cliché et abstrait ».
+  - Noël + photo d'Isabelle ;
+  - « le numéro c'est le prix », le vestiaire, avant/après ;
+  - le maillot mode dans une rue de Douala.
+- Ce qui doit faire acheter : la qualité, le style, puis l'offre.
+- Direction retenue : **copier la référence de l'utilisateur**. Studio gris minimal, portant chromé, 4 maillots de dos qui flottent, ombre floue, micro-textes aux 4 coins et titre au centre. Le node ElevenLabs `iT9WOkzBCkcJK3rWyKdy` est prêt (248 crédits) mais PAS lancé : l'utilisateur veut d'abord un logo.
+- Logos v1 → `atelier/projets/kc-store/logos_v1.png` : 01 Le numéro (Graduate, typo varsity), 02 L'étiquette (étiquette de col tissée), 03 La griffe (Big Shoulders 900 + STORE vertical). En attente de la validation du partenaire.
