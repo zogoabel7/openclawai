@@ -287,6 +287,19 @@
   - Piste suivante : une **vraie version vidéo** animée en code (HTML + Playwright + ffmpeg, 0 crédit).
 - **Direction pour un 9/10** : une pose stroboscopique, avec plusieurs expositions nettes et translucides du même mouvement (comme les images clés d'une animation, en écho au UF du logo), un flash dur, de l'attitude, une tenue noire et un sujet plus petit, placé à droite.
 
+### 5.5 Affiche des offres motion (EN COURS, 08/12)
+- **Affiche marketing v8 notée 9/10 par l'utilisateur** (= validée).
+- **Offres motion v1** → `livrables/NEUF_offres_motion_v1.png` (source `atelier/projets/neuf-marketing/offres_motion_v1.html`). Même structure que l'affiche 1 v18 : promesse, grille, carte papier `card6` et bande WhatsApp.
+  - Photo : strobo au bleu ravivé, logo v8 avec l'écho.
+  - Promesse : « Ton affiche reste figée ? / **Je la fais bouger.** / Ou je crée ta vidéo de zéro. »
+  - Grille « L'OFFRE SÉQUENCE » : 20 s créées de zéro | 2 formats story + post | 6 j livraison | Logo animé.
+  - Étiquette crème « EXPRESS / délai ÷ 2 · +30 % » posée sur le haut de la tête.
+  - Carte :
+    - Frisson 14 900 F/vidéo (ton flyer animé, 10 s, livré en 72 h) ;
+    - **Séquence 19 900 F/vidéo** dans le bandeau bleu (20 s créées de zéro, livré en 6 j, soit 995 F la seconde, + logo animé) ;
+    - Grand écran 49 900 F/vidéo (45 s, script + voix off, livré en 8 j, sous-titres, 3 formats).
+  - CTA : « ENVOIE TON IDÉE » + 682 61 12 16.
+
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
 - [ ] Motion design : valider les offres (5.3), puis faire l'affiche marketing motion (sans prix), puis l'affiche des offres motion.
