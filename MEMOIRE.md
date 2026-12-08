@@ -343,6 +343,11 @@
   - Leçon : **ordre et magie ne s'opposent pas.** Garder la structure en tableau et ajouter le vocabulaire du métier (règle, clips, images clés, timecode) sans rien croiser.
   - Règle : **un tableau de prix = une ligne par offre, la même structure partout, lecture de gauche à droite, aucun élément qui en traverse un autre.**
 
+### 5.6 Motion marketing de 15 s (EN PRÉPARATION, 08/12)
+- Demande : un motion design marketing de **15 s maximum** qui parle de **tous les services**, sans prix.
+- Storyboard v1 : `atelier/projets/neuf-motion/storyboard.md`. Fabrication en code (Playwright image par image + ffmpeg, 0 crédit), en 9:16.
+- En attente de validation : le storyboard, le format, le son et le CTA.
+
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
 - [ ] Motion design : valider les offres (5.3), puis faire l'affiche marketing motion (sans prix), puis l'affiche des offres motion.
