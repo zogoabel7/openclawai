@@ -275,6 +275,9 @@
     - **barre raccourcie** à vb y 40→262 (même droite), demandé par l'utilisateur, appliqué aux deux ;
     - échos du F **pleins** (2 copies, décalages 75 et 150 vb, opacités 0,5 et 0,25), avec 44 px de marge à droite ; le logo est réduit pour tenir. L'écho en contour coupé au bord faisait « bug d'affichage » ;
     - **bleu ravivé** (`photo_vif.png` : sur le fond bleu, R ×0,75, G ×0,62, B ×1,27). « Le bleu de l'affiche 1 avait plus de vie, celui-ci est mou. » Viser un fond d'environ (10,40,240).
+  - L'utilisateur : « avec cet écho le F n'est plus lisible ». Écho séparé testé : ça se lit « NEUFF ».
+    - **v7** (`livrables/NEUF_marketing_motion_v7.png`) : **plus d'écho dans le logo**. Le typologo officiel est propre, avec la barre courte. Le mouvement est porté par les fantômes de la photo et par la barre de lecture.
+    - Règle : **ne pas déformer ni décorer le typologo** ; l'effet passe par l'image.
   - Leçon : **ne jamais redimensionner le typologo sans recalculer la barre et les clip-path** (ils sont en px absolus).
   - Piste suivante : une **vraie version vidéo** animée en code (HTML + Playwright + ffmpeg, 0 crédit).
 - **Direction pour un 9/10** : une pose stroboscopique, avec plusieurs expositions nettes et translucides du même mouvement (comme les images clés d'une animation, en écho au UF du logo), un flash dur, de l'attitude, une tenue noire et un sujet plus petit, placé à droite.
