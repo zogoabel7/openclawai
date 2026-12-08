@@ -637,3 +637,9 @@
   - Accroche validée : « TOUT CE QU'IL TE FAUT, CHEZ KC-STORE. » + icônes ÉLECTRONIQUE · SPORT · BIJOUX.
   - Prompt ChatGPT exigeant → `atelier/projets/kc-store/prompt_tout.md`.
 - Confirmé : pas de prix pour l'iPhone ; livraison offerte à Douala. Le prompt est adapté pour 4 pièces jointes : 1 Coca-Cola, 2 All White, 3 photo des lunettes, 4 photo des sacs (le rouge).
+- Le partenaire a 2 modèles de Crocs : noires camouflage à badges, et rouges classiques. L'image ChatGPT `tout_chatgpt.png` a les Crocs rouges, iPhone 16 rose, bague or, lunettes noires et transparentes, sac rouge.
+- **Affiche « Tout ce qu'il te faut » v1** → `livrables/kc-store/KC-STORE_tout_v1.png` (source `tout_v1.html`, fond `tout_fond.png` : photo réduite à 0,76 et calée à droite, fond prolongé en dégradé pris sur le bord de la photo) :
+  - en haut : « TOUT CE QU'IL TE FAUT, / CHEZ [griffe KC STORE] » ;
+  - colonne gauche, micro-textes : ÉLECTRONIQUE (téléphones) · SPORT (sacs, Crocs) · BIJOUX (bagues) ;
+  - étiquettes papier blanches à point rouge près de chaque produit : lunettes 7 500 F (3 pour 20 000 F), sac 8 500 F, Crocs 10 000 F (plusieurs modèles) ; pas de prix pour l'iPhone ;
+  - bas : WhatsApp 688 33 80 79 | livraison offerte à Douala, et la signature NEUF en bloc.
