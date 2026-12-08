@@ -636,3 +636,4 @@
   - Direction validée : la fille porte tous les articles, qui sont **en couleur**, tout le reste en noir et blanc (réf. Coca-Cola citron + All White).
   - Accroche validée : « TOUT CE QU'IL TE FAUT, CHEZ KC-STORE. » + icônes ÉLECTRONIQUE · SPORT · BIJOUX.
   - Prompt ChatGPT exigeant → `atelier/projets/kc-store/prompt_tout.md`.
+- Confirmé : pas de prix pour l'iPhone ; livraison offerte à Douala. Le prompt est adapté pour 4 pièces jointes : 1 Coca-Cola, 2 All White, 3 photo des lunettes, 4 photo des sacs (le rouge).
