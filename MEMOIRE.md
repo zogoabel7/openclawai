@@ -212,25 +212,20 @@
   - Voix off et droits musicaux : c'est le poste le plus cher.
   - En organique, la durée idéale est de 6 à 15 s.
 
-**Positionnement proposé :**
-- Le motion NEUF, c'est **ton visuel qui bouge** : l'affiche (refaite ou créée) s'anime, avec texte, photo, prix et logo.
-- C'est la suite logique de l'offre visuels, pas un film d'animation.
+**Correction de l'utilisateur (08/12) :** « j'ai dit motion design, pas animation de flyers ».
+- Le motion design, c'est une **vidéo animée créée de zéro** : storyboard, scènes, typographie cinétique, formes, icônes, produit, logo animé, sound design.
+- **L'animation de flyer est réservée à l'offre leurre**, la plus bas de gamme.
 
-**Offres PROPOSÉES (prix à la vidéo, en « 900 », leurre, héros puis ancre ; rien n'est encore validé) :**
+**Offres v2 PROPOSÉES (prix par vidéo, à valider) :**
 
-| Offre | Contenu | Livraison | Prix |
-|---|---|---|---|
-| Leurre | 10 s, ton affiche animée, musique libre, 1 format, 1 retouche | 72 h | 9 900 F |
-| ⭐ Héros | 15 à 20 s, 2 formats (story 9:16 + post 4:5), musique + bruitages, logo animé à la fin, 2 retouches | 48 h | 19 900 F |
-| Ancre | 30 s de pub, script écrit, voix off, sous-titres, 3 formats, 3 retouches | 24 h | 49 900 F |
+| Offre | Contenu | Livraison | Prix | Prix par seconde |
+|---|---|---|---|---|
+| Leurre | flyer animé de 10 s, 1 format, 1 retouche | 72 h | 14 900 F | 1 490 F |
+| ⭐ Héros | motion design de 30 s créé de zéro : storyboard validé, scènes sur mesure, typographie animée, musique et sound design, logo animé, 2 formats (9:16 + 4:5), 2 retouches | 5 jours | 39 900 F | 1 330 F, moins cher que le leurre |
+| Ancre | vidéo explicative de 60 s : script écrit, voix off, sous-titres, 3 formats, 3 retouches | 7 jours | 99 900 F | |
 
-- **Option express** : envisagée (par exemple +5 000 F pour un livré en 24 h), à confirmer.
-- **Questions posées à l'utilisateur** :
-  - quels outils il utilise (After Effects, CapCut, vidéo IA ?) ;
-  - quelle est sa capacité réelle ;
-  - prix à la vidéo ou forfait mensuel ;
-  - noms des offres ;
-  - voix off par ElevenLabs (coûte des crédits à chaque client).
+- Option express (délai divisé par deux) : +30 %.
+- À confirmer : outil et capacité, voix off (ElevenLabs = crédits), noms des offres.
 - Ensuite viendront l'affiche marketing motion (SANS prix), puis l'affiche de présentation des offres motion.
 
 ## 6. Tâches ouvertes (à jour)
