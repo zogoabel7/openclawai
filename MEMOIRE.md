@@ -311,6 +311,13 @@
       - Grand écran : clip noir sur toute la largeur.
     - Curseur de lecture Klein à 8 s. Pied d'affiche : WhatsApp « ENVOIE TON IDÉE » à gauche, EXPRESS « délai ÷ 2 · +30 % » à droite.
     - Retiré : « ★ LE + CHOISI », une info inventée.
+  - **Roast indépendant : 8/10.** v2 → `livrables/NEUF_offres_motion_timeline_v2.png`.
+    - NE foncé en #978a76 (« NEUF devenait UF »).
+    - Sauteur réduit à 94 % et descendu (`saut2.png`, bords complétés par flou). Le détourage du poing est refait avec fill_holes (la barre transparaissait dans la paume), et la barre est raccourcie à vb 212 pour finir derrière le poignet.
+    - Tête de lecture à 20 s, à la fin du clip Séquence, sans rayer le texte.
+    - Séquence : « créé de zéro · logo animé · livré en 6 j » puis « soit 995 F la seconde » seul.
+    - Promesse réduite à « Ton idée, / en mouvement. » (62 px).
+    - EXPRESS : « livré 2× plus vite / +30 % sur le prix » (« on n'est pas en maths »).
 
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
