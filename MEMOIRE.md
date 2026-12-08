@@ -556,3 +556,12 @@
   - 6 scènes et 6 messages en 15 s, c'est trop ;
   - les maquettes grises font wireframe ;
   - il faut de la vraie matière et de la profondeur, un plan continu, et le montage calé sur le son.
+
+### 5.5 ter — Affiche offres v8 (2026-12-08)
+- Retour : personne ne comprend du premier coup, certains ne comprennent pas du tout. Causes : « en mouvement » est trop vague, la règle et les timecodes « 00:20 » sont du jargon de monteur, et « flyer animé » / « créé de zéro » n'ont pas de sujet.
+- Corrections v8 :
+  - « Ton idée, en vidéo animée. » + « Pour ton statut WhatsApp, TikTok, Facebook, Insta. »
+  - libellé « DURÉE DE LA VIDÉO » devant la règle, « 10 secondes » / « 20 secondes » / « 45 s » à la place des timecodes ;
+  - lignes d'inclusions explicites : « ton affiche actuelle animée », « vidéo créée de zéro », « vidéo pub avec voix off et sous-titres ».
+- Leçon : tester la compréhension en 3 secondes chez un non-graphiste. Dire le produit en mots simples AVANT de faire du style.
+- Rendu : les polices sont en chemin relatif `../../../tools`, donc remplacer par un chemin absolu vers le scratchpad pour rendre depuis le dépôt.

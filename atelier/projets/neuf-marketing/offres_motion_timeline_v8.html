@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fr;font-style:italic;src:url(../../../tools/node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2)}
+@font-face{font-family:U;font-weight:500;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-500-normal.woff2)}
+@font-face{font-family:U;font-weight:600;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-600-normal.woff2)}
+@font-face{font-family:U;font-weight:700;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2)}
+@font-face{font-family:U;font-weight:800;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:J;font-weight:500;src:url(../../../tools/node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cr:#F3EDE2;--ink:#141210;--kb:#2B3BFF}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#EAD9C8;color:var(--ink)}
+.L{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.ph0{transform-origin:1000px 1350px;transform:scale(.94)}
+.prom{position:absolute;left:44px;top:372px}
+.prom i{font-family:Fr;font-size:52px;display:block;line-height:1}
+.prom b{font-family:U;font-weight:700;font-size:62px;letter-spacing:-2.5px;line-height:1.05;display:block;margin-top:8px}
+.prom span{display:block;font-family:J;font-weight:500;font-size:30px;margin-top:22px;line-height:1.2}
+.rul{position:absolute;left:44px;top:937px;width:992px;height:1px;background:var(--ink)}
+.tk{position:absolute;top:937px;width:1.5px;background:var(--ink)}
+.tl{position:absolute;top:905px;white-space:nowrap;font-family:U;font-weight:500;font-size:22px;transform:translateX(-2px)}
+.cap{position:absolute;top:880px;right:44px;font-family:J;font-weight:500;font-size:22px;letter-spacing:3px;text-transform:uppercase}
+.clip{position:absolute;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-family:U;font-weight:600;font-size:26px;letter-spacing:-1px;white-space:nowrap}
+.c1{left:44px;top:966px;width:220.4px;border:2px solid var(--ink);background:repeating-linear-gradient(-45deg,transparent 0 9px,rgba(20,18,16,.08) 9px 11px)}
+.c2{left:44px;top:1072px;width:440.9px;background:var(--kb);color:var(--cr);box-shadow:0 8px 16px rgba(20,30,120,.3)}
+.c3{left:44px;top:1170px;width:992px;height:92px;background:var(--ink);color:var(--cr);flex-wrap:wrap;align-content:center;row-gap:6px}
+.c3 .d{flex-basis:100%;font-family:J;font-weight:500;font-size:27px;letter-spacing:0}
+.inf{position:absolute;white-space:nowrap}
+.inf b{font-family:U;font-weight:600;font-size:26px;letter-spacing:-1px}
+.inf b i,.clip i{font-family:Fr;font-style:italic;font-weight:400;font-size:25px;letter-spacing:0;margin-left:3px}
+.inf span{display:block;font-family:J;font-weight:500;font-size:27px;line-height:1.1;margin-top:2px}
+.inf em{font-family:Fr;font-size:28px;color:var(--kb)}
+.ph{position:absolute;left:483.4px;top:927px;width:3px;height:203px;background:var(--kb)}
+.ph:before{content:"";position:absolute;left:-10px;top:-14px;border:11px solid transparent;border-top:14px solid var(--kb)}
+.rl{position:absolute;left:274px;width:400px;top:938px;height:1.5px;background:var(--ink)}
+.tk{position:absolute;top:926px;width:1.5px;transform:translateY(-100%) translateY(12px)}
+.tk{position:absolute;top:927px;width:1.5px;background:var(--ink)}
+.tl{position:absolute;top:866px;font-family:U;font-weight:500;font-size:28px;transform:translateX(-50%)}
+.pm{position:absolute;top:916px;transform:translateX(-50%);border:11px solid transparent;border-top:15px solid var(--kb)}
+.bar i.k{display:block;position:relative;height:26px;border-radius:3px}
+.k u{position:absolute;top:7px;width:12px;height:12px;transform:rotate(45deg);text-decoration:none}
+.k1{border:2px solid var(--ink);background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(20,18,16,.18) 6px 8px)}.k1 u{background:var(--ink);top:5px}
+.k2{background:var(--cr)}.k2 u{background:#8f97f0;box-shadow:0 0 0 2px var(--kb)}
+.k3{background:var(--ink)}.k3 u{background:var(--kb);box-shadow:0 0 0 2px var(--cr)}
+.bar em{font-family:U;font-weight:500;font-style:normal;font-size:22px;letter-spacing:.5px}
+.tab{position:absolute;left:44px;width:992px;top:948px;border-top:1.5px solid var(--ink)}
+.row{padding:14px 0 15px;border-bottom:1px solid rgba(20,18,16,.3)}
+.l1{display:grid;grid-template-columns:230px 1fr auto;align-items:center;white-space:nowrap}
+.nm,.pr{font-family:U;font-weight:600;font-size:27px;letter-spacing:-1px}
+.pr i{font-family:Fr;font-style:italic;font-weight:400;font-size:25px;letter-spacing:0;margin-left:3px}
+.bar{display:flex;align-items:center;gap:12px}.bar i{display:block;height:12px}
+.bar em{font-family:U;font-weight:500;font-style:normal;font-size:22px}
+.l2{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-family:J;font-weight:500;font-size:27px;white-space:nowrap}
+.l2 em{font-family:Fr;font-size:28px}
+.hi{background:var(--kb);color:var(--cr);margin:0 -16px;padding:14px 16px 15px;border-bottom:none;box-shadow:0 8px 18px rgba(20,30,120,.3)}
+.ft{position:absolute;left:44px;right:44px;top:1278px;display:flex;align-items:center;justify-content:space-between}
+.wa{display:flex;align-items:center;gap:14px}
+.wa .l{font-family:J;font-weight:500;font-size:27px;letter-spacing:1px;line-height:1}
+.wa .n{font-family:U;font-weight:500;font-size:40px;letter-spacing:-1px}
+.ex{display:flex;align-items:center;gap:16px;text-align:left !important;font-family:J;font-weight:500;font-size:27px;text-align:right;line-height:1.05}
+.ex b{font-family:U;font-weight:700;font-size:24px;letter-spacing:4px;color:var(--kb)}
+.dl{position:absolute;left:44px;top:868px;font-family:J;font-weight:500;font-size:24px;letter-spacing:3px;line-height:1.15}
+.grain{position:absolute;inset:0;background:url(grain.png);mix-blend-mode:multiply;opacity:.18}
+</style></head><body>
+<img class="L" src="saut4.png">
+<svg style='position:absolute;left:-154.8px;top:-72.4px;overflow:visible' width='1332.3' height='488.5' viewBox='0 0 900 330'><defs><clipPath id='LL'><polygon points='0,0 478,0 412,300 0,300'/></clipPath><clipPath id='RR'><polygon points='478,0 900,0 900,300 412,300'/></clipPath><clipPath id='FF'><rect x='632' y='0' width='160' height='300'/></clipPath></defs><g font-family='U' font-weight='800' font-size='190' text-anchor='middle'><text x='450' y='222' clip-path='url(#LL)' fill='#978a76'>NEUF</text><text x='450' y='222' clip-path='url(#RR)' fill='#141210'>NEUF</text></g><line x1='475.9' y1='40' x2='413.5' y2='262' stroke='#2B3BFF' stroke-width='16' stroke-linecap='round'/></svg>
+<img class="L" src="saut4_bras.png">
+
+<div class="prom"><i>Ton idée,</i><b>en vidéo<br>animée.</b><span>Pour ton statut WhatsApp,<br>TikTok, Facebook, Insta.</span></div>
+<div class='dl'>DURÉE<br>DE LA VIDÉO</div><div class='rl'></div><div class='tk' style='left:274.0px;height:12px'></div><div class='tk' style='left:318.4px;height:6px'></div><div class='tk' style='left:362.9px;height:12px'></div><div class='tk' style='left:407.3px;height:6px'></div><div class='tk' style='left:451.8px;height:12px'></div><div class='tk' style='left:496.2px;height:6px'></div><div class='tk' style='left:540.7px;height:12px'></div><div class='tk' style='left:585.1px;height:6px'></div><div class='tk' style='left:629.6px;height:12px'></div><div class='tk' style='left:674.0px;height:6px'></div><div class='tl' style='left:274.0px'>0</div><div class='tl' style='left:362.9px'>10</div><div class='tl' style='left:451.8px'>20</div><div class='tl' style='left:540.7px'>30</div><div class='tl' style='left:629.6px'>40</div><div class='tl' style='left:684.0px;transform:none'>s</div><div class='pm' style='left:451.8px'></div><div class="tab">
+<div class="row"><div class="l1"><b class="nm">Frisson</b><span class='bar'><i class='k k1' style='width:89px'><u style='left:-6px'></u><u style='left:83px'></u></i><em>10 secondes</em></span><b class="pr">14 900 F<i>/vidéo</i></b></div><div class="l2"><span>ton affiche actuelle animée · 1 format · livré en 72 h</span></div></div>
+<div class="row hi"><div class="l1"><b class="nm">Séquence</b><span class='bar'><i class='k k2' style='width:178px'><u style='left:-6px'></u><u style='left:172px'></u></i><em>20 secondes</em></span><b class="pr">19 900 F<i>/vidéo</i></b></div><div class="l2"><span>vidéo créée de zéro · ton logo animé · 2 formats · 6 j</span><em>soit 995 F la seconde</em></div></div>
+<div class="row" style="border-bottom:none"><div class="l1"><b class="nm">Grand écran</b><span class='bar'><i class='k k3' style='width:400px'><u style='left:-6px'></u><u style='left:394px'></u></i><em>45 s</em></span><b class="pr">49 900 F<i>/vidéo</i></b></div><div class="l2"><span>vidéo pub avec voix off et sous-titres · 3 formats · 8 j</span></div></div>
+</div>
+<div class="ft"><div class="wa"><svg width="40" height="40" viewBox="0 0 24 24" fill="#141210"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+<div class="l">ENVOIE<br>TON IDÉE</div><div class="n">682 61 12 16</div></div><div class="ex"><b>EXPRESS</b><span>livré 2× plus vite<br>+30 % sur le prix</span></div></div>
+<div class="grain"></div>
+</body></html>
