@@ -260,6 +260,11 @@
   - icône WhatsApp ajoutée.
   - Non appliqué : le CTA « Envoie MOTION », car l'utilisateur avait choisi « Écris au ». Les prix non plus, car c'est une affiche marketing.
   - Leçon : **pour vendre du motion, la timeline doit être juste** (temps affiché = position du curseur).
+  - v3 (`livrables/NEUF_marketing_motion_v3.png`, source `affiche_m3.html`) :
+    - logo revenu à la géométrie validée de v18 (290 px) : la barre et le U sont corrigés ;
+    - échos du F limités à la zone après le F ;
+    - « Tu as 3 secondes. » retiré (l'utilisateur ne l'aime pas) ; le minutage repasse à gauche.
+  - Leçon : **ne jamais redimensionner le typologo sans recalculer la barre et les clip-path** (ils sont en px absolus).
   - Piste suivante : une **vraie version vidéo** animée en code (HTML + Playwright + ffmpeg, 0 crédit).
 - **Direction pour un 9/10** : une pose stroboscopique, avec plusieurs expositions nettes et translucides du même mouvement (comme les images clés d'une animation, en écho au UF du logo), un flash dur, de l'attitude, une tenue noire et un sujet plus petit, placé à droite.
 
