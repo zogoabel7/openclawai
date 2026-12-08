@@ -643,3 +643,8 @@
   - colonne gauche, micro-textes : ÉLECTRONIQUE (téléphones) · SPORT (sacs, Crocs) · BIJOUX (bagues) ;
   - étiquettes papier blanches à point rouge près de chaque produit : lunettes 7 500 F (3 pour 20 000 F), sac 8 500 F, Crocs 10 000 F (plusieurs modèles) ; pas de prix pour l'iPhone ;
   - bas : WhatsApp 688 33 80 79 | livraison offerte à Douala, et la signature NEUF en bloc.
+- Retours v1 : « étiquettes trop simples, déjà vues dans la précédente affiche » ; la liste des catégories avec des exemples **limitait le catalogue**, alors que le message est « quoi que tu cherches, tu le trouves chez KC ».
+- **v2** → `livrables/kc-store/KC-STORE_tout_v2.png` :
+  - prix en **annotations de magazine** : point rouge cerclé sur le produit, filet fin, libellé en capitales espacées et prix en Archivo 44, en blanc sur le pantalon noir ;
+  - catégories sans exemples, ÉLECTRONIQUE / SPORT / BIJOUX, puis en rouge « ET TOUT LE RESTE. ».
+- Règle : ne jamais réutiliser d'une affiche à l'autre un même procédé (étiquettes) pour un même client ; ne jamais restreindre un catalogue par des exemples.
