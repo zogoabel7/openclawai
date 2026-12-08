@@ -565,3 +565,11 @@
   - lignes d'inclusions explicites : « ton affiche actuelle animée », « vidéo créée de zéro », « vidéo pub avec voix off et sous-titres ».
 - Leçon : tester la compréhension en 3 secondes chez un non-graphiste. Dire le produit en mots simples AVANT de faire du style.
 - Rendu : les polices sont en chemin relatif `../../../tools`, donc remplacer par un chemin absolu vers le scratchpad pour rendre depuis le dépôt.
+- **v9 (2026-12-08), après le roast indépendant de la v8 :**
+  - règle graduée et triangle retirés ;
+  - formats explicites : Frisson vertical, Séquence vertical + carré, Grand écran vertical + carré + paysage (confirmé par l'utilisateur) ;
+  - « 995 F la seconde » retiré, sans badge à la place (« Le plus choisi » n'est pas vrai) ;
+  - « secondes », « heures » et « jours » écrits en toutes lettres ;
+  - descriptions passées à 29px ;
+  - CTA « ENVOIE TON AFFICHE OU TON IDÉE » ;
+  - barres de durée proportionnelles, avec 45 s = 300 px.
