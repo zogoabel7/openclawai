@@ -626,3 +626,7 @@
   - logo KC plus visible à la demande du partenaire (Big Shoulders 150px au lieu de 88) ;
   - signature façon référence « Dnlc Production » de l'utilisateur : mini typologo NEUF centré en bas, puis la ligne « VISUEL & COLLABORATION : +237 682 61 12 16 ».
   - **Règle de signature NEUF sur les affiches partenaires : logo NEUF centré + ligne infoline en bas.**
+- Retour v5 : « on ne voit pas le lien entre le logo et le numéro » (la signature NEUF était trop loin de sa ligne infoline). **v6** → `livrables/kc-store/KC-STORE_affiche_v6.png` :
+  - logo NEUF collé juste au-dessus de la ligne et agrandi (110) ;
+  - ligne « VISUEL & COLLABORATION NEUF : +237 682 61 12 16 ».
+- Règle : la signature logo + numéro forme UN bloc serré.
