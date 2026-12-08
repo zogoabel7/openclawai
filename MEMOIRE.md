@@ -339,6 +339,7 @@
   - **v6** → `livrables/NEUF_offres_motion_timeline_v6.png`, après les derniers retours :
     - le **poing repasse DEVANT** (`saut4_bras.png`) : sauteur réduit à 89 %, ce qui place le poing juste sous la jonction E/U sans cacher la forme du E (son morceau noir reste visible). La barre passe derrière le poing ;
     - les chiffres de la règle passent à 28 px (contre 20) et sont remontés à y 866 : le triangle ne s'assoit plus sur le « 20 ».
+  - v7 : « EXPRESS » centré verticalement face à ses deux lignes, qui sont alignées à gauche.
   - Leçon : **ordre et magie ne s'opposent pas.** Garder la structure en tableau et ajouter le vocabulaire du métier (règle, clips, images clés, timecode) sans rien croiser.
   - Règle : **un tableau de prix = une ligne par offre, la même structure partout, lecture de gauche à droite, aucun élément qui en traverse un autre.**
 
