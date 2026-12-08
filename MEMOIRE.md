@@ -631,3 +631,8 @@
   - ligne « VISUEL & COLLABORATION NEUF : +237 682 61 12 16 ».
 - Règle : la signature logo + numéro forme UN bloc serré.
 - **Nouvelle demande KC-STORE (2026-12-08) :** une affiche « pour tous tes besoins » qui mélange électronique, équipements sportifs et bijoux. L'utilisateur cherche d'abord des références sur Pinterest (je lui ai donné les mots-clés). À l'affiche, ce sera « tous TES besoins », au tutoiement.
+- **Affiche KC « Tout ce qu'il te faut, chez KC-STORE » :**
+  - produits et prix donnés par le partenaire : lunettes (monture noire à ornements dorés, ou transparente) 7 500 F, 3 lunettes à 20 000 F ; sac de sport (tonneau à 3 bandes) 8 500 F ; Crocs (plusieurs choix) 10 000 F ; livraison offerte. L'utilisateur ajoute un iPhone 16 rose officiel et une bague simple (prix non fournis).
+  - Direction validée : la fille porte tous les articles, qui sont **en couleur**, tout le reste en noir et blanc (réf. Coca-Cola citron + All White).
+  - Accroche validée : « TOUT CE QU'IL TE FAUT, CHEZ KC-STORE. » + icônes ÉLECTRONIQUE · SPORT · BIJOUX.
+  - Prompt ChatGPT exigeant → `atelier/projets/kc-store/prompt_tout.md`.

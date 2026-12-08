@@ -105,3 +105,6 @@ FRAMING (very important, text will be added later in these empty areas):
 
 Real photograph, magazine cover quality, not CGI, not illustration, not plastic skin.
 ```
+
+## KC-STORE « Tout ce qu'il te faut » (2026-12-08), pour ChatGPT avec 2 références jointes (Coca-Cola Zero citron, All White December Party)
+Voir le prompt complet dans le message envoyé à l'utilisateur, et `atelier/projets/kc-store/prompt_tout.md`.
