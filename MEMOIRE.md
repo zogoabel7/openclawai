@@ -332,6 +332,11 @@
     - Ligne 1 : nom (colonne de 230 px) | barre de durée à l'échelle (400 px = 45 s) avec « 10 s / 20 s / 45 s » | prix aligné à droite.
     - Ligne 2 : ce qui est inclus (Jost 27), et pour Séquence seulement, « soit 995 F la seconde » à droite.
     - Séquence dans un bandeau Klein. Filets fins entre les lignes. Plus de règle graduée ni de tête de lecture.
+  - Retour sur la v4 : « le côté magique a disparu ». **v5** → `livrables/NEUF_offres_motion_timeline_v5.png`. Le tableau reste ordonné, mais on lui rend l'interface de montage :
+    - règle graduée 0–45 s **au-dessus de la seule colonne des barres**, avec un marqueur de lecture Klein ▼ à 20 s (sans ligne qui traverse le texte) ;
+    - les barres deviennent des **clips** de 26 px : Frisson hachuré, Séquence crème sur le bleu, Grand écran noir ;
+    - des **losanges d'images clés** ◆ au début et à la fin de chaque clip, et des durées en **timecode** (00:10, 00:20, 00:45).
+  - Leçon : **ordre et magie ne s'opposent pas.** Garder la structure en tableau et ajouter le vocabulaire du métier (règle, clips, images clés, timecode) sans rien croiser.
   - Règle : **un tableau de prix = une ligne par offre, la même structure partout, lecture de gauche à droite, aucun élément qui en traverse un autre.**
 
 ## 6. Tâches ouvertes (à jour)
