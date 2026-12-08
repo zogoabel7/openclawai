@@ -277,7 +277,12 @@
     - **bleu ravivé** (`photo_vif.png` : sur le fond bleu, R ×0,75, G ×0,62, B ×1,27). « Le bleu de l'affiche 1 avait plus de vie, celui-ci est mou. » Viser un fond d'environ (10,40,240).
   - L'utilisateur : « avec cet écho le F n'est plus lisible ». Écho séparé testé : ça se lit « NEUFF ».
     - **v7** (`livrables/NEUF_marketing_motion_v7.png`) : **plus d'écho dans le logo**. Le typologo officiel est propre, avec la barre courte. Le mouvement est porté par les fantômes de la photo et par la barre de lecture.
-    - Règle : **ne pas déformer ni décorer le typologo** ; l'effet passe par l'image.
+    - ❌ L'utilisateur : « je t'ai pas dit de retirer l'écho, il fallait le corriger ». **Leçon : quand il dit qu'un élément ne marche pas, on le CORRIGE, on ne le supprime pas sans demander.**
+    - **v8** (`livrables/NEUF_marketing_motion_v8.png`) : écho = traînée de vitesse du F en **lavande #8f97f0**, en 3 copies pleines derrière le F (décalages 28, 56 et 84 vb, opacités 0,6, 0,35 et 0,18). Le F crème reste net devant, et il y a 44 px de marge à droite.
+    - Rejetés :
+      - écho crème à gros décalages (le F devient illisible) ;
+      - écho séparé (se lit « NEUFF ») ;
+      - écho en contour (on voit les contours internes de la police).
   - Leçon : **ne jamais redimensionner le typologo sans recalculer la barre et les clip-path** (ils sont en px absolus).
   - Piste suivante : une **vraie version vidéo** animée en code (HTML + Playwright + ffmpeg, 0 crédit).
 - **Direction pour un 9/10** : une pose stroboscopique, avec plusieurs expositions nettes et translucides du même mouvement (comme les images clés d'une animation, en écho au UF du logo), un flash dur, de l'attitude, une tenue noire et un sujet plus petit, placé à droite.
