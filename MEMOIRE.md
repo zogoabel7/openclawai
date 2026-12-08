@@ -622,3 +622,7 @@
   - maillots agrandis de 10 % (autour de (540,594), tringle à environ 385) ;
   - ombre déplacée juste sous les maillots (y environ 1012–1098), sol nettoyé ;
   - image `portant_v4.png`.
+- **v5** → `livrables/kc-store/KC-STORE_affiche_v5.png` :
+  - logo KC plus visible à la demande du partenaire (Big Shoulders 150px au lieu de 88) ;
+  - signature façon référence « Dnlc Production » de l'utilisateur : mini typologo NEUF centré en bas, puis la ligne « VISUEL & COLLABORATION : +237 682 61 12 16 ».
+  - **Règle de signature NEUF sur les affiches partenaires : logo NEUF centré + ligne infoline en bas.**
