@@ -318,6 +318,15 @@
     - Séquence : « créé de zéro · logo animé · livré en 6 j » puis « soit 995 F la seconde » seul.
     - Promesse réduite à « Ton idée, / en mouvement. » (62 px).
     - EXPRESS : « livré 2× plus vite / +30 % sur le prix » (« on n'est pas en maths »).
+  - v3 → `livrables/NEUF_offres_motion_timeline_v3.png`, après les retours de l'utilisateur :
+    - **« le E est rongé en bas »** : le poing devant le logo cachait le morceau noir du E (la partie après la coupe). Le poing passe maintenant DERRIÈRE le logo, qui est complet, avec la barre officielle courte (40→262) par-dessus. On dirait qu'il attrape la barre.
+      - Règle : **aucun sujet devant le typologo s'il cache la coupe NE/UF ou un morceau de lettre.**
+    - Chaque offre affiche sa **durée en premier** :
+      - Frisson : « 10 s · ton flyer animé / livré en 72 h » ;
+      - Séquence : « 20 s créées de zéro · logo animé / livré en 6 j · soit 995 F la seconde » ;
+      - Grand écran : « 45 s · script + voix off · sous-titres · 3 formats · livré en 8 j ».
+    - **Grand écran** : les détails sont DANS le clip noir, agrandi sur 2 lignes. En dessous, on ne voyait pas ce qu'il incluait.
+    - Les prix de Frisson et de Séquence sont alignés dans une même colonne, à droite de la tête de lecture.
 
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
