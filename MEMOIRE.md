@@ -598,3 +598,4 @@
 - Logos v1 → `atelier/projets/kc-store/logos_v1.png` : 01 Le numéro (Graduate, typo varsity), 02 L'étiquette (étiquette de col tissée), 03 La griffe (Big Shoulders 900 + STORE vertical). En attente de la validation du partenaire.
 - **Logo validé par le partenaire : 03 La griffe** (KC en Big Shoulders 900 + STORE vertical, avec un filet).
 - **Numéro à mettre : 688 33 80 79** (remplace le 698184086).
+- Déclinaisons du logo → `livrables/kc-store/` : photo de profil 1080×1080 (noir et blanc, logo à environ 55 % de la largeur, qui tient dans le cercle) et fond d'écran 1080×2340 (noir et blanc).
