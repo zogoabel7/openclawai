@@ -613,3 +613,6 @@
   - étiquette agrandie, posée sur le bas du 4e maillot : « 4e OFFERT pour 3 achetés (sans flocage) » ;
   - ligne centrale du bas supprimée, « 10 000 F sans flocage » passé sous le prix ;
   - icône WhatsApp devant le numéro.
+- Retour v2 : « les maillots manquent de réalisme, ils ne sont pas comme la référence » (plats, symétriques, rendu 3D, flocage collé).
+- Nouveau prompt réaliste dans le node `ZRw7a24auyR7VXdn34E5` (248 crédits, validé par l'utilisateur). **Bloqué : limite quotidienne de génération d'images du plan gratuit ElevenLabs atteinte** (erreur 429, rien n'a été facturé). Il faut réessayer demain, ou générer sur ChatGPT.
+- Leçon : le plan gratuit ElevenLabs a une limite d'images PAR JOUR, en plus des crédits.
