@@ -630,3 +630,4 @@
   - logo NEUF collé juste au-dessus de la ligne et agrandi (110) ;
   - ligne « VISUEL & COLLABORATION NEUF : +237 682 61 12 16 ».
 - Règle : la signature logo + numéro forme UN bloc serré.
+- **Nouvelle demande KC-STORE (2026-12-08) :** une affiche « pour tous tes besoins » qui mélange électronique, équipements sportifs et bijoux. L'utilisateur cherche d'abord des références sur Pinterest (je lui ai donné les mots-clés). À l'affiche, ce sera « tous TES besoins », au tutoiement.
