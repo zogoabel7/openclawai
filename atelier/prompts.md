@@ -84,3 +84,24 @@ The pieces, well spaced apart, never touching or overlapping each other:
 
 Real paper texture, subtle wrinkles, soft natural light from the top-left, sharp focus, high resolution. Square 1:1 image.
 ```
+
+## NEUF affiche marketing « Arrêt sur image » (visuels + motion), photo sans texte, 4:5
+```
+Vertical 4:5 photograph (1080x1350), premium editorial fashion shot. ABSOLUTELY NO TEXT, NO LETTERS, NO NUMBERS, NO LOGOS, NO WATERMARK, NO UI anywhere in the image.
+
+CONCEPT: a freeze-frame. One single instant of a fast movement, frozen sharp by a flash, while the rest of the movement is still visible as ghost trails, like a paused video.
+
+BACKDROP: plain seamless deep vivid Klein blue paper backdrop (#2B3BFF), evenly lit, no props, no gradient, no floor visible. Subtle film grain.
+
+TECHNIQUE: flash photography with a slow shutter and rear-curtain sync. Her face and eyes are perfectly sharp and frozen. Behind her moving braids, her extended hand and the flying fabric, soft translucent ghost trails and light streaks show the path of the movement. Energetic and controlled, a fashion-magazine motion shot, not a blurry mistake.
+
+MODEL: one young Black Cameroonian woman in her twenties, seen from the hips up, caught mid-spin: her body turning away, her head snapping back toward the camera, looking straight into the lens with a confident, intense, slightly amused gaze, as if she just caught the viewer looking. Long box braids whipping through the air in a wide arc. One arm extended toward the left, fingers spread, the hand slightly motion-blurred. A long ribbon of crumpled cream paper-like fabric flies around her in a dynamic curve. Styling: large gold hoop earrings, gold bangles, a sculptural cream top. Rich natural skin texture, crisp beauty lighting, 85mm lens.
+
+FRAMING (very important, text will be added later in these empty areas):
+- The model stands on the RIGHT side; her face is around 62% from the left and 35% from the top.
+- The top 18% of the image is plain empty blue backdrop (for a large logo).
+- The LEFT 40% of the image, from 25% to 75% of the height, is calm blue backdrop, only crossed by a few faint motion trails (for a headline next to her face).
+- The bottom 15% of the image is plain, calm and simple (for a video playback bar and a phone number).
+
+Real photograph, magazine cover quality, not CGI, not illustration, not plastic skin.
+```
