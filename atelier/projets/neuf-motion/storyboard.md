@@ -23,3 +23,18 @@
 - Format : 9:16 seul, ou aussi 4:5 ?
 - Son : musique ElevenLabs (estimer le coût d'abord), ou musique ajoutée par l'utilisateur dans CapCut ?
 - CTA de fin : « Écris au » ou « Envoie ton idée » ?
+
+## Storyboard v2, après le roast indépendant (7,5/10) → vidéo v1
+
+| Temps | Plan |
+|---|---|
+| 0–1,5 s | Flyer amateur qui tremble · *Ton affiche fait amateur ?* |
+| 1,5–4 s | La barre trace la coupe, les deux moitiés s'écartent, l'affiche pro est tenue · **Je la rends pro.** |
+| 4–6,5 s | Trois cartes (visuels NEUF) arrivent avec un rebond · *Ou je t'en crée une.* |
+| 6,5–8,7 s | Strobo : les fantômes s'allument sur les images clés, la barre de lecture et le timecode avancent · *Et maintenant, ça bouge.* |
+| 8,7–10,5 s | Le sauteur traverse avec une traînée |
+| 10,5–12 s | Flash, arrêt sur image · **Toi, tu les arrêtes.** |
+| 12–15 s | Le logo se construit (NE, puis UF qui tombe, puis la barre se trace) · VISUELS & MOTION DESIGN · WhatsApp « ENVOIE TON AFFICHE OU TON IDÉE » 682 61 12 16 |
+
+- Pas de listes, pas de plan « LOGO ». Les coupes tombent sur une grille de 0,5 s (pour un beat à 120 BPM). Tout se comprend sans le son.
+- Rendu : `atelier/outils/frames_video.js` (render(t) image par image, 30 images/s), puis `ffmpeg -c:v libx264 -crf 19`.

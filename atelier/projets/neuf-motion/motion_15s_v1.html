@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fr;font-style:italic;src:url(../../../tools/node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2)}
+@font-face{font-family:U;font-weight:500;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-500-normal.woff2)}
+@font-face{font-family:U;font-weight:700;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2)}
+@font-face{font-family:U;font-weight:800;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:J;font-weight:500;src:url(../../../tools/node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cr:#F3EDE2;--ink:#141210;--kb:#2B3BFF}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#000}
+.a{position:absolute;left:0;top:0;will-change:transform}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.P{position:absolute;left:0;top:285px;width:1080px;height:1350px}
+.tag{position:absolute;left:50%;white-space:nowrap;transform:translateX(-50%)}
+.t1{font-family:Fr;font-style:italic;font-size:74px;color:var(--cr);background:var(--ink);padding:10px 34px 18px}
+.t2{font-family:U;font-weight:700;font-size:74px;letter-spacing:-2px;color:var(--cr)}
+.grain{position:absolute;inset:0;background:url(grain.png);background-size:1080px 1350px;mix-blend-mode:overlay;opacity:.28;pointer-events:none}
+.card{position:absolute;width:720px;height:900px;box-shadow:0 30px 60px rgba(20,18,16,.35)}
+.kf{position:absolute;top:1712px;width:22px;height:22px;transform:rotate(45deg)}
+</style></head><body>
+<!-- 1 amateur -->
+<div class="sc" id="s1" style="background:url(am_blur.png) center/cover">
+ <img class="P" id="amL" src="am.png"><img class="P" id="amR" src="am.png">
+ <div class="tag t1" id="q1" style="top:120px">Ton affiche fait amateur ?</div>
+ <svg class="a" width="1080" height="1920"><line id="cut" x1="760" y1="-60" x2="220" y2="1980" stroke="#2B3BFF" stroke-width="34" stroke-linecap="round"/></svg>
+</div>
+<!-- 2 pro -->
+<div class="sc" id="s2" style="background:linear-gradient(#092bee 0 285px,#1532fb 1635px)"><img class="P" id="pro" src="pro.png">
+ <div class="tag t2" id="q2" style="top:1700px">Je la rends pro.</div></div>
+<!-- 3 cartes -->
+<div class="sc" id="s3" style="background:var(--cr)">
+ <div class="tag" id="q3" style="top:150px;font-family:Fr;font-style:italic;font-size:80px;color:var(--ink)">Ou je t'en crée une.</div>
+ <img class="card" id="c1" src="c1.png"><img class="card" id="c2" src="c2.png"><img class="card" id="c3" src="c3.png"></div>
+<!-- 4 motion -->
+<div class="sc" id="s4" style="background:linear-gradient(#0923e8 0 285px,#0f2fff 1635px)">
+ <img class="P" id="stb" src="strobo.png">
+ <div class="tag" id="q4" style="top:90px;text-align:center;color:var(--cr)"><div style="font-family:Fr;font-style:italic;font-size:68px">Et maintenant,</div><div style="font-family:U;font-weight:700;font-size:96px;letter-spacing:-3px;line-height:1.1">ça bouge.</div></div>
+ <div id="trk" style="position:absolute;left:60px;width:960px;top:1722px;height:4px;background:rgba(243,237,226,.35)"></div>
+ <div id="prg" style="position:absolute;left:60px;top:1722px;height:4px;background:var(--cr)"></div>
+ <div class="kf" id="k1"></div><div class="kf" id="k2"></div><div class="kf" id="k3"></div>
+ <div id="phd" style="position:absolute;top:1712px;width:24px;height:24px;border-radius:50%;background:var(--cr);margin-left:-12px"></div>
+ <div id="tc" style="position:absolute;left:60px;top:1630px;font-family:U;font-weight:500;font-size:40px;color:var(--cr)"></div>
+</div>
+<!-- 5 saut -->
+<div class="sc" id="s5" style="background:#EAD9C8">
+ <img class="a" id="j3" src="jump.png"><img class="a" id="j2" src="jump.png"><img class="a" id="j1" src="jump.png"><img class="a" id="j0" src="jump.png">
+ <div class="tag t2" id="q5" style="top:1560px;color:var(--ink);font-size:84px">Toi, tu les arrêtes.</div>
+ <div id="fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div></div>
+<!-- 6 fin -->
+<div class="sc" id="s6" style="background:var(--cr)">
+ <div id="lgw" style="position:absolute;left:0;top:640px;width:1080px;height:400px"><svg id='lg' style='position:absolute;left:-101.3px;top:-113.4px;overflow:visible' width='1275.6' height='467.7' viewBox='0 0 900 330'><defs><clipPath id='LL'><polygon points='0,0 478,0 412,300 0,300'/></clipPath><clipPath id='RR'><polygon points='478,0 900,0 900,300 412,300'/></clipPath><clipPath id='FF'><rect x='632' y='0' width='160' height='300'/></clipPath></defs><g font-family='U' font-weight='800' font-size='190' text-anchor='middle'><text x='450' y='222' clip-path='url(#LL)' fill='#cfc6b6'>NEUF</text><text x='450' y='222' clip-path='url(#RR)' fill='#141210'>NEUF</text></g><line x1='475.9' y1='40' x2='413.5' y2='262' stroke='#2B3BFF' stroke-width='16' stroke-linecap='round'/></svg></div>
+ <div class="tag" id="q6" style="top:930px;font-family:J;font-weight:500;font-size:40px;letter-spacing:8px;color:var(--ink)">VISUELS &amp; MOTION DESIGN</div>
+ <div id="cta" style="position:absolute;left:0;width:1080px;top:1300px;text-align:center;color:var(--ink)">
+  <div style="display:flex;justify-content:center;align-items:center;gap:20px"><svg width="64" height="64" viewBox="0 0 24 24" fill="#141210"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+<div style="font-family:J;font-weight:500;font-size:40px;letter-spacing:2px;line-height:1.1;text-align:left">ENVOIE TON AFFICHE<br>OU TON IDÉE</div></div>
+  <div style="font-family:U;font-weight:500;font-size:96px;letter-spacing:-3px;margin-top:24px">682 61 12 16</div></div>
+</div>
+<div class="grain"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+function show(id,on){$(id).style.display=on?'block':'none'}
+function op(id,v){$(id).style.opacity=v}
+function render(t){
+ show('s1',t<2.4); show('s2',t>=1.8&&t<4.0); show('s3',t>=4.0&&t<6.5); show('s4',t>=6.5&&t<8.7); show('s5',t>=8.7&&t<12); show('s6',t>=12);
+ $('s2').style.zIndex=0; $('s1').style.zIndex=1;
+ // 1 amateur : tremblement saccadé
+ if(t<2.4){
+  const st=Math.floor(t*12)/12, z=1+0.06*Math.floor(t/0.25)/6;
+  const sx=t<1.5?Math.sin(st*91)*10:0, sy=t<1.5?Math.cos(st*57)*8:0, r=t<1.5?Math.sin(st*33)*1.2:0;
+  const p=eio(seg(t,1.8,2.35));
+  // coupe le long de la barre : moitié gauche / droite
+  const L='polygon(0 0,700px 0,180px 1350px,0 1350px)', Rr='polygon(700px 0,1080px 0,1080px 1350px,180px 1350px)';
+  $('amL').style.clipPath=L; $('amR').style.clipPath=Rr;
+  $('amL').style.transform=`translate(${sx-p*700}px,${sy+p*180}px) rotate(${r-p*6}deg) scale(${z})`;
+  $('amR').style.transform=`translate(${sx+p*700}px,${sy-p*180}px) rotate(${r+p*6}deg) scale(${z})`;
+  $('s1').style.background=p>0?'transparent':'url(am_blur.png) center/cover';
+  op('q1',t<1.5?eo(seg(t,0.1,0.35)):1-seg(t,1.5,1.7));
+  const d=eo(seg(t,1.5,1.8)); const ln=$('cut'); const L2=2110; ln.setAttribute('stroke-dasharray',L2); ln.setAttribute('stroke-dashoffset',L2*(1-d)); ln.style.opacity=1-seg(t,2.1,2.4);
+ }
+ if(t>=1.8&&t<4){ const p=eo(seg(t,1.8,2.6)); $('pro').style.transform=`scale(${1.12-0.12*p})`; op('q2',eo(seg(t,2.4,2.7))); $('q2').style.transform=`translateX(-50%) translateY(${(1-eo(seg(t,2.4,2.7)))*40}px)`; }
+ if(t>=4&&t<6.5){
+  op('q3',eo(seg(t,4.05,4.35)));
+  [['c1',4.1,-5,-150,920],['c2',4.5,4,120,960],['c3',4.9,-1,-10,1000]].forEach(([id,a,rot,x,y])=>{const p=back(seg(t,a,a+0.45));
+   $(id).style.left=(180+x)+'px'; $(id).style.top=(y-450+(1-p)*1200)+'px'; $(id).style.transform=`rotate(${rot*p}deg)`;});
+ }
+ if(t>=6.5&&t<8.7){
+  const steps=[[6.5,560],[7.0,430],[7.5,300],[8.0,0]]; let x=1080; steps.forEach(([a,v])=>{if(t>=a)x=v});
+  const mk=`linear-gradient(to right,transparent ${x-90}px,#000 ${x}px)`; $('stb').style.webkitMaskImage=mk; $('stb').style.maskImage=mk;
+  op('q4',eo(seg(t,6.55,6.85)));
+  const u=seg(t,6.5,8.6), px=60+960*u; $('prg').style.width=(960*u)+'px'; $('phd').style.left=px+'px';
+  [['k1',7.0],['k2',7.5],['k3',8.0]].forEach(([id,a])=>{const kx=60+960*(a-6.5)/2.1; $(id).style.left=(kx-11)+'px'; $(id).style.background=t>=a?'#F3EDE2':'#8f97f0';});
+  const fr=Math.floor((t-6.5)*25); $('tc').textContent='00:00:'+String(Math.floor(fr/25)).padStart(2,'0')+':'+String(fr%25).padStart(2,'0');
+ }
+ if(t>=8.7&&t<12){
+  const pos=tt=>{const p=eo(seg(tt,8.7,10.5)); return [-700+880*p, 1500-1150*p, 0.9+0.25*p]};
+  [['j0',0,1],['j1',.07,.35],['j2',.14,.2],['j3',.21,.1]].forEach(([id,lag,o])=>{const tt=t>=10.5&&id!='j0'?8.7:t-lag; const [x,y,s]=pos(tt);
+    $(id).style.transform=`translate(${x}px,${y}px) scale(${s})`; $(id).style.transformOrigin='0 0'; op(id, id=='j0'?1:(t>=10.5?0:o*(t<10.4?1:0)));});
+  op('fl',t>=10.5?Math.max(0,0.85-4*(t-10.5)):0);
+  op('q5',eo(seg(t,10.6,10.9)));
+ }
+ if(t>=12){
+  const svg=$('lg'); const ne=svg.querySelector("text[clip-path='url(#LL)']"), uf=svg.querySelector("text[clip-path='url(#RR)']"), bar=svg.querySelector('line');
+  ne.style.opacity=eo(seg(t,12.0,12.35)); uf.style.transform=`translateY(${-260*(1-back(seg(t,12.2,12.6)))}px)`; uf.style.opacity=seg(t,12.2,12.3);
+  const bl=360; bar.setAttribute('stroke-dasharray',bl); bar.setAttribute('stroke-dashoffset',bl*(1-eo(seg(t,12.55,12.85))));
+  op('q6',eo(seg(t,12.8,13.1))); op('cta',eo(seg(t,13.0,13.35))); $('cta').style.transform=`translateY(${30*(1-eo(seg(t,13.0,13.35)))}px)`;
+ }
+}
+render(0);
+</script></body></html>

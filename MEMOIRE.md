@@ -346,7 +346,9 @@
 ### 5.6 Motion marketing de 15 s (EN PRÉPARATION, 08/12)
 - Demande : un motion design marketing de **15 s maximum** qui parle de **tous les services**, sans prix.
 - Storyboard v1 : `atelier/projets/neuf-motion/storyboard.md`. Fabrication en code (Playwright image par image + ffmpeg, 0 crédit), en 9:16.
-- En attente de validation : le storyboard, le format, le son et le CTA.
+- Roast indépendant du storyboard : 7,5/10 (« veut tout dire en 15 s »). Montage resserré appliqué.
+- **Vidéo v1** → `livrables/NEUF_motion_15s_v1.mp4` (9:16, 15 s, sans son, 0 crédit). Source : `atelier/projets/neuf-motion/motion_15s_v1.html`.
+- Le son reste à choisir : musique ElevenLabs (estimer d'abord) ou son tendance ajouté dans CapCut.
 
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
