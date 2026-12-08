@@ -299,6 +299,18 @@
     - **Séquence 19 900 F/vidéo** dans le bandeau bleu (20 s créées de zéro, livré en 6 j, soit 995 F la seconde, + logo animé) ;
     - Grand écran 49 900 F/vidéo (45 s, script + voix off, livré en 8 j, sous-titres, 3 formats).
   - CTA : « ENVOIE TON IDÉE » + 682 61 12 16.
+- L'utilisateur a refusé la v1 (« Non, une nouvelle affiche ») : il voulait **une affiche entièrement nouvelle**, pas une déclinaison de l'affiche 1.
+- **Concept « Le banc de montage »**, validé (« Azy »).
+  - **Photo** `saut_1k.png` (ElevenLabs, 248 crédits) : un homme en plein saut, tout en noir, fond crème, flash et traînée de mouvement.
+  - **Affiche v1** → `livrables/NEUF_offres_motion_timeline_v1.png` (source `offres_motion_timeline_v1.html`).
+    - Fond crème, typologo officiel en version crème (NE #c4b9a6 un peu plus foncé pour le fond beige, UF encre, barre Klein courte à vb 40→236). La barre passe derrière le bras, et le poing passe devant le logo (E couvert à 20 %).
+    - Promesse : « Ton idée, / **en mouvement.** / 10, 20 ou 45 secondes. Prix par vidéo. »
+    - **Les offres sont des clips sur une timeline** (règle 0–45 s, 22 px par seconde) :
+      - Frisson : clip hachuré de 10 s ;
+      - **Séquence** : clip bleu Klein de 20 s, avec « soit 995 F la seconde » + logo animé ;
+      - Grand écran : clip noir sur toute la largeur.
+    - Curseur de lecture Klein à 8 s. Pied d'affiche : WhatsApp « ENVOIE TON IDÉE » à gauche, EXPRESS « délai ÷ 2 · +30 % » à droite.
+    - Retiré : « ★ LE + CHOISI », une info inventée.
 
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
