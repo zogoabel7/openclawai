@@ -652,3 +652,4 @@
   - « LUNETTES CHROME HEARTZ » (nom donné par le partenaire) sur deux lignes, aligné à droite ;
   - cheveux du haut de la tête plus effacés : le fondu du bord de la photo épargne les pixels sombres du haut (fond `tout_fond2.png`) ;
   - MODE remis dans la liste, à la demande de l'utilisateur.
+- **v4** → `livrables/kc-store/KC-STORE_tout_v4.png` : logo KC agrandi (170px au lieu de 118, STORE à 23px), « CHEZ » aligné sur sa base.
