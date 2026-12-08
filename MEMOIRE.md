@@ -617,3 +617,8 @@
 - Nouveau prompt réaliste dans le node `ZRw7a24auyR7VXdn34E5` (248 crédits, validé par l'utilisateur). **Bloqué : limite quotidienne de génération d'images du plan gratuit ElevenLabs atteinte** (erreur 429, rien n'a été facturé). Il faut réessayer demain, ou générer sur ChatGPT.
 - Leçon : le plan gratuit ElevenLabs a une limite d'images PAR JOUR, en plus des crédits.
 - **v3** → `livrables/kc-store/KC-STORE_affiche_v3.png` : image réaliste générée par l'utilisateur sur ChatGPT avec mon prompt (`portant_chatgpt.png`, 1122×1402 → `portant_v3.png`). Tombé, plis et vraie ombre flottante. Mise en page de la v2 conservée, étiquette « 4e OFFERT » posée sur le bas du maillot CHRIS (left 888, top 790). Aucun crédit ElevenLabs dépensé.
+- **v4** → `livrables/kc-store/KC-STORE_affiche_v4.png` :
+  - étiquette « 4e OFFERT / non floqué / dès 3 achetés » ;
+  - maillots agrandis de 10 % (autour de (540,594), tringle à environ 385) ;
+  - ombre déplacée juste sous les maillots (y environ 1012–1098), sol nettoyé ;
+  - image `portant_v4.png`.
