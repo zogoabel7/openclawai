@@ -230,6 +230,21 @@
 - Noms de rechange : Étincelle / Déclic / Plein cadre.
 - Ensuite viendront l'affiche marketing motion (SANS prix), puis l'affiche de présentation des offres motion.
 
+### 5.4 Affiche marketing visuels + motion (EN COURS, 08/12)
+
+- **Concept « Arrêt sur image »** (validé).
+  - La photo : une mannequin qui tourne sur elle-même, flash plus pose lente. Le visage est net, le reste laisse des traînées. Fond bleu Klein, mannequin à droite.
+  - Le typologo : NE fixe, UF avec 3 échos fantômes.
+- **Retour de l'utilisateur** : « c'est une affiche marketing, pas une liste de services ». Un seul message fort.
+- **Contenu retenu** :
+  - accroche *« Ils font défiler. / Toi, tu les arrêtes. »* ;
+  - signature *« Un visuel qui arrête le regard. Un motion qui le retient. »* ;
+  - barre de lecture en pause ‖ avec `00:00:03`, **sans phrase d'explication** (refusée comme cliché : le prospect comprend tout seul) ;
+  - micro-fragments : `Arrêt sur image — 1/25 s`, `Tu as 3 secondes.`, `Visuels & motion design` ;
+  - CTA : **« Écris au 682 61 12 16 »**, son choix pour cette affiche ;
+  - aucun prix.
+- La photo n'est pas encore générée (ChatGPT ou ElevenLabs, à décider).
+
 ## 6. Tâches ouvertes (à jour)
 - [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
 - [ ] Motion design : valider les offres (5.3), puis faire l'affiche marketing motion (sans prix), puis l'affiche des offres motion.
