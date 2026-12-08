@@ -250,6 +250,8 @@
     - le flou ne dit pas « arrêt sur image » ;
     - le sujet remplit tout le cadre, il n'y a pas de place pour l'accroche ;
     - la tenue crème se confond avec le texte crème.
+- **Photo essai 2 (ElevenLabs, 248 crédits)** : `strobo_1k.png`, stroboscopique en 4 expositions, réussie.
+- **v1 →** `livrables/NEUF_marketing_motion_v1.png` (source `atelier/projets/neuf-marketing/affiche_m1.html`) : typologo avec échos UF, accroche à gauche, signature, CTA « Écris au », barre de lecture avec images clés ◆ sous les têtes fantômes.
 - **Direction pour un 9/10** : une pose stroboscopique, avec plusieurs expositions nettes et translucides du même mouvement (comme les images clés d'une animation, en écho au UF du logo), un flash dur, de l'attitude, une tenue noire et un sujet plus petit, placé à droite.
 
 ## 6. Tâches ouvertes (à jour)

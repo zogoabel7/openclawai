@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fr;font-style:italic;src:url(../../../tools/node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2)}
+@font-face{font-family:U;font-weight:500;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-500-normal.woff2)}
+@font-face{font-family:U;font-weight:700;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2)}
+@font-face{font-family:U;font-weight:800;src:url(../../../tools/node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:J;font-weight:500;src:url(../../../tools/node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cr:#F3EDE2;--ink:#161412}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:url(photo.png)}
+.t{position:absolute;left:6px;top:24px;width:1000px;text-align:center;font-family:U;font-weight:800;font-size:290px;letter-spacing:-10px;line-height:1;white-space:nowrap}
+.ne{color:#8f97f0;clip-path:polygon(0 0,601px 0,186px 1350px,0 1350px)}
+.uf{color:var(--cr);clip-path:polygon(601px 0,1080px 0,1080px 1350px,186px 1350px)}
+.e1{opacity:.32;transform:translateX(-34px)}.e2{opacity:.18;transform:translateX(-68px)}.e3{opacity:.08;transform:translateX(-102px)}
+.rub{position:absolute;right:44px;top:330px;font-family:J;font-weight:500;font-size:27px;letter-spacing:5px;text-transform:uppercase;color:var(--cr)}
+.acc{position:absolute;left:44px;top:388px;color:var(--cr)}
+.acc i{font-family:Fr;font-size:60px;display:block;line-height:1}
+.acc b{font-family:U;font-weight:700;font-size:66px;letter-spacing:-2px;line-height:1.02;display:block;margin-top:10px}
+.sig{position:absolute;left:44px;top:660px;width:300px;font-family:Fr;font-style:italic;font-size:32px;line-height:1.15;color:var(--cr)}
+.sig p+p{margin-top:16px}
+.sig em{font-family:U;font-style:normal;font-weight:500;font-size:28px}
+.vert{position:absolute;right:30px;top:640px;transform-origin:right top;transform:rotate(-90deg) translateX(0);font-family:J;font-weight:500;font-size:22px;letter-spacing:4px;color:var(--cr);opacity:.85;white-space:nowrap}
+.fade{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(to bottom,rgba(6,12,70,0),rgba(6,12,70,.62))}
+.cta{position:absolute;left:44px;top:1094px;color:var(--cr);text-shadow:0 2px 14px rgba(0,0,40,.5)}
+.cta i{font-family:Fr;font-size:36px;display:block}
+.cta b{font-family:U;font-weight:500;font-size:46px;letter-spacing:-1px;display:block;margin-top:2px}
+.bar{position:absolute;left:44px;width:992px;top:1290px;height:3px;background:rgba(243,237,226,.35)}
+.bar .pg{position:absolute;left:0;top:0;height:3px;width:772px;background:var(--cr)}
+.bar .ph{position:absolute;left:762px;top:-9px;width:21px;height:21px;border-radius:50%;background:var(--cr)}
+.kf{position:absolute;top:-6px;width:14px;height:14px;background:#8f97f0;transform:rotate(45deg)}
+.tc{position:absolute;left:44px;top:1236px;font-family:U;font-weight:500;font-size:27px;color:var(--cr);letter-spacing:1px;display:flex;align-items:center;gap:18px}
+.pz{display:inline-flex;gap:7px}.pz s{width:8px;height:28px;background:var(--cr)}
+.tc span{opacity:.6}
+.tu{position:absolute;right:44px;top:1236px;font-family:Fr;font-style:italic;font-size:30px;color:var(--cr)}
+.grain{position:absolute;inset:0;background:url(grain.png);mix-blend-mode:overlay;opacity:.3}
+</style></head><body>
+<div class="t ne">NEUF</div>
+<div class="t uf e3">NEUF</div><div class="t uf e2">NEUF</div><div class="t uf e1">NEUF</div>
+<svg style="position:absolute;left:0;top:14px" width="1080" height="300"><line x1="594" y1="18" x2="530" y2="240" stroke="#161412" stroke-width="22"/></svg>
+<div class="t uf">NEUF</div>
+<div class="rub">Visuels &amp; motion design</div>
+<div class="acc"><i>Ils font défiler.</i><b>Toi, tu les<br>arrêtes.</b></div>
+<div class="sig"><p>Un visuel qui <em>arrête</em> le regard.</p><p>Un motion qui le <em>retient</em>.</p></div>
+<div class="vert">ARRÊT SUR IMAGE — 1/25 S</div>
+<div class="fade"></div>
+<div class="cta"><i>Écris au</i><b>682 61 12 16</b></div>
+<div class="tc"><span class="pz"><s></s><s></s></span>00:00:03 <span>/ 00:00:20</span></div>
+<div class="tu">Tu as 3 secondes.</div>
+<div class="bar"><div class="pg"></div><div class="kf" style="left:350px"></div><div class="kf" style="left:500px"></div><div class="kf" style="left:640px"></div><div class="ph"></div></div>
+<div class="grain"></div>
+</body></html>
