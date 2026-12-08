@@ -540,3 +540,14 @@
   - offres encore plus espacées (padding de 12/13 px) ;
   - papier décalé vers la gauche (centre x 262, y 1142), qui peut remonter sans toucher le menton : Rafraîchi est bien dans le papier ;
   - bande WhatsApp descendue (centre y 1344, texte à y 1294, interligne 1).
+
+### 5.6 bis — Vidéo motion 15 s v2 « La barre » (2026-12-08)
+- v1 rejetée (« recyclage », « série de photos »). v2 refaite de zéro en code, un seul geste : la barre Klein du logo.
+- 0–1,5 s affiche amateur criarde (PROMO !!!, soleil arc-en-ciel), « Ton affiche fait amateur ? » entière dès l'image 0 → la barre la tranche, les moitiés tombent.
+- 2–4 s la barre devient la règle d'une affiche pro « Chic & Glamour » (boutique fictive de démo), construite en 1 s, tenue 1 s immobile + « Je la rends PRO. ».
+- 4–6,5 s « Ou je t'en crée une. » : 3 coups de barre révèlent POST / STORY / LOGO.
+- 6,5–9 s la barre devient une timeline (playhead, keyframes, timecode) : « Et maintenant, ça bouge. » lettres qui rebondissent.
+- 9–11 s fil social qui défile, la barre frappe : « Toi, tu les arrêtes. »
+- 11–13 s la barre rejoint sa place dans le logo NEUF, lettres qui tombent, CTA WhatsApp 682 61 12 16 ; tout posé à 13 s, 2 s immobiles.
+- Technique : `render(t)` + frames.js à 120 i/s, flou de mouvement = moyenne de 2 sous-images (obturateur 180°), 30 i/s, ffmpeg. Source : `atelier/projets/neuf-motion/motion_15s_v2_build.py`. Livrable : `livrables/NEUF_motion_15s_v2.mp4` (sans son).
+- En attente : retour utilisateur ; son (ElevenLabs avec devis d'abord, ou CapCut).
