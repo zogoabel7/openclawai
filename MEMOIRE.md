@@ -179,8 +179,63 @@
   - Règle de l'utilisateur : **aucune lettre de NEUF recouverte à plus de 30 %**. Mesuré au pixel avec `cov.js` (rendu lettre par lettre) : E 18 %, U 17,5 %. Réglage : Unbounded 800 à 262 px, left 100, top 14.
   - **Attention** : une génération en 2K produit une NOUVELLE image, ce n'est pas un agrandissement.
 
+### 5.3 Motion design : recherche de marché (08/12) et offres PROPOSÉES (à valider)
+
+**Repères du marché (1 € = 655,957 F) :**
+- **Cameroun / Afrique**
+  - ESADISS (Garoua) : short/reel monté 15 000 F livré en 2 à 4 jours, avec titres animés légers ; short en plus à 10 000 F ; sous-titres dès 8 000 F ; logo animé (intro) dès 40 000 F.
+  - NUMERIX (Douala) : motion « tarifs accessibles », sans prix affiché.
+  - Abidjan : studios vidéo dès 500 000 F.
+  - Design de flyer statique à Abidjan : 10 000 à 15 000 F.
+  - Paynelia (France) : flyer animé de 8 s auto-généré à 2,99 € (≈ 2 000 F). C'est le plancher « template » contre lequel on se bat.
+- **Freelances internationaux**
+  - Fiverr :
+    - 5 à 10 s : 25 à 75 $ (≈ 15 000 à 45 000 F), livré en 2 à 3 jours ;
+    - 15 à 30 s : 80 à 200 $, livré en 4 à 5 jours ;
+    - 30 à 60 s : 250 à 650 $, livré en 7 à 10 jours ;
+    - express 24 h : +30 à 50 $.
+  - ComeUp :
+    - 15 s : 60 € (≈ 39 000 F), livré en 2 jours ;
+    - 30 s avec musique : 150 € (≈ 98 000 F), livré en 4 jours ;
+    - 60 s avec voix off : 300 €, livré en 5 jours.
+- **Agences (France)**
+  - Nutz :
+    - 15 s : 495 € (≈ 325 000 F), livré en 48 h ;
+    - 30 s : 980 €, livré en 5 jours ;
+    - 60 s : 1 880 €, livré en 15 jours.
+  - Lafabrica : affiche d'événement animée 500 € (1 semaine), logo animé 200 à 300 €.
+  - MotionLab : 15 à 30 s dès 1 500 €.
+- **Règles du marché**
+  - Le prix suit la durée : 60 s coûte environ 1,5 à 1,8 fois le prix de 30 s.
+  - L'express (24 h) coûte +20 à 50 %.
+  - Formats supplémentaires (story, carré, 16:9) : +10 à 30 %.
+  - Voix off et droits musicaux : c'est le poste le plus cher.
+  - En organique, la durée idéale est de 6 à 15 s.
+
+**Positionnement proposé :**
+- Le motion NEUF, c'est **ton visuel qui bouge** : l'affiche (refaite ou créée) s'anime, avec texte, photo, prix et logo.
+- C'est la suite logique de l'offre visuels, pas un film d'animation.
+
+**Offres PROPOSÉES (prix à la vidéo, en « 900 », leurre, héros puis ancre ; rien n'est encore validé) :**
+
+| Offre | Contenu | Livraison | Prix |
+|---|---|---|---|
+| Leurre | 10 s, ton affiche animée, musique libre, 1 format, 1 retouche | 72 h | 9 900 F |
+| ⭐ Héros | 15 à 20 s, 2 formats (story 9:16 + post 4:5), musique + bruitages, logo animé à la fin, 2 retouches | 48 h | 19 900 F |
+| Ancre | 30 s de pub, script écrit, voix off, sous-titres, 3 formats, 3 retouches | 24 h | 49 900 F |
+
+- **Option express** : envisagée (par exemple +5 000 F pour un livré en 24 h), à confirmer.
+- **Questions posées à l'utilisateur** :
+  - quels outils il utilise (After Effects, CapCut, vidéo IA ?) ;
+  - quelle est sa capacité réelle ;
+  - prix à la vidéo ou forfait mensuel ;
+  - noms des offres ;
+  - voix off par ElevenLabs (coûte des crédits à chaque client).
+- Ensuite viendront l'affiche marketing motion (SANS prix), puis l'affiche de présentation des offres motion.
+
 ## 6. Tâches ouvertes (à jour)
-- [ ] Affiche NEUF concept 1 « La déchirure » : estimer, demander l'accord, générer en 1K, puis en 2K si validé, puis composer en code.
+- [x] Affiche NEUF concept 1 : **v18 VALIDÉE par l'utilisateur (08/12)** → `livrables/NEUF_affiche1_v18.png`, source `atelier/projets/neuf-affiche1/essai3/affiche_v18.html`.
+- [ ] Motion design : valider les offres (5.3), puis faire l'affiche marketing motion (sans prix), puis l'affiche des offres motion.
 - [ ] Affiches NEUF concepts 2 et 3 (les jours suivants).
 - [ ] Offre de Noël NEUF (plus tard).
 - [ ] ZERO2APP : tutoiement de 2 lignes (attend sa réponse).
