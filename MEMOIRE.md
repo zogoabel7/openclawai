@@ -648,3 +648,7 @@
   - prix en **annotations de magazine** : point rouge cerclé sur le produit, filet fin, libellé en capitales espacées et prix en Archivo 44, en blanc sur le pantalon noir ;
   - catégories sans exemples, ÉLECTRONIQUE / SPORT / BIJOUX, puis en rouge « ET TOUT LE RESTE. ».
 - Règle : ne jamais réutiliser d'une affiche à l'autre un même procédé (étiquettes) pour un même client ; ne jamais restreindre un catalogue par des exemples.
+- **v3** → `livrables/kc-store/KC-STORE_tout_v3.png` :
+  - « LUNETTES CHROME HEARTZ » (nom donné par le partenaire) sur deux lignes, aligné à droite ;
+  - cheveux du haut de la tête plus effacés : le fondu du bord de la photo épargne les pixels sombres du haut (fond `tout_fond2.png`) ;
+  - MODE remis dans la liste, à la demande de l'utilisateur.
