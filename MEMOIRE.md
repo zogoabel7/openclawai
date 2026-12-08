@@ -252,6 +252,15 @@
     - la tenue crème se confond avec le texte crème.
 - **Photo essai 2 (ElevenLabs, 248 crédits)** : `strobo_1k.png`, stroboscopique en 4 expositions, réussie.
 - **v1 →** `livrables/NEUF_marketing_motion_v1.png` (source `atelier/projets/neuf-marketing/affiche_m1.html`) : typologo avec échos UF, accroche à gauche, signature, CTA « Écris au », barre de lecture avec images clés ◆ sous les têtes fantômes.
+- **Roast indépendant de la v1 : 7,5/10.** Corrections appliquées en v2 (`livrables/NEUF_marketing_motion_v2.png`, source `affiche_m2.html`) :
+  - curseur à 15 % (3 s sur 20), avec les images clés ◆ avant lui et « Tu as 3 secondes. » collé dessus ;
+  - signature supprimée (elle répétait « arrête ») ;
+  - micro-texte vertical « 1/25 s » supprimé (du jargon) ;
+  - échos du logo en contour APRÈS le F, plus de bouillie sur E et U ;
+  - icône WhatsApp ajoutée.
+  - Non appliqué : le CTA « Envoie MOTION », car l'utilisateur avait choisi « Écris au ». Les prix non plus, car c'est une affiche marketing.
+  - Leçon : **pour vendre du motion, la timeline doit être juste** (temps affiché = position du curseur).
+  - Piste suivante : une **vraie version vidéo** animée en code (HTML + Playwright + ffmpeg, 0 crédit).
 - **Direction pour un 9/10** : une pose stroboscopique, avec plusieurs expositions nettes et translucides du même mouvement (comme les images clés d'une animation, en écho au UF du logo), un flash dur, de l'attitude, une tenue noire et un sujet plus petit, placé à droite.
 
 ## 6. Tâches ouvertes (à jour)
