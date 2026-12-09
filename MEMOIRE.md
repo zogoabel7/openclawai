@@ -660,3 +660,10 @@
   « Sur le fil d'actualité, ton client a le pouce rapide. Ton affiche doit capter son attention sinon il passe simplement à la suivante. ⏱️ / Une affiche amateur, un visuel IA sans direction artistique : il passe sans même lire. / Chez NEUF, chaque affiche et chaque visuel naît d'une vraie idée, portée par une direction artistique précise. Et pour aller plus loin, nous réalisons aussi des animations et des motion designs qui donnent vie à vos visuels. 🎬 / Ils font défiler. Toi, tu les arrêtes. 😉 / 📲 Envoie ton affiche ou ton idée au 682 61 12 16 »
 - Retours de l'utilisateur sur les légendes : pas trop de répétitions ; être concret et nommer clairement le motion design, sans abstraction.
 - Une phrase de légende demandée pour chaque affiche d'offres (proposée le 2026-12-09, en attente).
+
+## 8. Visuel « Ta tête quand tu as pris NEUF au bon moment » (2026-12-09, EN COURS)
+- Idée de l'utilisateur : un visuel chill, sans prise de tête, qui laisse comprendre que ceux qui profitent de NEUF au bon moment, quand les prix sont encore bas, seront tranquilles. **Les prix ne sont pas encore montés** : on annonce seulement que ça risque d'arriver, donc c'est un bluff et on n'affirme aucun fait.
+- Ton : subtil mais compréhensible, façon légende de mème, sans bavardage. **C'est « nous » qui parlons (tutoiement) ; le personnage ne parle pas.** Phrase validée : « Ta tête quand tu as pris NEUF au bon moment. »
+- Image générée (ElevenLabs, 248 crédits, `atelier/projets/neuf-bonmoment/moto_1k.png`) : passager en costume sur une moto-taxi dans les embouteillages de Douala. **Rejetée : « ça fait IA, alors que nous on lutte contre ça ».**
+- Rejetés avant : la chaise dans la rue (cliché), la scène de pluie (trop de sens caché), le personnage qui parle.
+- **Leçon : NEUF se vend contre le visuel IA, donc une photo 100 % générée en scène complexe dessert la marque.** Privilégier une vraie photo, ou de la typographie et du graphisme construits en code.
