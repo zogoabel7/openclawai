@@ -667,3 +667,4 @@
 - Image générée (ElevenLabs, 248 crédits, `atelier/projets/neuf-bonmoment/moto_1k.png`) : passager en costume sur une moto-taxi dans les embouteillages de Douala. **Rejetée : « ça fait IA, alors que nous on lutte contre ça ».**
 - Rejetés avant : la chaise dans la rue (cliché), la scène de pluie (trop de sens caché), le personnage qui parle.
 - **Leçon : NEUF se vend contre le visuel IA, donc une photo 100 % générée en scène complexe dessert la marque.** Privilégier une vraie photo, ou de la typographie et du graphisme construits en code.
+- **Concept retenu :** photo au flash de téléphone, une personne allongée en étoile sur l'herbe, de nuit (référence de l'utilisateur), haut de l'image noir à 60 % pour la phrase. L'utilisateur la génère sur ChatGPT, prompt dans `atelier/projets/neuf-bonmoment/prompt_nuit.md`.
