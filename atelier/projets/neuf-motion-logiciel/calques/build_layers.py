@@ -15,7 +15,11 @@ lem = crop_mask((500, 20, 720, 240))
 # raffinage léger : seuil doux pour des bords nets
 def soft(m, a=.25, b=.75): return np.clip((m-a)/(b-a), 0, 1)
 can, lem = soft(can), soft(lem)
-can[855:, 372:] = 0
+# icône « REFRESHINGLY LEMON » collée au poignet : on ne garde, dans cette zone, que les pixels sombres (peau)
+_L = cv2.cvtColor(np.clip(A, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
+_z = np.zeros_like(can); _z[855:, 372:] = 1
+_keep = (_L < 105).astype(np.float32); _keep = cv2.morphologyEx(_keep, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+can = can*(1-_z) + can*_z*_keep
 np.save('m_can.npy', can); np.save('m_lem.npy', lem)
 
 def dil(m, k): return cv2.dilate((m > .05).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).astype(np.float32)
@@ -72,5 +76,7 @@ def rgba(img, m, name, box):
     x0, y0, x1, y1 = box
     a = np.dstack([img[y0:y1, x0:x1], (m[y0:y1, x0:x1]*255)[..., None]]).astype(np.uint8)
     Image.fromarray(a, 'RGBA').save(name)
+_ic = np.zeros((H, W), np.uint8); _ic[864:906, 378:450] = 255
+A = cv2.inpaint(np.clip(A, 0, 255).astype(np.uint8), _ic, 7, cv2.INPAINT_TELEA).astype(np.float32)
 rgba(A, can, 'can.png', (80, 340, 560, 981)); rgba(A, lem, 'lemon.png', (500, 20, 720, 240))
 print('ok')
