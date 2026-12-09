@@ -671,3 +671,9 @@
 - **v1** → `livrables/NEUF_bonmoment_v1.png` (source `atelier/projets/neuf-bonmoment/affiche_v1.html`, photo ChatGPT `nuit_chatgpt.png`) : photo au flash d'un homme allongé en étoile sur l'herbe, noir à 45 % en haut. Phrase « Ta tête quand tu as pris / NEUF au bon moment. » (Fraunces italique 74 crème, puis Unbounded 800 74 avec NEUF en lavande #8f97f0), typologo NEUF en haut à gauche. Aucun prix, aucune promesse.
 - **v2** → `livrables/NEUF_bonmoment_v2.png` : « Ton mood quand tu as pris NEUF au bon moment. » (à la place de « Ta tête »).
 - **v3** → `livrables/NEUF_bonmoment_v3.png` : bande basse discrète (dégradé noir 230px) avec « VISUELS & MOTION DESIGN » (Jost 28, espacé) à gauche et l'icône WhatsApp + 682 61 12 16 (Unbounded 800, 36px) à droite, lisibles sur un écran de téléphone.
+
+## 9. Nouveau motion : écran de logiciel de montage (déc. 2026)
+- Direction : vidéo d'un écran de logiciel de montage où les scènes se construisent une à une jusqu'au motion design final de 10 s (affiche Coca-Cola de référence). Musique qui monte (violons), sans coupe ni effet. Son plus tard, après validation de l'image.
+- Recherches faites (2 sous-agents) : interface type After Effects en 9:16, calques de l'affiche, séquence 10 s, rendu code image par image avec flou de mouvement.
+- Risques : marque Coca-Cola (usage tiers), source plate 736×981 à découper en calques, éviter le rendu « IA ».
+- Statut : plan présenté, en attente de validation. Storyboard visuel d'abord, rien d'autre avant. Aucun crédit ElevenLabs utilisé.
