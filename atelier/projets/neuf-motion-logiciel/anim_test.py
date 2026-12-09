@@ -9,7 +9,7 @@ SUB = 5
 def load(n): return np.array(Image.open(D+'calques/'+n)).astype(np.float32)
 def premult(a):
     a = a.copy(); a[..., :3] *= a[..., 3:4]/255.0; return a
-plate = cv2.resize(load('plate.png'), (W, H), interpolation=cv2.INTER_CUBIC)
+plate = cv2.resize(np.array(Image.open(D+'cles/chatgpt_plate_propre.png').convert('RGB')).astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
 can0 = premult(load('can.png')); lem0 = premult(load('lemon.png'))
 can = cv2.resize(can0, None, fx=K, fy=K, interpolation=cv2.INTER_CUBIC); lem = cv2.resize(lem0, None, fx=K, fy=K, interpolation=cv2.INTER_CUBIC)
 can[..., :3] = np.minimum(can[..., :3], can[..., 3:4]); lem[..., :3] = np.minimum(lem[..., :3], lem[..., 3:4])

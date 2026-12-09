@@ -20,6 +20,10 @@ _L = cv2.cvtColor(np.clip(A, 0, 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astyp
 _z = np.zeros_like(can); _z[855:, 372:] = 1
 _keep = (_L < 105).astype(np.float32); _keep = cv2.morphologyEx(_keep, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
 can = can*(1-_z) + can*_z*_keep
+_r = can[840:960, 360:520].copy()
+_cl = cv2.morphologyEx(np.pad(_r, 40, mode='edge'), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61)))[40:-40, 40:-40]
+_w = np.zeros_like(_r); _w[864-840:906-840, 378-360:450-360] = 1; _w = cv2.GaussianBlur(_w, (0, 0), 4)
+can[840:960, 360:520] = _r*(1-_w) + np.maximum(_r, _cl)*_w
 np.save('m_can.npy', can); np.save('m_lem.npy', lem)
 
 def dil(m, k): return cv2.dilate((m > .05).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).astype(np.float32)
