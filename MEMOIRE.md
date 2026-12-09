@@ -654,3 +654,9 @@
   - MODE remis dans la liste, à la demande de l'utilisateur.
 - **v4** → `livrables/kc-store/KC-STORE_tout_v4.png` : logo KC agrandi (170px au lieu de 118, STORE à 23px), « CHEZ » aligné sur sa base.
 - **v5** → `livrables/kc-store/KC-STORE_tout_v5.png` : le point de l'annotation Crocs est posé SUR la chaussure (il tombait sur le sol) ; « multiples choix » (les mots du partenaire). Règle : le point d'une annotation doit toujours toucher le produit.
+
+## 7. Textes de publication (légendes) validés
+- **Affiche marketing (visuels + motion), validée par l'utilisateur le 2026-12-09 :**
+  « Sur le fil d'actualité, ton client a le pouce rapide. Ton affiche doit capter son attention sinon il passe simplement à la suivante. ⏱️ / Une affiche amateur, un visuel IA sans direction artistique : il passe sans même lire. / Chez NEUF, chaque affiche et chaque visuel naît d'une vraie idée, portée par une direction artistique précise. Et pour aller plus loin, nous réalisons aussi des animations et des motion designs qui donnent vie à vos visuels. 🎬 / Ils font défiler. Toi, tu les arrêtes. 😉 / 📲 Envoie ton affiche ou ton idée au 682 61 12 16 »
+- Retours de l'utilisateur sur les légendes : pas trop de répétitions ; être concret et nommer clairement le motion design, sans abstraction.
+- Une phrase de légende demandée pour chaque affiche d'offres (proposée le 2026-12-09, en attente).
