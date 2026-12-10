@@ -1,6 +1,6 @@
 import cv2, numpy as np, sys
 D='cles/'
-KEYS=[(2.4,'k02'),(3.0,'k03'),(3.5,'k04'),(4.0,'k05'),(4.25,'k05b'),(4.5,'k06'),(5.5,'k08'),(6.2,'k09'),(7.0,'k10'),(7.7,'k11'),(8.1,'k14')]
+KEYS=[(2.4,'k02'),(3.0,'k03'),(3.5,'k04'),(4.0,'k05'),(4.25,'k05b'),(4.33,'k05c'),(4.42,'k05d'),(4.5,'k06'),(5.5,'k08'),(6.2,'k09'),(7.0,'k10'),(7.23,'k10b'),(7.47,'k10c'),(7.7,'k11'),(8.1,'k14')]
 img={n:cv2.imread(D+n+'.png') for _,n in KEYS}
 dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 def flow(a,b):
