@@ -718,3 +718,4 @@
 - K05c v1 : Gemini a renvoyé K05b IDENTIQUE (il ignore les petits deltas). Nouvelle méthode : je génère des images fantômes (make_blends.py → cles/blend_k05c/k05d/k10b/k10c.png) et Gemini les redessine en une photo nette ; géométrie intermédiaire garantie.
 - Blend K05c + REF/M1/M2 : Gemini a redessiné M2 sans citron (il prend M2 comme base). Correction : joindre UNIQUEMENT le blend, identité portée par le blend lui-même.
 - K05c reçu et validé (cles/k05c.png) : méthode du blend OK ; une seule canette/main/visage, géométrie respectée ; bagues un peu déformées (à surveiller). blend_k05d recalculé à partir de K05c→K06 (u=0,5).
+- K05d v1 de Gemini : tête fausse (yeux ouverts, coiffure différente, bagues fines). Correction faite en code : tête de K06 recalée (+38 px x, −48 px y) et fondue sur K05d → cles/k05d.png (v1 gardée : cles/k05d_v1_tete_a_corriger.png). Reste : bagues de la main plus fines que sur K05/K06 (à surveiller).
