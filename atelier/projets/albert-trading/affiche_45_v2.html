@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AN;src:url(../../tools/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:SE;font-style:italic;src:url(../../tools/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2)}
+@font-face{font-family:BC;font-weight:500;src:url(../../tools/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-500-normal.woff2)}
+@font-face{font-family:BC;font-weight:700;src:url(../../tools/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--nuit:#0B1430;--blanc:#F2F4FA;--bleu:#2B5BFF}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--nuit);color:var(--blanc);font-family:BC;font-weight:500}
+.ab{position:absolute}
+/* grille de graphique */
+.grid{inset:0;background-image:linear-gradient(rgba(242,244,250,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(242,244,250,.055) 1px,transparent 1px);background-size:92.5px 90px;background-position:44px 0}
+.glow{inset:0;background:radial-gradient(ellipse 60% 45% at 62% 40%,rgba(43,91,255,.22),transparent 70%)}
+.mot{left:34px;top:196px;z-index:3;font-family:AN;font-size:338px;line-height:.82;letter-spacing:-2px;color:var(--blanc)}
+.lvl{left:40px;height:0;border-top:1.5px dashed rgba(242,244,250,.45)}
+.photo{left:0;top:0;width:1080px;height:1350px}
+.fond{left:0;right:0;bottom:0;height:330px;background:linear-gradient(transparent,rgba(11,20,48,.86) 45%,var(--nuit))}
+.micro{font-size:17px;letter-spacing:3.5px;text-transform:uppercase}
+.label{left:40px;font-size:20px;letter-spacing:1px;text-transform:uppercase;display:flex;gap:10px;align-items:baseline;transform:translateY(-34px)}
+.label b{font-weight:700;color:rgba(242,244,250,.5);font-size:16px;letter-spacing:2px}
+.tag{background:var(--bleu);font-family:AN;font-size:44px;padding:6px 18px 4px 16px;line-height:1}
+.tag:after{content:"";position:absolute;right:-17px;top:0;border:solid transparent;border-width:27px 0 27px 17px;border-left-color:var(--bleu)}
+.btn{background:var(--bleu);font-family:AN;font-size:34px;letter-spacing:1.5px;padding:17px 30px 15px;display:flex;gap:18px;align-items:center}
+.grain{inset:0;opacity:.17;mix-blend-mode:overlay}
+.step{left:40px;font-size:31px;line-height:1;display:flex;gap:14px;align-items:baseline}
+.step b{font-family:AN;font-weight:400;font-size:26px;color:rgba(242,244,250,.45)}
+.big{font-family:AN;font-size:96px;line-height:.9}
+</style></head><body>
+<div class="ab grid"></div>
+<div class="ab glow"></div>
+<img class="ab photo" src="albert_bougies_v2.png">
+<div class="ab fond"></div>
+
+<img class="ab" src="logo_albert.png" style="left:44px;top:38px;height:40px">
+<div class="ab micro" style="left:104px;top:48px">Guide complet · débutants</div>
+
+<div class="ab" style="left:44px;top:104px;font-family:SE;font-style:italic;font-size:64px;line-height:1;z-index:3">Formation au</div>
+<div class="ab mot">TRADING</div>
+
+<div class="ab micro" style="left:44px;top:522px;opacity:.6">avec</div>
+<div class="ab" style="left:42px;top:548px;font-family:SE;font-style:italic;font-size:58px;line-height:1">Albert<br>Mben</div>
+
+<div class="ab" style="left:44px;top:700px;width:300px;border-top:1.5px dashed rgba(242,244,250,.35)"></div>
+<div class="ab step" style="top:728px"><b>01</b>Lire un graphique</div>
+<div class="ab step" style="top:778px"><b>02</b>Gérer son risque</div>
+<div class="ab step" style="top:828px"><b>03</b>Comprendre<br>les marchés</div>
+
+<div class="ab" style="left:40px;right:40px;top:1132px;border-top:1.5px solid rgba(242,244,250,.4)"></div>
+<div class="ab" style="left:40px;top:1132px;width:1000px;height:12px;background:repeating-linear-gradient(90deg,rgba(242,244,250,.4) 0 1.5px,transparent 1.5px 92.5px)"></div>
+<div class="ab" style="left:40px;top:1128px;width:9px;height:9px;background:var(--blanc);border-radius:50%"></div>
+
+<div class="ab micro" style="left:40px;top:1160px;opacity:.65">Début</div>
+<div class="ab big" style="left:38px;top:1186px">15 DÉC.</div>
+<div class="ab micro" style="left:340px;top:1160px;opacity:.65">Prix</div>
+<div class="ab big" style="left:338px;top:1186px">25 $</div>
+
+<div class="ab btn" style="right:40px;top:1160px">ACHÈTE TA PLACE <span style="font-size:30px">↗</span></div>
+<div class="ab" style="right:40px;top:1246px;display:flex;align-items:center;gap:12px;font-size:31px;font-weight:700;letter-spacing:1px">
+<svg width="34" height="34" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="none" stroke="#F2F4FA" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4 0 .8 0 1 .6l1.2 2.8c.1.4 0 .7-.2 1l-.9 1c-.2.2-.2.5 0 .8a9 9 0 0 0 4.2 3.7c.3.1.6.1.8-.1l1.1-1.3c.3-.3.6-.3.9-.2l2.7 1.3c.4.2.6.5.5.9-.2 1.5-1.5 2.6-3 2.6-4.9-.3-9.6-5-9.9-9.9 0-1.5 1.1-2.9 1.6-3.2z" fill="#F2F4FA"/></svg>
++237 6 86 99 79 20</div>
+
+<svg class="ab grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</body></html>
