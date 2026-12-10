@@ -284,11 +284,12 @@ def matte_citron(f, plaque, can):
     garde = (aire >= 150) | ((aire >= 3) & (lum > 125) & (gain > 20) & ~((cx < 115) & (cy < 95)))
     garde[0] = False
     keep = garde[lab].astype(np.uint8)
-    keep = cv2.dilate(keep, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    keep = cv2.dilate(keep, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
     a *= keep
     # léger épaississement + adoucissement : aucun liseré du citron d'origine
-    a = cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
-    a = cv2.GaussianBlur(a, (0, 0), 1.2)
+    # (halo réduit au strict nécessaire : au-delà, l'ancien contour du menton restait figé)
+    a = cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+    a = cv2.GaussianBlur(a, (0, 0), 0.8)
     return np.clip(a, 0, 1)
 
 
