@@ -17,152 +17,164 @@ const seg=(t,a,b)=>clamp((t-a)/(b-a));
 const lerp=(a,b,u)=>a+(b-a)*u;
 const eIO=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
 const eOut=u=>1-Math.pow(1-u,3);
-const eBack=u=>{const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
-const L={N:{cx:215.5,col:CREAM,eyes:[[-58,-24],[58,-24]]},E:{cx:384,col:CREAM,eyes:[[-34,-26],[14,-26]]},
-         U:{cx:545,col:LAV,eyes:[[-49,-22],[49,-22]]},F:{cx:706,col:LAV,eyes:[[-36,-26],[10,-26]]}};
-const BASE=222, CY=151;
-const OX=-55, OY=778; // vb -> px
-
-function eye(x,y,st,side){
-  // st: gx,gy (-1..1), lid 0..1, type
-  let s='';
-  if(st.type==='x'){return `<g transform="translate(${x} ${y})" stroke="${INK}" stroke-width="5" stroke-linecap="round"><line x1="-11" y1="-11" x2="11" y2="11"/><line x1="11" y1="-11" x2="-11" y2="11"/></g>`}
-  if(st.type==='happy'){return `<path d="M${x-13} ${y+5} Q${x} ${y-12} ${x+13} ${y+5}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
-  const r=st.type==='scared'?19:16, pr=st.type==='scared'?4.5:7.5;
-  s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="3.5"/>`;
-  s+=`<circle cx="${x+st.gx*6}" cy="${y+st.gy*6}" r="${pr}" fill="${INK}"/>`;
-  if(st.lid>0.02){const h=2*r*st.lid; s+=`<path d="M${x-r} ${y-r+h} L${x-r} ${y} A${r} ${r} 0 0 1 ${x+r} ${y} L${x+r} ${y-r+h} Z" fill="${st.col}" stroke="none"/><line x1="${x-r}" y1="${y-r+h}" x2="${x+r}" y2="${y-r+h}" stroke="${INK}" stroke-width="3.5"/>`;
-     // recouvre le haut de l'oeil par la couleur de la lettre
-     s+=`<rect x="${x-r-2}" y="${y-r-3}" width="${2*r+4}" height="${h+2}" fill="${st.col}" clip-path="none"/><line x1="${x-r}" y1="${y-r+h}" x2="${x+r}" y2="${y-r+h}" stroke="${INK}" stroke-width="3.5"/>`}
-  return s;
-}
-function brow(x,y,ang,raise){return `<line x1="${x-14}" y1="${y-raise}" x2="${x+14}" y2="${y-raise}" stroke="${INK}" stroke-width="6" stroke-linecap="round" transform="rotate(${ang} ${x} ${y-raise})"/>`}
-function face(k,st){
-  const e=L[k].eyes; let s='';
-  st.col=L[k].col;
-  e.forEach((p,i)=>{s+=eye(p[0],p[1],st,i)});
-  if(st.type!=='x'&&st.type!=='happy'){
-    e.forEach((p,i)=>{const a=(i===0?st.bL:st.bR);s+=brow(p[0],p[1]-26,a[0],a[1])});
-  }
-  return s;
-}
-function letter(k,tf,st,extra=''){
-  const l=L[k];
-  return `<g transform="${tf}"><text x="${l.cx}" y="${BASE}" font-family="U" font-weight="800" font-size="190" text-anchor="middle" fill="${l.col}">${k}</text>`+
-         `<g transform="translate(${l.cx} ${CY})" opacity="${FACEOP}">${face(k,st)}</g>${extra}</g>`;
-}
-let FACEOP=1;
-const norm=(o)=>Object.assign({gx:0,gy:0,lid:0,type:'n',bL:[0,0],bR:[0,0]},o);
+const eIn=u=>u*u*u;
+const eBack=u=>{const c=2.2;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+// piste de keyframes [[t,v],...] avec ease entre points
+function trk(t,p,e=eIO){if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++){if(t<=p[i][0]){const u=(t-p[i-1][0])/(p[i][0]-p[i-1][0]);return lerp(p[i-1][1],p[i][1],e(u))}}return p[p.length-1][1]}
+const COL={N:CREAM,E:CREAM,U:LAV,F:LAV}, CX={N:215.5,E:384,U:545,F:706}, BASE=222;
+const SC=1.1;
+function glyph(k,s){return `<text x="${CX[k]}" y="${BASE}" font-family="U" font-weight="800" font-size="190" text-anchor="middle" fill="${COL[k]}" ${s||''}>${k}</text>`}
+// pose: x,y,rot,sx,sy autour du pied (cx,222)
+function put(k,P,extra='',inner=''){const cx=CX[k];
+  return `<g transform="translate(${P.x} ${P.y}) translate(${cx} ${BASE}) rotate(${P.rot}) scale(${P.sx} ${P.sy}) translate(${-cx} ${-BASE})">${glyph(k)}${inner}${extra}</g>`}
+function star(cx,cy,r,a,c=CREAM){return `<g transform="translate(${cx} ${cy}) rotate(45) scale(${a})"><path d="M0 ${-r} Q0 0 ${r} 0 Q0 0 0 ${r} Q0 0 ${-r} 0 Q0 0 0 ${-r}Z" fill="${c}"/></g>`}
+function bubble(x,y,s,txt,rot){return `<g transform="translate(${x} ${y}) scale(${Math.max(0,s)}) rotate(${rot})"><text font-family="U" font-weight="800" font-size="84" text-anchor="middle" fill="${CREAM}" stroke="${INK}" stroke-width="7" paint-order="stroke">${txt}</text></g>`}
+function drop(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -22 Q16 2 0 12 Q-16 2 0 -22Z" fill="#9fd4ff" stroke="${INK}" stroke-width="3.5"/></g>`}
 
 function frame(t){
   const sc=document.getElementById('scene');
-  FACEOP=0;
-  let shx=0,shy=0;
-  // --- arrivée de la gauche, arrêt brutal à t=0.40
-  const arr=seg(t,0,0.40);
-  const gx=t<0.40? -1250*Math.pow(1-arr,1.7):0;
-  const speed=t<0.40? 1250*1.7*Math.pow(1-arr,0.7)/0.40/60:0; // ~ vitesse relative
-  const imp=t>=0.40?(t-0.40):-1;
-  if(imp>=0&&imp<0.35){shx=16*Math.sin(imp*75)*Math.exp(-imp*14);shy=7*Math.cos(imp*90)*Math.exp(-imp*16)}
-  const sqz=imp>=0&&imp<0.25?(1-0.07*Math.exp(-imp*20)*Math.cos(imp*60)):1;
+  // ---- arrivée de la gauche, arrêt net à 0.35
+  const T0=0.35, arr=seg(t,0,T0);
+  const gx=t<T0? -1100*Math.pow(1-arr,1.6):0;
+  const speed=t<T0? clamp(1.6*Math.pow(1-arr,0.6),0,1.6):0;
+  const imp=t>=T0?t-T0:-1;
+  let shx=0,shy=0,csx=1,csy=1;
+  if(imp>=0&&imp<0.4){const d=Math.exp(-imp*13);shx=-14*Math.sin(imp*80)*d;shy=9*Math.cos(imp*95)*d;csx=1-0.07*d*Math.cos(imp*55);csy=1+0.05*d*Math.cos(imp*55)}
+  // F qui tombe : camera shake à l'atterrissage
+  const land=t-1.22; if(land>=0&&land<0.45){const d=Math.exp(-land*11);shy+=18*Math.sin(land*70)*d;shx+=5*Math.sin(land*50)*d}
+  const land2=t-3.02; if(land2>=0&&land2<0.35){const d=Math.exp(-land2*13);shy+=10*Math.sin(land2*70)*d}
 
-  // --- états des lettres
-  const wob=seg(t,0.58,1.00), fall=seg(t,1.00,1.22), lift=seg(t,2.40,3.00);
-  const lyingA = 90;
-  let aF=0, tF=[0,0], px=666, py=222;
-  if(t<0.58){aF=0}
-  else if(t<1.00){aF=7*Math.sin((t-0.58)*24)*Math.pow(wob,0.9)*(1+wob*0.6)}
-  else if(t<2.40){aF=lyingA*Math.pow(fall,2)}
-  else if(t<3.00){ // soulève en 2 tentatives puis se redresse
-    const u=lift; const att=u<0.30? lerp(90,76,eIO(u/0.30)) : u<0.45? lerp(76,88,eIO((u-0.30)/0.15)) : lerp(88,0,eIO((u-0.45)/0.55));
-    aF=att}
-  else aF=0;
-  const uF=(aF/90);
-  tF=[ -5*uF*1, -80*uF ];
-  let bounceF=0;
-  if(t>=1.22&&t<1.5){const b=(t-1.22)/0.28;bounceF=-16*Math.abs(Math.sin(b*Math.PI*1.5))*Math.pow(1-b,1.5)}
-  if(t>=3.0&&t<3.3){const b=(t-3.0)/0.3;bounceF=-14*Math.abs(Math.sin(b*Math.PI*1.5))*Math.pow(1-b,1.5)}
-  const fx=(t>=1.22&&t<=3.0)?50:(t<1.22?50*seg(t,1.0,1.22)*uF*0:0); // décalage latéral conservé pendant que F est couchée
-  let offX=(aF>0)?50*uF:0; // se déplace avec l'angle
-  const fTf=`translate(${tF[0]+offX} ${tF[1]+bounceF}) rotate(${aF} ${px} ${py})`;
-  // F : visage
-  let fst=norm({});
-  if(t<0.58) fst=norm({gx:0.3,gy:0,bL:[0,0],bR:[0,0]});
-  else if(t<1.0) fst=norm({type:'scared',gx:0,gy:0,bL:[-15,8],bR:[15,8]});
-  else if(t<2.4) fst=norm({type:'x'});
-  else if(t<3.0) fst=norm({gx:0.6,gy:0.4,bL:[10,0],bR:[-10,0],lid:0.35});
-  else fst=norm({type:t<3.3?'normal':'happy',gx:0,gy:0,bL:[0,3],bR:[0,3]});
-  if(t>=3.0&&t<3.3) fst=norm({type:'scared',bL:[-10,6],bR:[10,6]});
-  if(t>=3.3) fst=norm({type:'happy'});
+  // ---- F
+  let aF, bF=0;
+  if(t<T0) aF=0;
+  else aF=trk(t,[[T0,0],[0.52,9],[0.68,-7],[0.82,13],[0.95,-5],[1.03,24],[1.22,90]],(u)=>u);
+  if(t>=1.03&&t<1.22){const u=(t-1.03)/0.19;aF=lerp(24,90,u*u*u*0.66+u*0.3*u)}
+  else if(t>=1.22&&t<2.3) aF=90;
+  else if(t>=2.3&&t<3.0){const u=seg(t,2.3,3.0);aF= u<0.2? lerp(90,72,eIO(u/0.2)) : u<0.32? lerp(72,87,eIO((u-0.2)/0.12)) : u<0.45? lerp(87,64,eIO((u-0.32)/0.13)) : u<0.55? lerp(64,80,eIO((u-0.45)/0.1)) : lerp(80,-5,eIn(seg(u,0.55,0.98)))}
+  else if(t>=3.0) aF=trk(t,[[3.0,-5],[3.12,3],[3.22,0]]);
+  const f=clamp(aF/90,0,1);
+  if(t>=1.22&&t<1.52){const b=(t-1.22)/0.30;bF=-20*Math.abs(Math.sin(b*Math.PI*1.5))*Math.pow(1-b,1.4)}
+  // inertie : F glisse vers l'avant puis recule à l'arrêt
+  let fSlide= t>=T0? 26*Math.exp(-(t-T0)*7)*Math.sin(clamp((t-T0)*9,0,1.6)) : 0;
+  if(t>=1.0) fSlide*=0;
+  const FP={x:(t<1.03?fSlide:0)+(-5*f)+50*f*(1), y:-80*f+bF, rot:aF, sx:1,sy:1};
+  // pivot du F : (666,222) pendant la chute, pied pendant le wobble
+  let Fsvg;
+  if(t<1.0){const pv=680; Fsvg=`<g transform="translate(${FP.x} 0) translate(${pv} ${BASE}) rotate(${aF}) translate(${-pv} ${-BASE})">${glyph('F')}</g>`}
+  else Fsvg=`<g transform="translate(${FP.x} ${FP.y}) rotate(${aF} 666 222)">${glyph('F')}</g>`;
 
-  // N et E : regard vers F, doute, puis course au premier plan, poussée, retour
-  function helper(k,startRun,endRun,destX,tilt0){
-    const run=seg(t,startRun,endRun), back=seg(t,3.05,3.5);
-    const home=L[k].cx;
-    let x=0,y=0,s=1,rot=0,st=norm({});
-    // regard / doute (1.1-1.8)
-    if(t<0.40){st=norm({gx:1,gy:0})}
-    if(t>=0.40&&t<0.58){st=norm({gx:0.7,gy:0,bL:[0,6],bR:[0,6]})}
-    if(t>=0.58&&t<1.22){st=norm({gx:1,gy:0,type:'scared',bL:[-12,6],bR:[12,6]});rot=0}
-    if(t>=1.22&&t<startRun){const u=seg(t,1.22,1.6); st=norm({gx:1,gy:0.5,lid:0.25,bL:[-14,4],bR:[10,-8*eBack(u)]}); rot=tilt0*eOut(u)}
-    if(t>=startRun&&t<2.4){const e=eIO(run); x=(destX-home)*e; y=34*Math.sin(Math.PI*run)*0+ (30*eIO(Math.min(1,run*1.4)))-0; s=1.12-0.27*e*0+0; s=lerp(1.12,0.82,e);
-        y=lerp(30,10,e)-Math.abs(Math.sin(run*Math.PI*3))*22;
-        st=norm({gx:1,gy:0,bL:[8,0],bR:[-8,0]});rot=-6*run}
-    if(t>=2.4&&t<3.05){x=destX-home;y=10;s=0.82;const u=seg(t,2.4,3.0);rot=-10+3*Math.sin(u*40);st=norm({gx:1,gy:-0.2,lid:0.55,bL:[18,2],bR:[-18,2]})}
-    if(t>=3.05&&t<3.5){const e=eIO(back);x=lerp(destX-home,0,e);y=lerp(10,30,Math.sin(Math.PI*back)*0+eIO(Math.min(1,back*1.4)))*(1-e)+Math.abs(Math.sin(back*Math.PI*3))*-20*(1-e);s=lerp(0.82,1,e);rot=-4*(1-e);st=norm({gx:-0.5,gy:0,type:'normal',bL:[0,2],bR:[0,2]})}
-    if(t>=3.45){st=norm({type:'happy'})}
-    const hy=222; // pied
-    const tf=`translate(${x} ${y}) translate(${home} ${hy}) rotate(${rot}) scale(${s*sqz} ${s/sqz}) translate(${-home} ${-hy})`;
-    // point d'interrogation pendant le doute
-    let extra='';
-    const q=seg(t,1.35,1.55);
-    if(t>=1.35&&t<1.95){const qs=eBack(q)*(t>1.8?1-(t-1.8)/0.15:1);extra=`<g transform="translate(${home+ (k==='N'?-30:30)} ${55}) scale(${Math.max(0,qs)}) rotate(${k==='N'?-12:12})"><text font-family="U" font-weight="800" font-size="84" text-anchor="middle" fill="${CREAM}" stroke="${INK}" stroke-width="7" paint-order="stroke">?</text></g>`}
-    return letter(k,tf,st,extra);
+  // ---- N et E
+  function helper(k,sRun,eRun,destX,phase){
+    const home=CX[k];
+    let P={x:0,y:0,rot:0,sx:1,sy:1}, extra='';
+    const wob=aF<90&&t<1.05?aF:0;
+    if(t<T0){}
+    else if(t<1.22){ // recul d'effroi puis suit le wobble du regard
+      const a=seg(t,T0,0.5);
+      P.rot=-6*eBack(a)*(k==='N'?1:1.2)+0.5*wob; P.sy=1+0.07*Math.sin(Math.PI*a); P.sx=1-0.03*Math.sin(Math.PI*a); P.x=-5*a;
+      if(t>=1.0){const j=seg(t,1.0,1.22);P.rot=lerp(P.rot,-3,j);}
+    }
+    if(t>=1.22&&t<sRun){
+      // choc à l'atterrissage : saut d'effroi puis réflexion
+      const j=seg(t,1.22,1.6);
+      const jump=-34*Math.abs(Math.sin(j*Math.PI))*(k==='N'?1:0.66)*(1-j*0.4);
+      P.y=jump; P.sy=1+0.1*Math.sin(Math.PI*clamp(j*1.6,0,1))-0.1*Math.sin(clamp((j-0.8)*5,0,1)*Math.PI)*0.9; P.sx=2-P.sy;
+      const th=seg(t,1.55,sRun);
+      const side=k==='N'?1:-1;
+      P.rot= (t>=1.6)? (side*9*Math.sin((t-1.6)*8+phase)*Math.min(1,(t-1.6)*5)) +6 : -3;
+      P.x= -4*Math.min(1,th*2);
+      // haussement d'épaules juste avant de se décider
+      const sh=seg(t,sRun-0.28,sRun-0.06); if(sh>0&&sh<1){P.sy*=1-0.1*Math.sin(Math.PI*sh);P.sx*=1+0.06*Math.sin(Math.PI*sh)}
+      const q=seg(t,1.55,1.75);
+      if(t>=1.55&&t<sRun-0.08){extra+=bubble(home+(k==='N'?-34:34),44,eBack(q)*(1-seg(t,sRun-0.2,sRun-0.08)),k==='N'?'?':'?',k==='N'?-14:14)}
+      if(k==='E'&&t>=1.7&&t<sRun-0.1){const d=seg(t,1.7,2.0);extra+=drop(home+60,70+30*d,eOut(d)*(1-seg(t,sRun-0.3,sRun-0.1)))}
+    }
+    if(t>=sRun&&t<eRun){ // bonds en arc par-dessus U
+      const r=seg(t,sRun,eRun), e=eIO(r);
+      P.x=(destX-home)*e; P.y=-150*Math.sin(Math.PI*r)+20*e;
+      P.sy=1+0.12*Math.sin(Math.PI*r); P.sx=2-P.sy; P.rot=-10*Math.sin(Math.PI*r)+4*e;
+      const s=lerp(1,0.66,e); P.sx*=s;P.sy*=s;
+    }
+    if(t>=eRun&&t<2.3){ // reçoit au sol, rebond d'amorti, se place
+      const a=seg(t,eRun,eRun+0.2); P.x=destX-home; P.y=20+0;
+      P.sy=0.66*(1-0.12*Math.sin(Math.PI*a))*1; P.sx=0.66*(1+0.08*Math.sin(Math.PI*a)); P.rot=4;
+      // préparation : s'accroupit
+      const c=seg(t,2.12,2.3);P.sy*=1-0.1*c;P.rot+=-4*c;
+    }
+    if(t>=2.3&&t<3.0){ // pousse : à-coups synchronisés aux 3 efforts de F
+      const u=seg(t,2.3,3.0);
+      const pulse=Math.max(0,Math.sin(u*Math.PI*4.2+phase));
+      P.x=destX-home-14*pulse; P.y=20; P.rot=-12-6*pulse; P.sy=0.66*(1-0.08*pulse); P.sx=0.66*(1+0.05*pulse);
+    }
+    if(t>=3.0&&t<3.6){ // F debout : soulagement, essoufflés, puis reviennent
+      const u=seg(t,3.0,3.15), v=seg(t,3.15,3.55);
+      const e=eIO(v);
+      P.x=lerp(destX-home,0,e); P.y=lerp(20,0,e)-Math.abs(Math.sin(v*Math.PI*2))*30*(1-e)*0.8;
+      const slump=Math.sin(Math.PI*clamp(u,0,1))*0.12*(1-v);
+      P.sy=lerp(0.66,1,e)-slump; P.sx=lerp(0.66,1,e)+slump*0.6; P.rot=lerp(-6,0,e)+3*Math.sin(u*20)*(1-v);
+    }
+    if(t>=3.6){P={x:0,y:0,rot:0,sx:1,sy:1}}
+    if(t<T0+0.001){}
+    P.sx*=csx; P.sy*=1; // l'arrêt brutal écrase aussi les lettres
+    if(t>=T0&&t<T0+0.25&&t<1.22){const d=Math.exp(-(t-T0)*20);P.sx*=1-0.1*d;P.sy*=1+0.08*d}
+    return put(k,P,extra);
   }
-  // U : égocentrique
+  // ---- U égocentrique
   function uLetter(){
-    const u=seg(t,1.1,1.6);
-    let st=norm({gx:-0.6,gy:-0.2}), rot=0, y=0;
-    if(t<0.58) st=norm({gx:1,gy:0.3});
-    else if(t<1.1) st=norm({gx:0.8,gy:0,type:'scared',bL:[-8,6],bR:[8,6]});
-    else {st=norm({gx:-0.8,gy:-0.3,lid:0.6,bL:[10,6*eOut(u)],bR:[-14,-5*eOut(u)]});rot=-5*eOut(u);y=-5*eOut(u)}
-    if(t>=1.9&&t<2.5){st=norm({gx:0.9,gy:-0.6,lid:0.5,bL:[10,6],bR:[-14,-2]})} // suit les autres d'un oeil blasé
-    if(t>=2.5&&t<3.3){st=norm({gx:-0.8,gy:-0.3,lid:0.75,bL:[10,6],bR:[-14,-5]})}
-    if(t>=3.3&&t<3.6){st=norm({gx:0.4,gy:0,type:'normal',bL:[0,-4],bR:[0,-4]})}
-    if(t>=3.6){st=norm({type:'happy'})}
-    const hy=222, home=545;
-    const tf=`translate(0 ${y}) translate(${home} ${hy}) rotate(${rot}) scale(${sqz} ${1/sqz}) translate(${-home} ${-hy})`;
-    // éclat de vanité
-    let extra='';
-    const sp=seg(t,1.7,2.5), sp2=seg(t,2.6,3.3);
-    function star(cx,cy,r,a){return `<g transform="translate(${cx} ${cy}) rotate(45) scale(${a})"><path d="M0 ${-r} Q0 0 ${r} 0 Q0 0 0 ${r} Q0 0 ${-r} 0 Q0 0 0 ${-r}Z" fill="${CREAM}"/></g>`}
-    if(sp>0&&sp<1) extra+=star(600,92,26,Math.sin(Math.PI*sp));
-    if(sp2>0&&sp2<1) extra+=star(500,104,20,Math.sin(Math.PI*sp2));
-    return letter('U',tf,st,extra);
+    let P={x:0,y:0,rot:0,sx:1,sy:1}, extra='', inner='';
+    const a=seg(t,T0,0.5);
+    if(t>=T0&&t<1.2){P.rot=-2*Math.sin(Math.PI*a);P.sy=1+0.05*Math.sin(Math.PI*a)}
+    // il se détourne et se redresse : poitrine bombée, menton levé
+    if(t>=1.25){
+      const u=eBack(seg(t,1.25,1.6));
+      P.rot=-6*u; P.y=-8*u; P.sy=1+0.07*u; P.sx=1-0.03*u;
+      if(t>=1.7&&t<3.0) P.rot+= -1.5*Math.sin((t-1.7)*3.2);
+    }
+    // les autres lui sautent par-dessus : agacé, se tasse et se tourne
+    if(t>=1.95&&t<2.5){const w=Math.sin(Math.PI*seg(t,1.95,2.5)); P.rot+=-7*w; P.sy*=1-0.05*w; P.x+=-4*w}
+    // pendant l'effort il se met en avant, s'admire
+    if(t>=2.45&&t<3.1){const w=eOut(seg(t,2.45,2.7))*(1-seg(t,2.95,3.1)); P.y+=-14*w; P.sy*=1+0.06*w; P.rot+=-3*w}
+    // F debout : il se jette au centre, prend la pose, tout le mérite
+    if(t>=3.05&&t<3.55){const w=Math.sin(Math.PI*seg(t,3.05,3.55)); P.y+=-26*w; const s=1+0.1*w; P.sx*=s; P.sy*=s}
+    if(t>=3.55){P={x:0,y:0,rot:0,sx:1,sy:1}}
+    P.sx*=csx; 
+    // reflet qui balaie le U (vanité)
+    const sw=seg(t,1.55,2.15), sw2=seg(t,2.75,3.3);
+    const clip=`<clipPath id="cu"><text x="545" y="${BASE}" font-family="U" font-weight="800" font-size="190" text-anchor="middle">U</text></clipPath>`;
+    function shine(u){return `<g clip-path="url(#cu)"><rect x="${lerp(430,680,u)}" y="40" width="26" height="220" fill="#fff" opacity="0.8" transform="rotate(18 ${lerp(430,680,u)} 150)"/></g>`}
+    if(sw>0&&sw<1) inner+=shine(sw);
+    if(sw2>0&&sw2<1) inner+=shine(sw2);
+    const sp=seg(t,1.75,2.45), sp2=seg(t,3.1,3.55);
+    if(sp>0&&sp<1) extra+=star(610,86,28,Math.sin(Math.PI*sp));
+    if(sp>0&&sp<1) extra+=star(492,102,18,Math.sin(Math.PI*clamp(sp*1.2-0.2,0,1)));
+    if(sp2>0&&sp2<1) extra+=star(600,70,30,Math.sin(Math.PI*sp2))+star(500,92,20,Math.sin(Math.PI*sp2));
+    return `<defs>${clip}</defs>`+put('U',P,extra,inner);
   }
-  const eN=helper('N',1.9,2.45,1015,4), eE=helper('E',1.8,2.35,900,5);
-  const fSvg=letter('F',fTf,fst);
-  let letters=`<g transform="scale(1 1)">`+letter('N','',norm({}),'')+`</g>`; // placeholder (remplacé ci-dessous)
-  const runningOver = (t>=1.8&&t<3.5);
-  const back=eN, backE=eE;
-  letters = `${uLetter()}${fSvg}${runningOver?'':''}${back}${backE}`;
-  // poussières à l'arrêt
-  let fx2='';
-  if(imp>=0&&imp<0.4){const u=imp/0.4;for(let i=0;i<7;i++){const a=Math.PI*(0.1+0.8*i/6)*-1,d=lerp(10,110,eOut(u))*(0.7+0.3*((i*37)%5)/5);fx2+=`<circle cx="${160+Math.cos(a)*d*(i%2?-1:1)*0+ (-60+i*34)}" cy="${222+Math.sin(a)*d*0.5}" r="${lerp(6,2,u)*(1+(i%3)*0.3)}" fill="${CREAM}" opacity="${0.6*(1-u)}"/>`}}
+  const eN=helper('N',1.95,2.3,1010,0), eE=helper('E',1.85,2.2,884,1.6);
+  // ordre : U, F, puis N/E au premier plan
+  let letters=`${uLetter()}${Fsvg}${eE}${eN}`;
+  // poussière à l'arrêt et à l'impact de F
+  let dust='';
+  function puff(cx,u,n,sp){for(let i=0;i<n;i++){const dir=i%2?1:-1,d=lerp(10,sp,eOut(u))*(0.6+0.4*((i*37)%5)/5);dust+=`<circle cx="${cx+dir*d*(0.4+i/n)}" cy="${222-14*Math.sin(u*3)-i*2}" r="${lerp(9,3,u)*(1+(i%3)*0.35)}" fill="${CREAM}" opacity="${0.55*(1-u)}"/>`}}
+  if(imp>=0&&imp<0.4)puff(150,imp/0.4,7,90);
+  if(land>=0&&land<0.5)puff(716,land/0.5,8,120);
+  if(land2>=0&&land2<0.4)puff(690,land2/0.4,6,80);
   // traînées de vitesse
   let streaks='';
-  if(t<0.42){const sp=clamp(speed*0.9,0,1.6);
-    for(let i=0;i<10;i++){const yy=90+i*27+((i*53)%17);const len=300+((i*71)%190)*sp+300*sp;const x1=-1250*Math.pow(1-arr,1.7)+ (i%3)*40 ;streaks+=`<line x1="${x1-len}" y1="${yy}" x2="${x1+20}" y2="${yy}" stroke="${CREAM}" stroke-width="${3+(i%3)*2}" stroke-linecap="round" opacity="${Math.min(0.55,0.35*sp)}"/>`}}
-  // échos de vitesse
+  if(t<T0+0.03){const sp=speed;
+    for(let i=0;i<12;i++){const yy=62+i*16+((i*53)%9);const len=160+((i*71)%120)+260*sp;const x1=gx+ (i%3)*25;streaks+=`<line x1="${x1-len}" y1="${yy}" x2="${x1+30}" y2="${yy}" stroke="${CREAM}" stroke-width="${2+(i%3)*1.8}" stroke-linecap="round" opacity="${Math.min(0.6,0.4*sp)}"/>`}}
   let echoes='';
-  if(t<0.40&&speed>0.2){for(let k=5;k>=1;k--){echoes+=`<g transform="translate(${-k*speed*60} 0)" opacity="${0.16*(1-k/6)*Math.min(1,speed)}">${['N','E','U','F'].map(q=>`<text x="${L[q].cx}" y="${BASE}" font-family="U" font-weight="800" font-size="190" text-anchor="middle" fill="${L[q].col}">${q}</text>`).join('')}</g>`}}
-  // barre finale (coup de lame)
+  if(t<T0&&speed>0.2){for(let k=6;k>=1;k--){echoes+=`<g transform="translate(${-k*speed*34} 0)" opacity="${0.2*(1-k/7)*Math.min(1,speed)}">${['N','E','U','F'].map(q=>glyph(q)).join('')}</g>`}}
+  // barre finale
   let bar='';
-  const b=seg(t,3.75,3.92);
+  const b=seg(t,3.78,3.95);
   if(b>0){const X=y=>490-90*(y+10)/320;const y2=lerp(40,262,eOut(b));bar=`<line x1="${X(40)}" y1="40" x2="${X(y2)}" y2="${y2}" stroke="${KLEIN}" stroke-width="16" stroke-linecap="round"/>`}
-  const flash=t>=3.75&&t<3.88?0.25*(1-(t-3.75)/0.13):0;
-  sc.setAttribute('transform',`translate(${OX+gx+shx} ${OY+shy})`);
-  sc.innerHTML=`${streaks}${echoes}${letters}${fx2}${bar}`;
+  const flash=t>=3.78&&t<3.9?0.25*(1-(t-3.78)/0.12):0;
+  // caméra : léger suivi vers la droite pendant l'action, retour au centre
+  const pan=-165*eIO(seg(t,1.7,2.4))*(1-eIO(seg(t,3.0,3.6)));
+  const camZoom=1+0.04*Math.sin(Math.PI*seg(t,1.2,1.5))*0 + 0.03*Math.exp(-Math.max(0,t-T0)*6)*(t>=T0?1:0);
+  sc.setAttribute('transform',`translate(${540+pan+shx} ${1010+shy}) scale(${SC*camZoom*csx} ${SC*camZoom*csy}) translate(-452 -151) translate(${gx} 0)`);
+  sc.innerHTML=`${streaks}${echoes}${dust}${letters}${bar}`;
   document.getElementById('bg').style.filter=`brightness(${1+flash*3})`;
 }
 function render(t){frame(t)}
