@@ -198,3 +198,14 @@ Do NOT return K05 unchanged. Change exactly these things:
 3. HAND: the hand has reached the can: fingertips touching its right edge (x 44%-50%, y 55%-75%), the four fingers about to curl around it; the arm is continuous from the shoulder to the hand, the blazer sleeve folded and the cuff visible at the bottom right.
 4. SPLASH: the crown of the splash has fallen apart into about 30 sharp droplets falling around the can, a juice streak on the can's side.
 ```
+
+
+**K05b v2 (4,25 s) : v1 refusée (Gemini n'a appliqué que le point 4, gouttes)** Joindre : REF, M1, M2, K05 ; nouvelle conversation.
+```
+Edit the fourth attached image (K05). Vertical portrait 3:4. Keep the same wall, blazer, lighting, the woman's identity as in the second attached image, and the same hand (gold rings, yellow nails) as in the third attached image. ONE can, no lemon, no text.
+Make exactly THREE changes, all clearly visible:
+A. ZOOM OUT: the camera pulls back so that the can looks visibly SMALLER than in K05, only about 85% of its size in K05 (the can goes from 66% to 56% of the image height, its top rim moves DOWN from y 25% to y 31%). Because the camera moved back, the woman's mouth and chin now appear at the top of the image (lips at y 5%, chin at y 12%), lips closed.
+B. THE HAND TOUCHES THE CAN: the fingertips are now on the right edge of the can (x 44%-50%), the fingers starting to curl around it, with the thumb behind the can. The arm stays connected to the shoulder, the sleeve folded.
+C. The splash has become about 30 droplets falling around the can.
+Everything else stays the same. If the can is not visibly smaller and the lips are not visible, the result is wrong.
+```
