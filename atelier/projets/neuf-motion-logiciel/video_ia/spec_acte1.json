@@ -1,0 +1,44 @@
+{
+ "negative": "worst quality, low quality, blurry, smeared, distorted text, warped letters, mirrored text, unreadable logo, deformed can, melting, morphing, deformed hands, extra fingers, fused fingers, distorted face, duplicate, ghosting, jittery, flicker, frozen, static, stiff, watermark, subtitles, cartoon, CGI, 3d render",
+ "jobs": [
+  {
+   "name": "acte1",
+   "w": 672,
+   "h": 896,
+   "frames": 97,
+   "fps": 24,
+   "steps": 40,
+   "guidance": 3.0,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "High-end beverage commercial, photorealistic, vertical close-up. A yellow Coca-Cola Zero Azucar Limon can with crisp black Coca-Cola script stands upright in front of the chest of a Black woman wearing an oversized mustard-yellow blazer, against a seamless warm yellow studio wall. The can stays perfectly still and sharp while cold condensation droplets slowly slide down its metal. The woman breathes calmly: her chest, the blazer lapels and her shoulders rise and fall gently and the fabric shifts slightly. A fresh halved lemon drifts down into the top right corner, tilts, and a thin glistening stream of lemon juice pours onto the top of the can, bursting into small sparkling droplets that arc and fall with real gravity. Her right hand with yellow nail polish and gold rings rises from below and wraps around the can. Warm golden studio lighting, soft shadows, crisp focus, smooth continuous slow camera push-in, natural real-time motion, 35mm film grain.",
+   "conditions": [
+    {
+     "image": "cles/m3.png",
+     "frame": 0
+    },
+    {
+     "image": "cles/k02.png",
+     "frame": 58,
+     "strength": 0.9
+    },
+    {
+     "image": "cles/k03.png",
+     "frame": 72,
+     "strength": 0.9
+    },
+    {
+     "image": "cles/k04.png",
+     "frame": 84,
+     "strength": 0.9
+    },
+    {
+     "image": "cles/k05.png",
+     "frame": 96
+    }
+   ]
+  }
+ ]
+}
