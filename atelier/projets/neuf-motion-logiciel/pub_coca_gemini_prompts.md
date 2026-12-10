@@ -138,10 +138,10 @@ Continue from the previous image (K09), EXACTLY the same framing, same can, same
 [BIBLE]
 Camera C4 as M2. The woman: wide open smile (smile 100%), teeth visible, cheeks high, eye corners crinkled, eyes at the camera lens, head tilted 4 degrees toward her right (the left of the image). The can is 3% larger than in M2, upper rim at y 36%. 25 suspended droplets; area x 55%-95%, y 40%-95% free.
 ```
-**K12 (8,0 s) : C2**
+**K12 (8,0 s) : la caméra approche (canette ≈62 %), gouttes qui glissent ; K11 sautée (K10 est déjà le grand sourire)**
 ```
 [BIBLE]
-Camera C2: the can is 66% of the image height, centred at x 35%, y 58%, held by the hand as in M2. The woman's mouth is visible at the top (y 8%), smile 85%, teeth visible. Five round droplets of about 1.5% of the image width slide down the can's label, with thin wet trails behind them. 18 droplets in the air.
+Continue from the previous image (K10). The camera moves IN on the can: the can must look clearly LARGER than in the previous image (1.3 times): about 34% of the image width (x 17%-51%), 62% of the image height (upper rim y 30%, bottom y 92%), centred at x 34%. Same hand and arm holding the can. The woman's face is cropped by the top edge: only her lower face remains, mouth at the very top edge (y 3%), the smile still wide (85%), teeth visible, same face identity as M1. NO lemon. Five round droplets of about 1.5% of the image width slide down the can's label, with thin wet trails behind them. About 15 droplets in the air.
 ```
 **K13 (8,6 s) : C0, macro**
 ```
@@ -153,10 +153,10 @@ Camera C0, extreme macro on the can's label: the can fills the whole image width
 [BIBLE]
 Camera C3 as in K06 (can 58% of the image height, centred x 33%, y 60%, held by the hand). The woman: smile 90%, eyes at the camera lens (her eyes at the very top edge, her mouth at y 16%). 20 droplets falling, some beads sliding on the can.
 ```
-**K15 (10,0 s) : C4, pose finale**
+**K15 (10,0 s) : C4, pose finale, sans citron**
 ```
 [BIBLE]
-Camera C4 as M2 (can x 17%-44%, upper rim y 38%; hand x 33%-66%, y 57%-87%; lemon at x 83%, y 13%). The woman: warm smile (smile 80%), eyes at the camera lens, head tilted 1 degree. 14 droplets in the air. The area x 55%-95%, y 40%-95% is a clean smooth yellow wall with no droplet and no object (it will receive text later).
+Camera C4 = the framing of K10 (can x 17%-43%, upper rim y 38%, bottom y 86%; hand x 33%-66%, y 52%-85%). NO lemon. The woman: warm smile (smile 80%), eyes at the camera lens, head tilted 1 degree. About 14 droplets in the air. The area x 55%-95%, y 40%-95% is a clean smooth yellow blazer/wall with no droplet and no object (it will receive text later).
 ```
 
 ---
