@@ -698,3 +698,4 @@
 - Étape 0 Gemini terminée : M3 reçu → `cles/m3.png` (canette droite, étiquette de face OK, mais 66 % de hauteur, bord haut y≈25 %, bas y≈91 %, centrée x≈34 % : pas les 80 % demandés). Décision : C1 = cadrage réel de M3 ; K02 recalé ; K03–K05 à recaler (canette 63→60 %) au fur et à mesure. Prochaine étape : K02.
 - K02 reçu et validé → cles/k02.png. K03 recalé (canette 63 %).
 - K03 reçu et validé → cles/k03.png (Gemini ne recule pas : canette reste à 66 %, le zoom arrière sera fait en code). K04 recalé même cadrage.
+- K04 reçu et validé (éclaboussure OK, ~20 gouttes, citron peu monté) → cles/k04.png. K05 recalé.

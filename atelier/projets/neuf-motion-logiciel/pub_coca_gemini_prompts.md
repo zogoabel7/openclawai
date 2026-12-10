@@ -100,10 +100,10 @@ Camera slightly further than the previous image: the can is 63% of the image hei
 [BIBLE]
 Continue from the previous image (K03), EXACTLY the same framing: the can is 66% of the image height, centred at x 34%, upper rim at y 25%, bottom at y 91%, upright, no hand. The juice thread hits the upper rim at (38%, 25%): a burst of about 30 sharp droplets radiates up and sideways from that point, reaching up to 25% of the image width away, with a soft bright flare on the rim. The lemon is rising away: centred at x 62%, y 6%, 22% of the image width, partly cut by the top edge. The woman's chin stays at the top edge (y 8%).
 ```
-**K05 (4,0 s) : C2**
+**K05 (4,0 s) : même cadrage que K04**
 ```
 [BIBLE]
-Camera C2, same framing as the previous image. The splash is at its peak: 40 sharp droplets spread across x 10%-70%, y 5%-70%, and a juice streak 12% of the image height runs down the can's side. The lemon has left the frame. NEW: four fingertips with gold rings and short yellow nails enter from the right edge at y 62%-82% (x 88%-100%). Mouth at y 8%, lips closed (smile 0%).
+Continue from the previous image (K04), EXACTLY the same framing: the can is 66% of the image height, centred at x 34%, upper rim at y 25%, bottom at y 91%, upright. Keep the can, the blazer and the wall pixel-identical in position and size. The splash is at its peak: about 40 sharp droplets spread across x 10%-70%, y 5%-70% of the image, and a juice streak 12% of the image height runs down the can's side from the rim. The lemon has left the frame (no lemon visible). NEW: four fingertips of the same hand as in M2 (gold rings, short yellow nails, deep warm brown skin) enter from the right edge at y 62%-82% (x 85%-100%), reaching toward the can. The woman's chin stays at the top edge (y 8%).
 ```
 **K06 (4,5 s) : C3**
 ```
