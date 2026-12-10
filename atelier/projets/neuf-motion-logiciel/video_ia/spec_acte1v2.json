@@ -1,0 +1,40 @@
+{
+ "negative": "worst quality, low quality, blurry, smeared, distorted text, warped letters, mirrored text, unreadable logo, deformed can, melting, morphing, deformed hands, extra fingers, fused fingers, distorted face, duplicate, ghosting, jittery, flicker, frozen, static, stiff, watermark, subtitles, cartoon, CGI, 3d render, frozen pose, still image, slideshow, static body, translucent hand, transparent fingers, ghost hand, motion smear, melting fingers, mesh splash, foggy spray, stains on skin, lemon dissolving",
+ "jobs": [
+  {
+   "name": "acte1v2",
+   "w": 672,
+   "h": 896,
+   "frames": 97,
+   "fps": 24,
+   "steps": 40,
+   "guidance": 3.5,
+   "seeds": [
+    23,
+    42,
+    101
+   ],
+   "prompt": "High-end beverage commercial, real 35mm photograph in motion, vertical close-up, one continuous take. A yellow Coca-Cola Zero Azucar Limon can stands upright and still in front of the chest of a Black woman in an oversized mustard-yellow blazer, seamless warm yellow studio wall. She is alive and breathing deeply and slowly: her chest visibly rises and falls, her shoulders lift and settle, the blazer lapels shift and fold with each breath, her chin tilts slightly to the left and back, her gold hoop earring sways gently. From the first frame to the last she never stops moving. After one second, a fresh halved lemon, solid and rigid, slowly descends from the top right corner into the frame, rotating slightly, then tilts over the can and a single thin continuous stream of lemon juice pours straight down onto the top rim of the can, splashing into distinct round droplets that fall with gravity. The camera drifts very slowly closer. Warm golden key light, soft shadows, crisp focus, constant speed, natural real-time motion, subtle film grain.",
+   "conditions": [
+    {
+     "image": "cles/m3.png",
+     "frame": 0
+    },
+    {
+     "image": "cles/k02.png",
+     "frame": 48,
+     "strength": 0.6
+    },
+    {
+     "image": "cles/k03.png",
+     "frame": 72,
+     "strength": 0.7
+    },
+    {
+     "image": "cles/k04.png",
+     "frame": 96
+    }
+   ]
+  }
+ ]
+}
