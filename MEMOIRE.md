@@ -694,3 +694,4 @@
 - Logo animation v4 : N et E gardent EXACTEMENT leur taille (plus de réduction, scène à échelle 1.0, caméra qui suit davantage à droite) ; spacing N/E corrigé. Fichier : livrables/NEUF_logo_animation_v4.mp4.
 - Logo animation v5 : U beaucoup moins incliné (≈2° max au lieu de 6–7°). Fichier : livrables/NEUF_logo_animation_v5.mp4.
 - Étape 0 Gemini : M1 reçu (femme nette sans canette, 864×1152, 3:4, visage/yeux fermés/boucles OK) → `cles/m1.png`. Prochaine étape : M2 (REF + m1).
+- Étape 0 Gemini : M2 reçu (scène complète nette, 864×1152) → `cles/m2.png`. Prochaine étape : M3 (REF + m2).
