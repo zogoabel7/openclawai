@@ -106,10 +106,12 @@ Continue from the previous image (K03), EXACTLY the same framing: the can is 66%
 Continue from the previous image (K04), EXACTLY the same framing: the can is 66% of the image height, centred at x 34%, upper rim at y 25%, bottom at y 91%, upright. Keep the can pixel-identical in position and size. The splash is at its peak: about 40 sharp droplets spread across x 10%-70%, y 5%-70%, and a juice streak 12% of the image height runs down the can's side. The lemon has left the frame.
 NEW, ANATOMICALLY CONTINUOUS: the woman's arm on the right side of the image is lifting toward the can. The yellow blazer sleeve (previously hanging still) now moves with the arm: the shoulder rises slightly (top of the shoulder at y 36% instead of 39%), the sleeve fabric bunches and folds differently, and the forearm rises diagonally from the bottom edge (x 62%-95% at y 100%) toward the can, with the blazer cuff visible at the wrist (y 88%-100%). The hand at the end of this arm (same hand as in M2: four gold rings, short yellow nails, deep warm brown skin) has its fingers open, fingertips at x 55%-68%, y 62%-80%, reaching toward the can. The arm must be fully connected from the shoulder to the hand, no floating hand, nothing entering from the image border without an arm behind it. The woman's chin stays at the top edge (y 8%).
 ```
-**K06 (4,5 s) : C3**
+**K06 (4,5 s) : C3, la caméra recule vraiment (canette 58 %), la main saisit la canette, bras continu**
 ```
 [BIBLE]
-Camera C3: the can is 58% of the image height, centred at x 33%, y 60% (upper rim at y 31%, bottom at y 89%). The hand wraps around the can: fingers curled around its right side, hand spanning x 36%-68%, y 52%-85%, four gold rings, short yellow nails, same hand as in M2. The woman's face: eyes at the very top edge (y 2%), mouth at y 16%, chin at y 25%; eyes closed, lips closed and relaxed (smile 0%). 25 falling droplets around the can.
+Continue from the previous image (K05). The camera now clearly pulls BACK: the can must look visibly SMALLER than in the previous image: 58% of the image height, 31% of the image width (x 18%-49%), upper rim at y 31%, bottom at y 89%, centred at x 33.5%, upright.
+The woman now shows more of her face: eyes at the very top edge (y 2%), mouth at y 14%, chin at y 22%; eyes closed, lips closed and relaxed (smile 0%), same face identity as M1.
+THE HAND WRAPS THE CAN, anatomically continuous: her arm on the right side of the image comes up from the bottom edge, blazer sleeve bunched with the cuff visible at the wrist, the shoulder slightly raised and the sleeve folds moving with the arm. Fingers curled around the right side of the can, hand spanning x 36%-66%, y 52%-85%, four gold rings, short yellow nails, same hand as in the third attached image (M2). No floating hand. About 25 sharp droplets falling around the can, the juice streak on its side. No lemon.
 ```
 **K07 (5,0 s) : C3 (option)**
 ```
