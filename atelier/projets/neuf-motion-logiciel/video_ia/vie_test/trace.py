@@ -1,6 +1,6 @@
 import sys,cv2,numpy as np
 names=['veste_g','veste_d','revers_d','cou','machoire','boucle']
-fichiers=[('acte1v2_s23.mp4',(150,150,150)),('acte1v2_s23_vie.mp4',(40,40,220))]
+fichiers=[('acte1v2_s23.mp4',(150,150,150)),('v3.mp4',(40,40,220))]
 tiles=[]
 for i,n in enumerate(names):
   im=np.full((260,520,3),255,np.uint8); ymax=0.6

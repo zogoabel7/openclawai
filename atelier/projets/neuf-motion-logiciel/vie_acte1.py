@@ -56,7 +56,7 @@ P = dict(
     fin=96.0,            # fin d'expiration = image 96 (raccord k04) ; expiration 44 images = 1,8 s
     A_v=5.5,             # montée verticale du haut du buste (px)
     A_exp=0.010,         # expansion horizontale de la cage thoracique (1 %)
-    A_exp_v=0.0085,      # expansion verticale (étirement total ≤ 1,2 %, pas de gélatine)
+    A_exp_v=0.0080,      # expansion verticale (étirement total ≤ 1,2 %, pas de gélatine)
     centre_exp=(336.0, 535.0),
     w_v_bas=0.6,         # le bas du cadre monte aussi (60 %) : le buste se soulève en bloc
     ombre=0.025,         # les ombres des revers se creusent à l'inspiration (± 1,25 %)
@@ -64,7 +64,7 @@ P = dict(
     levre=0.6,           # la lèvre inférieure s'entrouvre au début de l'expiration (px)
     A_s=2.3,             # transfert de poids latéral (px au niveau des épaules)
     A_micro=0.55,        # micro-mouvements de posture (px), jamais tout à fait immobile
-    A_micro_tete=0.7,
+    A_micro_tete=1.1,     # micro-mouvements de la tête (px)
     A_tilt=0.9,          # inclinaison des épaules (px aux bords)
     periode_sway=96.0,   # balancement lent (images)
     phase_sway=None,     # calculée : passage à zéro au sommet du souffle (image 52)
@@ -155,7 +155,7 @@ def poids_statiques():
     # inclinaison des épaules : zone des épaules
     w['tilt'] = lisse(120.0, 260.0, YY) * (1 - lisse(330.0, 600.0, YY))
     # tête (visage, mâchoire) : 1 en haut, 0 au milieu du cou
-    w['tete'] = 1 - lisse(70.0, 165.0, YY)
+    w['tete'] = 1 - lisse(45.0, 215.0, YY)
     # boucle d'oreille (anneau doré autour de (63, 30))
     r = np.hypot(XX - 63.0, YY - 30.0)
     w['boucle'] = 1 - lisse(34.0, 52.0, r)
@@ -207,13 +207,20 @@ def lire(chemin):
     return im
 
 
+# Encodage UNIQUE des masters des trois actes (même netteté à chaque coupe) :
+#   libx264, preset slow, crf 12, sans images B (-bf 0 : pas de scintillement alterné du tissu),
+#   tune grain (le grain n'est pas lissé d'une image à l'autre), yuv444p, 24 i/s.
+# La livraison finale (téléphone, yuv420p) se fait au montage, en un seul réencodage.
+ENCODAGE = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-bf', '0', '-tune', 'grain',
+            '-pix_fmt', 'yuv444p', '-r', '24']
+
+
 def ecrire(images, chemin, crf=12):
+    enc = list(ENCODAGE)
+    enc[enc.index('-crf') + 1] = str(crf)
     p = subprocess.Popen(
         ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}',
-         '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf),
-         # sans images B + réglage grain : pas de scintillement alterné du tissu à l'encodage
-         '-bf', '0', '-tune', 'grain',
-         '-pix_fmt', 'yuv444p', '-r', '24', chemin], stdin=subprocess.PIPE)
+         '-r', '24', '-i', '-'] + enc + [chemin], stdin=subprocess.PIPE)
     for f in images:
         p.stdin.write(np.ascontiguousarray(f).tobytes())
     p.stdin.close()
@@ -250,13 +257,32 @@ def matte_citron(f, plaque, can):
     d = np.abs(f.astype(np.float32) - plaque).max(2)
     d = cv2.GaussianBlur(d, (0, 0), 1.0)
     a = np.clip((d - 7.0) / 12.0, 0, 1)
+    # le citron et le jus ÉCLAIRCISSENT toujours ce qu'ils couvrent ; un pixel sombre qui s'est
+    # assombri est une dérive de la peau (lèvre, menton) : il doit suivre le corps, pas le citron
+    Lf0 = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    Lp0 = cv2.cvtColor(np.clip(plaque, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    peau = (1 - lisse(105.0, 125.0, Lf0)) * (1 - lisse(0.0, 6.0, Lf0 - Lp0)) * (1 - lisse(110.0, 130.0, Lp0))
+    a *= 1 - peau
     # le citron et le jus n'existent que dans le haut du cadre (jusqu'au rebord de la canette)
     a *= 1 - lisse(250.0, 290.0, YY)
     # on ignore les petits bruits isolés de compression
+    # On ne garde que ce qui est vraiment citron ou jus : les grandes taches (citron, filet) et
+    # les petites taches CLAIRES qui éclaircissent l'image (gouttes de jus). Les petits écarts de
+    # la source sur la lèvre, le menton ou la boucle d'oreille (dérive IA de 1 px) sont exclus :
+    # recollés sans déformation, ils dédoublaient les contours.
     core = (a > 0.5).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(core, 8)
-    garde = np.zeros(n, bool)
-    garde[1:] = st[1:, cv2.CC_STAT_AREA] >= 4
+    Lf = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    Lp = cv2.cvtColor(np.clip(plaque, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    idx = lab.reshape(-1)
+    cnt = np.bincount(idx, minlength=n).astype(np.float32) + 1e-6
+    lum = np.bincount(idx, Lf.reshape(-1), minlength=n) / cnt
+    gain = np.bincount(idx, (Lf - Lp).reshape(-1), minlength=n) / cnt
+    cy = np.bincount(idx, YY.reshape(-1), minlength=n) / cnt
+    cx = np.bincount(idx, XX.reshape(-1), minlength=n) / cnt
+    aire = st[:, cv2.CC_STAT_AREA]
+    garde = (aire >= 150) | ((aire >= 3) & (lum > 125) & (gain > 20) & ~((cx < 115) & (cy < 95)))
+    garde[0] = False
     keep = garde[lab].astype(np.uint8)
     keep = cv2.dilate(keep, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
     a *= keep
@@ -273,11 +299,13 @@ Y_SORTIE = 797.0   # rebord inférieur argenté : la goutte passe dessous et dis
 # A suit le chemin humide laissé par B (comme sur une vraie canette).
 GOUTTES = [
     dict(nom='B', x=246.0, y=710.0, rx=6.5, ry=8.5, t0=8, acc=0.08, v0=0.20),
-    dict(nom='C', x=209.0, y=622.0, rx=6.0, ry=7.5, t0=22, acc=0.12, v0=0.25),
+    # C dérive de 6 px vers la gauche pour contourner la petite goutte fixe (212, 687)
+    dict(nom='C', x=209.0, y=622.0, rx=6.0, ry=7.5, t0=22, acc=0.12, v0=0.25, derive=-6.0),
     dict(nom='A', x=253.0, y=646.0, rx=5.5, ry=7.5, t0=40, acc=0.16, v0=0.25),
     dict(nom='D', x=195.0, y=681.0, rx=5.5, ry=7.5, t0=56, acc=0.20, v0=0.30),
 ]
 SECHAGE_FIN = 94   # toutes les traînées sont sèches à l'image 94 (image 96 = source)
+SECHAGE = 12       # durée du séchage d'une traînée (images)
 
 
 class Goutte:
@@ -293,16 +321,37 @@ class Goutte:
         yy, xx = np.mgrid[-R:R + 1, -R:R + 1].astype(np.float32)
         e = np.hypot(xx / self.rx, yy / self.ry)
         self.alpha0 = (1 - lisse(0.8, 1.2, e)).astype(np.float32)
-        # place d'origine rebouchée (la canette est fixe dans la source)
+        self.derive = d.get('derive', 0.0)
+        # place d'origine rebouchée par une COPIE DE TEXTURE voisine (pas un disque lisse) :
+        # lumière locale (Telea très flou) + relief d'une zone voisine sans goutte
         P2 = R + 10
         zone = np.clip(g[yi - P2:yi + P2 + 1, xi - P2:xi + P2 + 1], 0, 255).astype(np.uint8)
         trou = np.zeros(zone.shape[:2], np.uint8)
         cv2.ellipse(trou, (P2, P2), (int(self.rx + 2), int(self.ry + 2)), 0, 0, 360, 1, -1)
-        self.propre = cv2.inpaint(zone, trou, 5, cv2.INPAINT_TELEA).astype(np.float32)[10:-10, 10:-10]
-        # sortie par le rebord, puis séchage de la traînée
+        base = cv2.inpaint(zone, trou, 5, cv2.INPAINT_TELEA).astype(np.float32)
+        base = cv2.GaussianBlur(base, (0, 0), 4)[10:-10, 10:-10]
+        hp = g - cv2.GaussianBlur(g, (0, 0), 4)
+        # texture voisine dont le relief ressemble à celui qui entoure la goutte (ni plus lisse,
+        # ni une autre grosse goutte) : sinon la place vide se voit comme un disque lisse
+        anneau = (self.alpha0 < 0.05) & (np.hypot(xx / self.rx, yy / self.ry) < 2.0)
+        e_ref = float(np.abs(hp[yi - R:yi + R + 1, xi - R:xi + R + 1]).mean(2)[anneau].mean())
+        meilleur = None
+        for ox, oy in [(-2 * R, 0), (2 * R, 0), (-2 * R, -R), (2 * R, -R), (0, -2 * R),
+                       (-2 * R, R), (2 * R, R), (-R, -2 * R), (R, -2 * R), (-R, 2 * R), (R, 2 * R)]:
+            dz = hp[yi + oy - R:yi + oy + R + 1, xi + ox - R:xi + ox + R + 1]
+            a_ = np.abs(dz).mean(2)
+            e = float((a_ * self.alpha0).sum() / self.alpha0.sum())
+            cout = abs(e - e_ref) + 0.3 * max(0.0, float((a_ * self.alpha0).max()) - 3 * e_ref)
+            if meilleur is None or cout < meilleur[0]:
+                meilleur = (cout, dz)
+        self.propre = base + meilleur[1]
+        # sortie par le rebord, puis séchage de la traînée (10 à 12 images)
         a, v0, dist = self.acc, self.v0, Y_SORTIE + self.ry - self.y
         self.t_sortie = self.t0 + (-v0 + np.sqrt(v0 * v0 + 2 * a * dist)) / a
-        self.t_sec = min(self.t_sortie + 6, SECHAGE_FIN - 16)
+        self.t_sec = min(self.t_sortie + 4, SECHAGE_FIN - SECHAGE)
+
+    def x_de_y(self, y):
+        return self.x + self.derive * lisse(self.y, self.y + 70.0, y)
 
     def y_t(self, t):
         u = max(t - self.t0, 0.0)
@@ -326,11 +375,11 @@ def appliquer_gouttes(out, gouttes, t, lisse_can):
         if t < gt.t0:
             continue
         yt = gt.y_t(t)
-        sec = 1 - lisse(gt.t_sec, gt.t_sec + 16, t)
+        sec = 1 - lisse(gt.t_sec, gt.t_sec + SECHAGE, t)
         R = gt.R
         # ---- 1. la place d'origine se vide (rebouchée), elle sèche avec la traînée
         oy, ox = gt.yi - R, gt.xi - R
-        ao = gt.alpha0 * lisse(gt.t0, gt.t0 + 2.0, t) * sec
+        ao = gt.alpha0 * sec        # effacée dès la première image du glissement
         ao = (ao * lisse_can[oy:oy + 2 * R + 1, ox:ox + 2 * R + 1])[..., None]
         res[oy:oy + 2 * R + 1, ox:ox + 2 * R + 1] = \
             res[oy:oy + 2 * R + 1, ox:ox + 2 * R + 1] * (1 - ao) + gt.propre * ao
@@ -339,14 +388,16 @@ def appliquer_gouttes(out, gouttes, t, lisse_can):
         if y_bas > y_haut + 1 and sec > 0:
             lg = gt.rx * 0.55
             y0_, y1_ = int(y_haut - gt.ry), int(min(H - 1, y_bas + 2))
-            x0_, x1_ = int(gt.x - lg - 4), int(gt.x + lg + 5)
+            x0_ = int(min(gt.x, gt.x + gt.derive) - lg - 4)
+            x1_ = int(max(gt.x, gt.x + gt.derive) + lg + 5)
             Xz, Yz = XX[y0_:y1_, x0_:x1_], YY[y0_:y1_, x0_:x1_]
-            sx = 1 - lisse(lg * 0.55, lg + 1.2, np.abs(Xz - gt.x))
+            xc = gt.x_de_y(Yz)
+            sx = 1 - lisse(lg * 0.55, lg + 1.2, np.abs(Xz - xc))
             sy = lisse(y_haut - gt.ry * 0.6, y_haut, Yz) * (1 - lisse(y_bas - 3, y_bas + 1, Yz))
             frais = 0.55 + 0.45 * lisse(y_haut, y_bas, Yz)          # plus mouillé près de la goutte
             a = sx * sy * frais * sec * lisse_can[y0_:y1_, x0_:x1_]
             film = surface_lisse(res, y0_, y1_, x0_, x1_) * 0.95
-            lis = np.exp(-((Xz - (gt.x - lg * 0.6)) ** 2) / (2 * 0.7 ** 2)) * 14.0   # reflet du film
+            lis = np.exp(-((Xz - (xc - lg * 0.6)) ** 2) / (2 * 0.7 ** 2)) * 14.0   # reflet du film
             film = film + (lis * sy * frais)[..., None]
             res[y0_:y1_, x0_:x1_] = res[y0_:y1_, x0_:x1_] * (1 - a[..., None]) + film * a[..., None]
         # ---- 3. la goutte : vrai relief copié, étiré vers le bas quand elle prend de la vitesse
@@ -357,11 +408,15 @@ def appliquer_gouttes(out, gouttes, t, lisse_can):
         # étirement vertical autour du haut de la goutte + position sous-pixel
         iy = int(np.floor(yt))
         fy = yt - iy
-        M = np.float32([[1, 0, 0], [0, et, (1 - et) * (R - gt.ry) + fy]])
+        xt = gt.x_de_y(yt)
+        fx = xt - gt.xi
+        M = np.float32([[1, 0, fx], [0, et, (1 - et) * (R - gt.ry) + fy]])
         n = 2 * R + 1
         det = cv2.warpAffine(gt.detail, M, (n, n), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         al = cv2.warpAffine(gt.alpha0, M, (n, n), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
         y0_, x0_ = iy - R, gt.xi - R
+        if abs(fx) > R / 2:
+            continue
         if y0_ + n > H:
             continue
         sortie = 1 - lisse(Y_SORTIE - gt.ry * 0.5, Y_SORTIE + gt.ry, yt)
@@ -369,6 +424,36 @@ def appliquer_gouttes(out, gouttes, t, lisse_can):
         fond = surface_lisse(res, y0_, y0_ + n, x0_, x0_ + n)
         res[y0_:y0_ + n, x0_:x0_ + n] = res[y0_:y0_ + n, x0_:x0_ + n] * (1 - al) + (fond + det) * al
     return np.clip(res, 0, 255)
+
+
+# ---------------------------------------------------------------- raccord avec l'acte 2
+def exporter_respiration():
+    """État du souffle à l'image 96, pour que l'acte 2 reparte en inspiration sans arrêt."""
+    import json
+    t = float(DERNIERE)
+    d = dict(
+        acte='acte1v2_s23_vie', image=DERNIERE, fps=24,
+        souffle_B=float(souffle(t)),
+        vitesse_B_par_image=float(souffle(t) - souffle(t - 1)),
+        phase='fin d’expiration (repos) : déformation nulle = clé k04',
+        suite_conseillee=dict(
+            debut_inspiration_image_acte2=0,
+            duree_inspiration_images=P['pic'] - P['creux'],
+            duree_expiration_images=P['fin'] - P['pic'],
+            forme='B = 0,5·(1 − cos(π·u)) en inspiration, 0,5·(1 + cos(π·u)) en expiration',
+            note='départ de l’inspiration dès l’image 0 de l’acte 2 ; le balancement et les '
+                 'micro-mouvements repartent de zéro avec une rampe douce de 8 à 12 images',
+        ),
+        amplitudes={k: P[k] for k in ('A_v', 'A_exp', 'A_exp_v', 'centre_exp', 'w_v_bas', 'A_s',
+                                       'A_tilt', 'A_micro', 'A_tete_v', 'rot_tete', 'retard_tete',
+                                       'rot_boucle', 'ombre', 'lum_epaules')},
+        retard_tete_B_image96=float(souffle(t - P['retard_tete'])),
+        encodage=' '.join(ENCODAGE),
+    )
+    chemin = os.path.join(TEST, 'respiration_fin_acte1.json')
+    with open(chemin, 'w') as fh:
+        json.dump(d, fh, ensure_ascii=False, indent=2)
+    print('écrit :', chemin)
 
 
 # ---------------------------------------------------------------- rendu
@@ -383,21 +468,39 @@ def rendre(debug=False, crf=12):
     else:
         can = masque_canette(src[0])
         np.save(MASQUE_CANETTE, can)
-    # alpha de la canette : silhouette + 1 px, bord adouci (aucun liseré de veste)
-    a_can = cv2.dilate(can.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
-    a_can = cv2.GaussianBlur(a_can, (0, 0), 0.8)
-    a_can = np.maximum(a_can, can.astype(np.float32))[..., None]
+    # alpha de la canette : silhouette rétrécie de 1 px, fondu de 2 px
+    a_can = cv2.erode(can.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
+    a_can = cv2.GaussianBlur(a_can, (0, 0), 1.0)[..., None]
     lisse_can = cv2.erode(can.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
     lisse_can = cv2.GaussianBlur(lisse_can, (0, 0), 2.0)
 
     # plaque : corps figé des images 0 à 29 (avant le citron)
     plaque = np.median(np.stack([f.astype(np.float32) for f in src[:30]]), 0)
-    # fond derrière la canette rebouché (le tissu peut glisser derrière ses bords)
-    trou = cv2.dilate(can.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
-    sous_can = cv2.inpaint(np.clip(plaque, 0, 255).astype(np.uint8), trou, 6,
-                           cv2.INPAINT_TELEA).astype(np.float32)
+    # fond derrière la canette : chaque pixel caché prend la valeur du pixel visible le plus
+    # proche DANS LA MÊME IMAGE (prolongement net du tissu ou de l'ombre, pas de flou) ; seuls
+    # 1 à 7 px de cette bande se découvrent quand le buste bouge.
+    trou = cv2.dilate(can.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    _, lab = cv2.distanceTransformWithLabels(trou, cv2.DIST_L2, 5,
+                                             labelType=cv2.DIST_LABEL_PIXEL)
+    ys_, xs_ = np.where(trou == 0)
+    idx = np.zeros(lab.max() + 1, np.int64)
+    idx[lab[trou == 0]] = ys_ * W + xs_
+    proche = idx[lab].reshape(-1)                       # pixel visible le plus proche
     rep = cv2.dilate(can.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
     rep = cv2.GaussianBlur(rep.astype(np.float32), (0, 0), 0.7)[..., None]
+
+    # plis qui vivent : ombres des revers et du creux sous l'épaule (tissu en demi-teinte,
+    # pas la peau sombre), haut des épaules qui monte vers la lumière
+    Lp = cv2.cvtColor(np.clip(plaque, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
+    Ls = cv2.GaussianBlur(Lp, (0, 0), 3.0)            # sans le grain du tissu
+    ombre = np.clip((cv2.GaussianBlur(Ls, (0, 0), 25) - Ls) / 16.0, 0, 1)
+    ombre *= lisse(70.0, 110.0, Lp) * lisse(200.0, 260.0, YY)
+    ombre *= 1 - cv2.dilate(can.astype(np.uint8), np.ones((15, 15), np.uint8))
+    ombre = cv2.GaussianBlur(ombre, (0, 0), 2.0)
+    epaules = np.exp(-(((XX - 560) / 130) ** 2 + ((YY - 290) / 45) ** 2)) + \
+        np.exp(-(((XX - 30) / 80) ** 2 + ((YY - 215) / 45) ** 2))
+    if debug:
+        cv2.imwrite(os.path.join(TEST, 'dbg_ombres.png'), (ombre * 255).astype(np.uint8))
 
     w = poids_statiques()
 
@@ -409,10 +512,17 @@ def rendre(debug=False, crf=12):
         ff = f.astype(np.float32)
         a_lem = matte_citron(f, plaque, can)[..., None]
         corps = ff * (1 - a_lem) + plaque * a_lem          # corps sans citron
+        sous_can = corps.reshape(-1, 3)[proche].reshape(H, W, 3)
         corps = corps * (1 - rep) + sous_can * rep         # corps sans canette
         dx, dy = champ(float(t), w)
-        warped = cv2.remap(corps, XX - dx, YY - dy, cv2.INTER_LANCZOS4,
-                           borderMode=cv2.BORDER_REFLECT)
+        mx_, my_ = XX - dx, YY - dy
+        # bord du cadre : on prolonge la dernière ligne (pas de miroir : il dédoublait la lèvre)
+        warped = cv2.remap(corps, mx_, my_, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+        # lumière des plis (masques déformés avec le corps), nulle quand le souffle est nul
+        B = souffle(float(t))
+        g = 1.0 - P['ombre'] * B * cv2.remap(ombre, mx_, my_, cv2.INTER_LINEAR) \
+            + P['lum_epaules'] * B * cv2.remap(epaules.astype(np.float32), mx_, my_, cv2.INTER_LINEAR)
+        warped = warped * g[..., None]
         # on n'ajoute que la variation due au mouvement : déplacement nul = image source exacte ;
         # canette, citron et jus gardent leurs pixels d'origine
         out = ff + (warped - corps) * (1 - a_can) * (1 - a_lem)
@@ -428,6 +538,7 @@ def rendre(debug=False, crf=12):
     print(f'écart image 96 / source : {ecart:.3f}')
     ecrire(out_all, SORTIE, crf)
     print('écrit :', SORTIE)
+    exporter_respiration()
     if debug:
         with open(os.path.join(TEST, 'gouttes.txt'), 'w') as fh:
             for gt in gouttes:

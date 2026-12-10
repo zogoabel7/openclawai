@@ -1,0 +1,36 @@
+{
+  "acte": "acte1v2_s23_vie",
+  "image": 96,
+  "fps": 24,
+  "souffle_B": 0.0,
+  "vitesse_B_par_image": -0.0012739426948732424,
+  "phase": "fin d’expiration (repos) : déformation nulle = clé k04",
+  "suite_conseillee": {
+    "debut_inspiration_image_acte2": 0,
+    "duree_inspiration_images": 58.0,
+    "duree_expiration_images": 44.0,
+    "forme": "B = 0,5·(1 − cos(π·u)) en inspiration, 0,5·(1 + cos(π·u)) en expiration",
+    "note": "départ de l’inspiration dès l’image 0 de l’acte 2 ; le balancement et les micro-mouvements repartent de zéro avec une rampe douce de 8 à 12 images"
+  },
+  "amplitudes": {
+    "A_v": 5.5,
+    "A_exp": 0.01,
+    "A_exp_v": 0.008,
+    "centre_exp": [
+      336.0,
+      535.0
+    ],
+    "w_v_bas": 0.6,
+    "A_s": 2.3,
+    "A_tilt": 0.9,
+    "A_micro": 0.55,
+    "A_tete_v": 3.5,
+    "rot_tete": 0.8,
+    "retard_tete": 9,
+    "rot_boucle": 1.8,
+    "ombre": 0.025,
+    "lum_epaules": 0.01
+  },
+  "retard_tete_B_image96": 0.09972937953781985,
+  "encodage": "-c:v libx264 -preset slow -crf 12 -bf 0 -tune grain -pix_fmt yuv444p -r 24"
+}
