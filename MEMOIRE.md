@@ -767,3 +767,4 @@
 - Infos encore demandées à Albert : ce que couvrent les 25 $ (paiement unique ?) et leur équivalent exact en FCFA, le format (en ligne, Zoom, nombre de séances), et ses vrais titres de modules.
 - v3 (retours de l'utilisateur sur la v2) : étapes grossies d'un cran (39 px), « Guide complet » retiré et « DÉBUTANTS » en gros à côté du logo, numéro WhatsApp grossi (44 px, plus large que le bouton). Livrable : livrables/ALBERT_formation_trading_4x5_v3.png.
 - v4 : logo centré en haut, « GUIDE COMPLET POUR DÉBUTANTS » en haut à gauche sur 2 lignes (demande de l'utilisateur). Livrable : livrables/ALBERT_formation_trading_4x5_v4.png.
+- v5 : signature NEUF dans le coin haut droit, en un bloc serré aligné à droite : typologo NEUF (NE lavande, UF blanc, barre Klein), « VISUELS & MOTION DESIGN », +237 682 61 12 16. Règle de l'utilisateur : sur les affiches clients, NEUF signe bien visible avec la phrase et le contact. Livrable : livrables/ALBERT_formation_trading_4x5_v5.png.
