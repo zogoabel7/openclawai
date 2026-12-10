@@ -757,3 +757,8 @@
 - Original : atelier/projets/albert-trading/couverture_originale.webp (roast 5/10 : template fintech, photo en badge d'identité, bougies décoratives, vide au milieu). Photo : albert_portrait.jpg (portrait studio N&B, costume gris, cravate noire, fond blanc).
 - Infos : grand public ; prix 25 $ ; 15 décembre ; WhatsApp d'Albert +237 6 86 99 79 20. Couleurs de sa marque (bleu nuit, blanc, bleu électrique) en 60/30/10.
 - ⚠️ NEUF : le numéro s'écrit désormais +237 682 61 12 16 partout.
+- 1re direction (mise en page magazine, TRADING derrière lui, bandeau d'infos) refusée : « ça mérite pas encore 9 ».
+- Concept retenu : **« Albert EST le graphique »**. Portrait détouré (rembg, fond blanc OK), découpé en 9 bandes verticales décalées vers le haut comme des bougies haussières (avec deux replis), mèches fines, dernière bougie teintée bleu électrique ; TRADING géant en blanc derrière ; « Formation au » en DM Serif italique ; niveaux de prix en pointillés qui renvoient aux 3 modules (01 Lire un graphique / 02 Gérer son risque / 03 Comprendre les marchés) ; étiquette « 25 $ » sur la dernière bougie ; axe du temps + « DÉBUT 15 DÉC. » ; bouton « ACHÈTE TA PLACE » + WhatsApp d'Albert.
+- Fichiers : bougies_albert.py (découpe en bougies, canevas ×2), affiche_45.html (mise en page), logo_albert.png (logo extrait de la couverture originale). Livrable : livrables/ALBERT_formation_trading_4x5_v1.png (envoyé le 10/12, en attente de retour).
+- Leçon : après un cv2.resize LANCZOS, **toujours np.clip(0,1)** avant la conversion en uint8, sinon le canal bleu déborde à 0 et laisse des pixels jaunes sur les bords blancs.
+- À suivre après validation : couverture ebook 3:4, puis story 9:16.
