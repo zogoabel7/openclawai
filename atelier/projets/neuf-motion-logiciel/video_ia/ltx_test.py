@@ -4,7 +4,7 @@ OUT = os.environ["COLAB3D_OUT"]; WORK = os.environ["COLAB3D_WORK"]
 def sh(c):
     print(">>", c, flush=True); r = subprocess.run(c, shell=True, capture_output=True, text=True); print(r.stdout[-3000:], r.stderr[-3000:], flush=True); return r.returncode
 sh("nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv")
-sh("/usr/bin/python3 -m pip install -q -U diffusers transformers accelerate sentencepiece imageio imageio-ffmpeg")
+sh("/usr/bin/python3 -m pip install -q -U diffusers "transformers<5" protobuf accelerate sentencepiece imageio imageio-ffmpeg")
 code = textwrap.dedent(r'''
 import torch, time, os
 from PIL import Image
