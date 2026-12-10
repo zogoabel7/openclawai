@@ -66,12 +66,12 @@ for j in spec["jobs"]:
         v = (np.clip(v, 0, 1) * 255).round().astype(np.uint8)
         name = f'{j["name"]}_s{seed}.mp4'
         w = imageio.get_writer(os.path.join(out, name), fps=j.get("fps", 24), codec="libx264",
-                               ffmpeg_params=["-crf", "10", "-preset", "slow", "-pix_fmt", "yuv444p"], macro_block_size=1)
+                               ffmpeg_params=["-crf", "10", "-preset", "slow"], pixelformat="yuv444p", macro_block_size=1)
         for f in v: w.append_data(f)
         w.close()
         # copie dans WORK pour pouvoir enchaîner le plan suivant (conditionnement vidéo)
         w = imageio.get_writer(os.path.join(work, name), fps=j.get("fps", 24), codec="libx264",
-                               ffmpeg_params=["-crf", "10", "-pix_fmt", "yuv444p"], macro_block_size=1)
+                               ffmpeg_params=["-crf", "10"], pixelformat="yuv444p", macro_block_size=1)
         for f in v: w.append_data(f)
         w.close()
         print("fini", name, v.shape, round(time.time() - t1), "s", flush=True)
@@ -79,5 +79,6 @@ for j in spec["jobs"]:
 print("total", round(time.time() - t0), "s", flush=True)
 ''')
 open(WORK + "/ltx_gen_run.py", "w").write(code)
-rc = sh(f"cd {WORK} && COLAB3D_WORK={WORK} COLAB3D_OUT={OUT} /usr/bin/python3 ltx_gen_run.py")
+print(">> génération (progression en direct dans log.txt)", flush=True)
+rc = subprocess.run(f"cd {WORK} && COLAB3D_WORK={WORK} COLAB3D_OUT={OUT} /usr/bin/python3 -u ltx_gen_run.py", shell=True).returncode
 sys.exit(1 if rc else 0)

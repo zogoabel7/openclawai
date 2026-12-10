@@ -1,0 +1,61 @@
+{
+ "negative": "worst quality, low quality, blurry, smeared, distorted text, warped letters, mirrored text, unreadable logo, deformed can, melting, morphing, deformed hands, extra fingers, fused fingers, distorted face, duplicate, ghosting, jittery, flicker, frozen, static, stiff, watermark, subtitles, cartoon, CGI, 3d render",
+ "jobs": [
+  {
+   "name": "acte2",
+   "w": 672,
+   "h": 896,
+   "frames": 121,
+   "fps": 24,
+   "steps": 40,
+   "guidance": 3.0,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "High-end beverage commercial, photorealistic, vertical shot, continuous single take. A Black woman with very short cropped hair, gold hoop earrings and an oversized mustard-yellow blazer holds a cold yellow Coca-Cola Zero Azucar Limon can in her right hand with yellow nail polish and gold rings, against a seamless warm yellow studio wall. Lemon juice droplets splash off the top of the can and fall with gravity. Her fingers grip the can firmly and the blazer sleeve moves with her arm. The camera glides smoothly back and tilts up to reveal her face: her head is bowed, eyes closed, serene. She takes a slow deep breath, her shoulders rise and settle, then she slowly lifts her chin, opens her eyes, looks straight into the lens and a genuine joyful smile spreads across her face, her cheeks lifting, teeth showing, a soft natural blink, a slight tilt of the head. Her gold hoop earrings sway with every head movement, the blazer fabric folds as she shifts her weight, her chest rises and falls with her breathing. Condensation droplets slide down the can. Warm golden studio lighting, soft shadows, crisp focus, smooth natural real-time motion, 35mm film grain.",
+   "conditions": [
+    {
+     "video": "acte1_s11.mp4",
+     "from": 80,
+     "to": 96,
+     "frame": 0
+    },
+    {
+     "image": "cles/k05b.png",
+     "frame": 22,
+     "strength": 0.85
+    },
+    {
+     "image": "cles/k06.png",
+     "frame": 28,
+     "strength": 0.85
+    },
+    {
+     "image": "cles/k08.png",
+     "frame": 52,
+     "strength": 0.85
+    },
+    {
+     "image": "cles/k09.png",
+     "frame": 69,
+     "strength": 0.85
+    },
+    {
+     "image": "cles/k10.png",
+     "frame": 88,
+     "strength": 0.9
+    },
+    {
+     "image": "cles/k11.png",
+     "frame": 105,
+     "strength": 0.85
+    },
+    {
+     "image": "cles/k14.png",
+     "frame": 120
+    }
+   ]
+  }
+ ]
+}
