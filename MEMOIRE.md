@@ -797,3 +797,8 @@
 - ⚠️ 10/12 : « Textes des posts inclus » était FAUX. NEUF ne rédige pas les légendes. L'info venait du tableau des offres « validées implicitement » de MEMOIRE, jamais confirmé ligne par ligne. Règle : avant de mettre une promesse d'offre sur un visuel, la faire confirmer par l'utilisateur.
 - ✅ 10/12 : l'utilisateur CONFIRME le contenu de l'offre « Neuf » à 14 900 F/mois : 6 visuels + 4 stories par mois, logo redessiné offert, livré en 48 h, sans engagement. Rien d'autre (pas de rédaction des légendes).
 - v5 → livrables/NEUF_collage_prix_v5.png (source affiche_v3.html) : « Sans engagement » sur le premier post-it (à la place de « Textes des posts inclus », qui était faux) et retiré sous le prix (il reste « par mois »). Les v3 et v4 contiennent l'info fausse : ne pas les diffuser.
+- v6 (« travaille la hiérarchie ») → livrables/NEUF_collage_prix_v6.png (affiche_v6.html). Ordre de lecture visé : visage → accroche-titre → 14 900 F → post-it → prix concurrents → logo → WhatsApp.
+  - logo réduit en signature (250 px de lettres, en haut au centre) ;
+  - l'accroche devient le titre : « Le même soin du détail… » en Fraunces italique 44 + « Mais pas le même prix. » en Unbounded 800 44 ;
+  - prix concurrents sur une seule ligne discrète (« AILLEURS une agence dès 250 000 F · un freelance dès 50 000 F », barrés en 28 px gris) ;
+  - 14 900 F en Unbounded 92 px, entouré de bleu, « par mois » dessous ; à droite « ÉCRIS-NOUS » + WhatsApp.
