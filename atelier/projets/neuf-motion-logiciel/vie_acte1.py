@@ -53,11 +53,15 @@ P = dict(
     creux=14.0,          # fin d'expiration (respiration au repos) avant l'inspiration
     pic=62.0,            # sommet de l'inspiration
     fin=96.0,            # fin d'expiration = image 96 (raccord k04)
-    A_v=4.0,             # montée verticale du haut du buste (px)
-    A_h=1.3,             # ouverture latérale de la poitrine (px, de chaque côté)
-    A_s=1.6,             # transfert de poids latéral (px au niveau des épaules)
+    A_v=3.6,             # montée verticale du haut du buste (px)
+    A_exp=0.007,         # expansion de la cage thoracique (0,6 %, autour du centre de la poitrine)
+    centre_exp=(336.0, 520.0),
+    A_s=2.3,             # transfert de poids latéral (px au niveau des épaules)
+    A_micro=0.55,        # micro-mouvements de posture (px), jamais tout à fait immobile
+    A_micro_tete=0.7,
     A_tilt=0.9,          # inclinaison des épaules (px aux bords)
-    periode_sway=110.0,  # balancement lent (images)
+    periode_sway=96.0,   # balancement lent (images)
+    phase_sway=0.916,    # passages à zéro aux images 14 et 62 (arrêts du souffle)
     retard_tete=7,       # ≈ 0,3 s
     A_tete_v=2.6,        # le menton monte (px)
     A_tete_h=1.0,        # la tête suit le balancement (px)
@@ -92,16 +96,28 @@ def souffle(t):
 def balance(t):
     """Transfert de poids lent, nul et à vitesse nulle à l'image 96."""
     v = DERNIERE - t
-    return np.sin(2 * np.pi * v / P['periode_sway']) * lisse(0.0, 22.0, v)
+    # déphasé pour que ses arrêts ne tombent jamais sur ceux de la respiration (14, 62, 96)
+    return np.sin(2 * np.pi * v / P['periode_sway'] + P['phase_sway']) * lisse(0.0, 22.0, v)
 
 
 def fin_douce(t, debut=78.0):
     return 1.0 - lisse(debut, DERNIERE, t)
 
 
+def micro(t, graine):
+    """Micro-mouvement lisse (somme de sinusoïdes lentes), nul et immobile à l'image 96."""
+    rng = np.random.RandomState(graine)
+    per = (41.0, 57.0, 77.0)
+    ph = rng.uniform(0, 2 * np.pi, 3)
+    am = (0.5, 0.35, 0.25)
+    v = sum(a * np.sin(2 * np.pi * t / p + f) for a, p, f in zip(am, per, ph))
+    return v * fin_douce(t, 72.0)
+
+
 def courbes(t):
     k = P['retard_tete']
     return dict(
+        mx=micro(t, 1), my=micro(t, 2), hx=micro(t, 3), hy=micro(t, 4),
         B=souffle(t),
         S=balance(t),
         Bt=souffle(t - k) * fin_douce(t),
@@ -118,8 +134,8 @@ def poids_statiques():
     w = {}
     # montée verticale : 1 au-dessus de la ligne des épaules, 0,25 en bas du cadre
     w['v'] = 0.25 + 0.75 * lisse(H, 250.0, YY)
-    # ouverture de la poitrine : bosse entre les épaules et le bas de la poitrine
-    w['h'] = lisse(150.0, 330.0, YY) * (1 - lisse(560.0, 860.0, YY))
+    # expansion de la cage thoracique : tout le buste sous le cou
+    w['exp'] = lisse(170.0, 300.0, YY)
     # transfert de poids : pivot aux hanches
     w['s'] = 0.3 + 0.7 * lisse(H, 220.0, YY)
     # inclinaison des épaules : zone des épaules
@@ -144,12 +160,14 @@ def champ(t, w):
     B, S = c['B'], c['S']
     cx = W / 2.0
     # corps
-    dx = P['A_h'] * B * (XX - cx) / cx * w['h'] + P['A_s'] * S * w['s']
-    dy = -P['A_v'] * B * w['v'] + P['A_tilt'] * S * (XX - cx) / cx * w['tilt']
+    ex, ey = P['centre_exp']
+    dx = P['A_exp'] * B * (XX - ex) * w['exp'] + (P['A_s'] * S + P['A_micro'] * c['mx']) * w['s']
+    dy = (-P['A_v'] * B * w['v'] + P['A_exp'] * B * (YY - ey) * w['exp']
+          + P['A_tilt'] * S * (XX - cx) / cx * w['tilt'] + P['A_micro'] * c['my'] * w['s'])
     # tête : suit le buste avec retard, + roulis
     rx, ry = rotation(P['rot_tete'] * c['St'], P['pivot_tete'])
-    hx = P['A_tete_h'] * c['St'] + 0.5 * P['A_s'] * c['St'] + rx
-    hy = -P['A_tete_v'] * c['Bt'] + ry
+    hx = P['A_tete_h'] * c['St'] + 0.5 * P['A_s'] * c['St'] + rx + P['A_micro_tete'] * c['hx']
+    hy = -P['A_tete_v'] * c['Bt'] + ry + P['A_micro_tete'] * c['hy']
     wt = w['tete']
     dx = wt * hx + (1 - wt) * dx
     dy = wt * hy + (1 - wt) * dy
@@ -172,10 +190,12 @@ def lire(chemin):
     return im
 
 
-def ecrire(images, chemin):
+def ecrire(images, chemin, crf=12):
     p = subprocess.Popen(
         ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}',
-         '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '12',
+         '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf),
+         # sans images B + réglage grain : pas de scintillement alterné du tissu à l'encodage
+         '-bf', '0', '-tune', 'grain',
          '-pix_fmt', 'yuv444p', '-r', '24', chemin], stdin=subprocess.PIPE)
     for f in images:
         p.stdin.write(np.ascontiguousarray(f).tobytes())
@@ -230,134 +250,112 @@ def matte_citron(f, plaque, can):
 
 
 # ---------------------------------------------------------------- gouttes de condensation
-# (x, y) d'une vraie goutte de l'image 0 dans le bas de la canette (sous « SABORES »),
-# image de départ, accélération (px/image²), vitesse initiale (px/image).
-Y_SORTIE = 796.0
-GOUTTE_R = 5   # rebord inférieur argenté : la goutte y disparaît (passe dessous)
-
-
-def choisir_gouttes(f0, can):
-    """Repère les gouttes les plus nettes (reflet clair + bord sombre) dans le bas de la canette."""
-    g = cv2.cvtColor(f0, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    hp = g - cv2.GaussianBlur(g, (0, 0), 6)
-    zone = np.zeros((H, W), bool)
-    zone[618:705, 135:330] = True
-    zone &= cv2.erode(can.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0
-    sc = cv2.GaussianBlur(np.abs(hp), (0, 0), 2.5) * zone
-    pts = []
-    for _ in range(40):
-        y, x = np.unravel_index(np.argmax(sc), sc.shape)
-        if sc[y, x] <= 0:
-            break
-        pts.append((int(x), int(y), float(sc[y, x])))
-        cv2.circle(sc, (int(x), int(y)), 22, 0, -1)
-    return pts
+Y_SORTIE = 797.0   # rebord inférieur argenté : la goutte passe dessous et disparaît
+# Vraies gouttes du bas de la canette (sous « SABORES », hors zone recollée par
+# canette_label.py) : centre, demi-largeur, demi-hauteur, départ, accélération, vitesse initiale.
+# A suit le chemin humide laissé par B (comme sur une vraie canette).
+GOUTTES = [
+    dict(nom='B', x=246.0, y=710.0, rx=6.5, ry=8.5, t0=8, acc=0.08, v0=0.20),
+    dict(nom='C', x=209.0, y=622.0, rx=6.0, ry=7.5, t0=22, acc=0.12, v0=0.25),
+    dict(nom='A', x=253.0, y=646.0, rx=5.5, ry=7.5, t0=40, acc=0.16, v0=0.25),
+    dict(nom='D', x=195.0, y=681.0, rx=5.5, ry=7.5, t0=56, acc=0.20, v0=0.30),
+]
+SECHAGE_FIN = 94   # toutes les traînées sont sèches à l'image 94 (image 96 = source)
 
 
 class Goutte:
-    def __init__(self, f0, x, y, t0, acc, v0, r=6):
-        self.x, self.y0, self.t0, self.acc, self.v0, self.r = x, float(y), t0, acc, v0, r
+    def __init__(self, f0, d):
+        self.__dict__.update(d)
         g = f0.astype(np.float32)
-        R = r * 2 + 4
+        R = int(np.ceil(max(self.rx, self.ry))) + 6
         self.R = R
-        patch = g[y - R:y + R + 1, x - R:x + R + 1].copy()
-        self.base = cv2.GaussianBlur(patch, (0, 0), 5)
-        self.detail = patch - self.base               # relief de la vraie goutte
+        xi, yi = int(round(self.x)), int(round(self.y))
+        self.xi, self.yi = xi, yi
+        patch = g[yi - R:yi + R + 1, xi - R:xi + R + 1]
+        self.detail = patch - cv2.GaussianBlur(patch, (0, 0), 4)     # relief de la vraie goutte
         yy, xx = np.mgrid[-R:R + 1, -R:R + 1].astype(np.float32)
-        # goutte un peu allongée vers le bas quand elle glisse
-        self.yy, self.xx = yy, xx
-        # surface propre à la place d'origine (goutte rebouchée), canette fixe dans la source
-        zone = np.clip(g[y - R - 8:y + R + 9, x - R - 8:x + R + 9], 0, 255).astype(np.uint8)
+        e = np.hypot(xx / self.rx, yy / self.ry)
+        self.alpha0 = (1 - lisse(0.8, 1.2, e)).astype(np.float32)
+        # place d'origine rebouchée (la canette est fixe dans la source)
+        P2 = R + 10
+        zone = np.clip(g[yi - P2:yi + P2 + 1, xi - P2:xi + P2 + 1], 0, 255).astype(np.uint8)
         trou = np.zeros(zone.shape[:2], np.uint8)
-        cv2.circle(trou, (R + 8, R + 8), r + 3, 1, -1)
-        propre = cv2.inpaint(zone, trou, 4, cv2.INPAINT_TELEA).astype(np.float32)
-        propre = cv2.GaussianBlur(propre, (0, 0), 1.0)
-        self.propre = propre[8:-8, 8:-8]
+        cv2.ellipse(trou, (P2, P2), (int(self.rx + 2), int(self.ry + 2)), 0, 0, 360, 1, -1)
+        self.propre = cv2.inpaint(zone, trou, 5, cv2.INPAINT_TELEA).astype(np.float32)[10:-10, 10:-10]
+        # sortie par le rebord, puis séchage de la traînée
+        a, v0, dist = self.acc, self.v0, Y_SORTIE + self.ry - self.y
+        self.t_sortie = self.t0 + (-v0 + np.sqrt(v0 * v0 + 2 * a * dist)) / a
+        self.t_sec = min(self.t_sortie + 6, SECHAGE_FIN - 16)
 
-    def position(self, t):
-        u = t - self.t0
-        if u < 0:
-            return self.y0
-        return self.y0 + self.v0 * u + 0.5 * self.acc * u * u
+    def y_t(self, t):
+        u = max(t - self.t0, 0.0)
+        return self.y + self.v0 * u + 0.5 * self.acc * u * u
 
-    def alpha(self, etire):
-        e = np.hypot(self.xx / self.r, self.yy / (self.r * etire))
-        return 1 - lisse(0.75, 1.15, e)
+    def v_t(self, t):
+        return 0.0 if t < self.t0 else self.v0 + self.acc * (t - self.t0)
 
 
-def appliquer_gouttes(out, gouttes, t, can, lisse_can):
-    """Efface la goutte d'origine (traînée), dessine la goutte déplacée."""
+def surface_lisse(img, y0, y1, x0, x1, pad=10):
+    """Surface de la canette sans micro-gouttes (film d'eau) autour d'une zone."""
+    Y0, Y1, X0, X1 = max(0, y0 - pad), min(H, y1 + pad), max(0, x0 - pad), min(W, x1 + pad)
+    z = np.clip(img[Y0:Y1, X0:X1], 0, 255).astype(np.uint8)
+    z = cv2.GaussianBlur(cv2.medianBlur(z, 5).astype(np.float32), (0, 0), 1.5)
+    return z[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]
+
+
+def appliquer_gouttes(out, gouttes, t, lisse_can):
     res = out.astype(np.float32)
     for gt in gouttes:
         if t < gt.t0:
             continue
-        yt = gt.position(t)
-        sec = 1 - lisse(gt.t_sec, gt.t_sec + 18, t)       # séchage de la traînée
-        # ---- la place d'origine est vide (la goutte est partie) : surface propre rebouchée
+        yt = gt.y_t(t)
+        sec = 1 - lisse(gt.t_sec, gt.t_sec + 16, t)
         R = gt.R
-        oy0, ox0 = int(gt.y0) - R, gt.x - R
-        ao = (gt.alpha(1.0) * 1.15).clip(0, 1) * sec
-        ao = (ao * lisse_can[oy0:oy0 + 2 * R + 1, ox0:ox0 + 2 * R + 1])[..., None]
-        res[oy0:oy0 + 2 * R + 1, ox0:ox0 + 2 * R + 1] = \
-            res[oy0:oy0 + 2 * R + 1, ox0:ox0 + 2 * R + 1] * (1 - ao) + (gt.propre + 3.0) * ao
-        # ---- traînée humide : du point de départ à la position actuelle, plus claire et lisse,
-        # elle sèche progressivement (et entièrement avant l'image 96)
-        y_haut = gt.y0 - gt.r * 0.6
-        y_bas = min(yt, Y_SORTIE)
-        if y_bas > y_haut + 1:
-            larg = gt.r * 0.55
-            m = (np.abs(XX - gt.x) < larg + 2) & (YY >= y_haut - 3) & (YY <= y_bas + 3)
-            ys, xs = np.where(m)
-            if len(ys):
-                y0_, y1_, x0_, x1_ = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-                sx = 1 - lisse(larg * 0.6, larg + 1.5, np.abs(XX[y0_:y1_, x0_:x1_] - gt.x))
-                sy = lisse(y_haut - 3, y_haut + 2, YY[y0_:y1_, x0_:x1_]) * \
-                    (1 - lisse(y_bas - 2, y_bas + 2, YY[y0_:y1_, x0_:x1_]))
-                # traînée plus fraîche près de la goutte, plus sèche en haut
-                frais = 0.55 + 0.45 * lisse(y_haut, y_bas, YY[y0_:y1_, x0_:x1_])
-                a = (sx * sy * frais * sec * lisse_can[y0_:y1_, x0_:x1_])[..., None]
-                lisse_zone = gt_surface(res, y0_, y1_, x0_, x1_)
-                mouille = lisse_zone * 0.97 + 4.0     # film d'eau : légèrement plus brillant
-                res[y0_:y1_, x0_:x1_] = res[y0_:y1_, x0_:x1_] * (1 - a) + mouille * a
-        # ---- la goutte elle-même
-        if yt > Y_SORTIE + gt.r:
+        # ---- 1. la place d'origine se vide (rebouchée), elle sèche avec la traînée
+        oy, ox = gt.yi - R, gt.xi - R
+        ao = gt.alpha0 * lisse(gt.t0, gt.t0 + 2.0, t) * sec
+        ao = (ao * lisse_can[oy:oy + 2 * R + 1, ox:ox + 2 * R + 1])[..., None]
+        res[oy:oy + 2 * R + 1, ox:ox + 2 * R + 1] = \
+            res[oy:oy + 2 * R + 1, ox:ox + 2 * R + 1] * (1 - ao) + gt.propre * ao
+        # ---- 2. traînée humide : bande lisse un peu plus sombre, liseré brillant d'un côté
+        y_haut, y_bas = gt.y, min(yt, Y_SORTIE + 4)
+        if y_bas > y_haut + 1 and sec > 0:
+            lg = gt.rx * 0.55
+            y0_, y1_ = int(y_haut - gt.ry), int(min(H - 1, y_bas + 2))
+            x0_, x1_ = int(gt.x - lg - 4), int(gt.x + lg + 5)
+            Xz, Yz = XX[y0_:y1_, x0_:x1_], YY[y0_:y1_, x0_:x1_]
+            sx = 1 - lisse(lg * 0.55, lg + 1.2, np.abs(Xz - gt.x))
+            sy = lisse(y_haut - gt.ry * 0.6, y_haut, Yz) * (1 - lisse(y_bas - 3, y_bas + 1, Yz))
+            frais = 0.55 + 0.45 * lisse(y_haut, y_bas, Yz)          # plus mouillé près de la goutte
+            a = sx * sy * frais * sec * lisse_can[y0_:y1_, x0_:x1_]
+            film = surface_lisse(res, y0_, y1_, x0_, x1_) * 0.95
+            lis = np.exp(-((Xz - (gt.x - lg * 0.6)) ** 2) / (2 * 0.7 ** 2)) * 14.0   # reflet du film
+            film = film + (lis * sy * frais)[..., None]
+            res[y0_:y1_, x0_:x1_] = res[y0_:y1_, x0_:x1_] * (1 - a[..., None]) + film * a[..., None]
+        # ---- 3. la goutte : vrai relief copié, étiré vers le bas quand elle prend de la vitesse
+        if yt > Y_SORTIE + gt.ry:
             continue
-        v = 0.0 if t < gt.t0 else gt.v0 + gt.acc * (t - gt.t0)
-        etire = 1.0 + min(v * 0.08, 0.5)
-        A = gt.alpha(etire)
-        # elle passe sous le rebord argenté
-        sortie = 1 - lisse(Y_SORTIE - gt.r, Y_SORTIE + gt.r, yt)
-        apparait = 1.0
+        v = gt.v_t(t)
+        et = 1.0 + min(v * 0.07, 0.35)
+        # étirement vertical autour du haut de la goutte + position sous-pixel
         iy = int(np.floor(yt))
         fy = yt - iy
-        R = gt.R
-        y0_, y1_ = iy - R, iy + R + 1
-        x0_, x1_ = gt.x - R, gt.x + R + 1
-        if y1_ + 1 > H:
+        M = np.float32([[1, 0, 0], [0, et, (1 - et) * (R - gt.ry) + fy]])
+        n = 2 * R + 1
+        det = cv2.warpAffine(gt.detail, M, (n, n), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        al = cv2.warpAffine(gt.alpha0, M, (n, n), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        y0_, x0_ = iy - R, gt.xi - R
+        if y0_ + n > H:
             continue
-        # décalage sous-pixel de la goutte (relief + alpha)
-        Mt = np.float32([[1, 0, 0], [0, 1, fy]])
-        det = cv2.warpAffine(gt.detail, Mt, (2 * R + 1, 2 * R + 1), flags=cv2.INTER_CUBIC,
-                             borderMode=cv2.BORDER_REPLICATE)
-        al = cv2.warpAffine(A.astype(np.float32), Mt, (2 * R + 1, 2 * R + 1),
-                            flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        al = (al * sortie * apparait * lisse_can[y0_:y1_, x0_:x1_])[..., None]
-        fond = gt_surface(res, y0_, y1_, x0_, x1_)
-        res[y0_:y1_, x0_:x1_] = res[y0_:y1_, x0_:x1_] * (1 - al) + (fond + det) * al
+        sortie = 1 - lisse(Y_SORTIE - gt.ry * 0.5, Y_SORTIE + gt.ry, yt)
+        al = (al * sortie * lisse_can[y0_:y0_ + n, x0_:x0_ + n])[..., None]
+        fond = surface_lisse(res, y0_, y0_ + n, x0_, x0_ + n)
+        res[y0_:y0_ + n, x0_:x0_ + n] = res[y0_:y0_ + n, x0_:x0_ + n] * (1 - al) + (fond + det) * al
     return np.clip(res, 0, 255)
 
 
-def gt_surface(img, y0, y1, x0, x1, pad=12):
-    """Surface de la canette sans micro-gouttes autour d'une zone (flou médian + gaussien)."""
-    Y0, Y1, X0, X1 = max(0, y0 - pad), min(H, y1 + pad), max(0, x0 - pad), min(W, x1 + pad)
-    z = np.clip(img[Y0:Y1, X0:X1], 0, 255).astype(np.uint8)
-    z = cv2.medianBlur(z, 7)
-    z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 2.5)
-    return z[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]
-
-
 # ---------------------------------------------------------------- rendu
-def rendre(debug=False):
+def rendre(debug=False, crf=12):
     src = lire(ENTREE)
     assert len(src) == N_IMG, len(src)
     os.makedirs(TEST, exist_ok=True)
@@ -387,20 +385,7 @@ def rendre(debug=False):
     w = poids_statiques()
 
     # gouttes
-    # vraies gouttes du bas de la canette (repérées par choisir_gouttes, colonnes séparées)
-    plan = [  # (x, y, départ, accélération px/image², vitesse initiale px/image)
-        (207, 626, 6, 0.10, 0.25),
-        (251, 650, 18, 0.14, 0.20),
-        (163, 648, 32, 0.12, 0.30),
-        (193, 685, 48, 0.16, 0.20),
-    ]
-    gouttes = []
-    for x, y, t0, acc, v0 in plan:
-        gt = Goutte(src[0], x, y, t0, acc, v0, r=GOUTTE_R)
-        # instant où elle sort par le rebord, puis la traînée sèche (sèche avant l'image 94)
-        u = (-v0 + np.sqrt(v0 * v0 + 2 * acc * (Y_SORTIE + gt.r - y))) / acc
-        gt.t_sec = min(t0 + u + 4, 76.0)
-        gouttes.append(gt)
+    gouttes = [Goutte(src[0], d) for d in GOUTTES]
 
     out_all = []
     for t, f in enumerate(src):
@@ -414,7 +399,7 @@ def rendre(debug=False):
         # on n'ajoute que la variation due au mouvement : déplacement nul = image source exacte ;
         # canette, citron et jus gardent leurs pixels d'origine
         out = ff + (warped - corps) * (1 - a_can) * (1 - a_lem)
-        out = appliquer_gouttes(out, gouttes, t, can, lisse_can)
+        out = appliquer_gouttes(out, gouttes, t, lisse_can)
         out_all.append(np.clip(out + 0.5, 0, 255).astype(np.uint8))
         if debug and t in (0, 40, 62, 80, 96):
             cv2.imwrite(os.path.join(TEST, f'dbg_matte_{t:03d}.png'), (a_lem[..., 0] * 255).astype(np.uint8))
@@ -424,12 +409,12 @@ def rendre(debug=False):
     # raccord : l'image 96 doit être l'image source (déformation nulle)
     ecart = np.abs(out_all[DERNIERE].astype(int) - src[DERNIERE].astype(int)).mean()
     print(f'écart image 96 / source : {ecart:.3f}')
-    ecrire(out_all, SORTIE)
+    ecrire(out_all, SORTIE, crf)
     print('écrit :', SORTIE)
     if debug:
         with open(os.path.join(TEST, 'gouttes.txt'), 'w') as fh:
             for gt in gouttes:
-                fh.write(f'x={gt.x} y0={gt.y0} t0={gt.t0} acc={gt.acc} v0={gt.v0} sec={gt.t_sec:.1f}\n')
+                fh.write(f'{gt.nom} x={gt.x} y={gt.y} t0={gt.t0} sortie={gt.t_sortie:.1f} sec={gt.t_sec:.1f}\n')
         for t in range(N_IMG):
             c = courbes(float(t))
             print(t, ' '.join(f'{k}={v:+.2f}' for k, v in c.items()))
@@ -438,5 +423,8 @@ def rendre(debug=False):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--debug', action='store_true')
+    ap.add_argument('-o', '--sortie', default=SORTIE)
+    ap.add_argument('--crf', type=int, default=12)
     a = ap.parse_args()
-    rendre(a.debug)
+    SORTIE = a.sortie
+    rendre(a.debug, a.crf)
