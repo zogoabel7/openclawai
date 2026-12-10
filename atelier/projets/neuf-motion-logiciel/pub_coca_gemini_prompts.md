@@ -209,3 +209,17 @@ B. THE HAND TOUCHES THE CAN: the fingertips are now on the right edge of the can
 C. The splash has become about 30 droplets falling around the can.
 Everything else stays the same. If the can is not visibly smaller and the lips are not visible, the result is wrong.
 ```
+
+
+## IMAGES INTERMÉDIAIRES (après le test d'interpolation raté vers 4,4 s et 7,35 s)
+Ordre : K05b (4,25) → K05c (4,33) → K05d (4,42) → K06 (4,5) ; K10 (7,0) → K10b (7,23) → K10c (7,47) → K11 (7,7).
+Chaque image part de la précédente, SEULE (+ REF, M1, M2), nouvelle conversation.
+
+**K05c (4,33 s), à partir de K05b**
+```
+Edit the fourth attached image (K05b) into a new image, a small step of the same movement. Vertical portrait 3:4, same wall, blazer, lighting, face identity as the second attached image, same hand (gold rings, yellow nails) as the third attached image, ONE can, no lemon, no text. Do NOT return the fourth image unchanged: all four changes below must be visible.
+1. CAN: move 3% of the image width to the left (x 22%-49%), upper rim 1% lower (y 37%), same size.
+2. HAND: the fingers start to curl around the can: the index and middle fingers bend about 30 degrees around the can's right edge, the thumb begins to appear behind the can; the arm stays continuous.
+3. HEAD: the head turns back toward the front and tilts down: the lips move left from x 50% to x 46% and down from y 5% to y 8%, the chin from y 15% to y 17%, lips closed and relaxed.
+4. SPLASH: the droplets keep falling: about 25 droplets, positioned lower by 3% of the image height.
+```
