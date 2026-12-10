@@ -172,14 +172,14 @@ def main():
         etiquette(c, f'{t:02d}', sc=0.5)
         tu.append(c)
     cv2.imwrite(os.path.join(ICI, 'zoom_lettrage_Coca.png'), np.hstack(tu))
-    for nom, x, ys in [('goutte_A', 522, None), ('goutte_B', 709, None), ('goutte_C', 495, None), ('goutte_E', 626, None)]:
+    for nom, x, ys in [('goutte_A', 522, None), ('goutte_B', 709, None), ('goutte_C', 495, None)]:
         g = [r['gouttes'][nom[-1]] for r in J['images']]
         ts = list(range(0, 41))
         # cadre fixe dans la source qui suit la caméra, centré au milieu de la course
         y_mid = (g[0]['y'] + g[-1]['y']) / 2
         hh = int(max(140, (g[-1]['y'] - g[0]['y']) * 0.85 + 110))
         zoom_seq(F, nom, x, y_mid, ts, w=110, h=min(hh, 330), sc=2 if hh <= 200 else 1)
-    zoom_seq(F, 'fusion_A_D', 520, 735, list(range(14, 26)), w=120, h=200, sc=2)
+    zoom_seq(F, 'fusion_A_D', 520, 760, list(range(19, 31)), w=120, h=200, sc=2)
     # ---- 5. couleur : canette (pixels jaunes, moitié éclairée), comme pour les plans de référence
     def lab_eclaire(img):
         h = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).reshape(-1, 3).astype(int)
@@ -195,7 +195,49 @@ def main():
     for n in ('ref_3c_f0', 'ref_2v2_f120'):
         im = cv2.imread(os.path.join(ICI, 'out', n + '.png'))
         coul[n + '_canette'] = lab_eclaire(im[370:750, 120:235])
-    res = dict(images=len(F), pics_vitesse_prevue=pics(vz[1:]), pics_vitesse_mesuree=pics(mes_s[1:]),
+    # ---- 6. seuils du contrôle qualité (rapport_3b_code.md)
+    #  a) grain : écart type de la différence entre deux images successives, zones les plus lisses
+    g0 = G[0]
+    blocs = []
+    for y in range(40, H - 72, 32):
+        for x in range(20, W - 52, 32):
+            blocs.append((float(g0[y:y + 32, x:x + 32].std()), y, x))
+    blocs.sort()
+    lisses = blocs[:6]
+    # différence brute (inclut le glissement de la texture dû à la caméra) et différence compensée
+    # (image précédente recalée par la transformation exacte de la caméra, journal) = scintillement réel
+    def aff(t):
+        r = J['images'][t]
+        sc = W / r['rognage_l']
+        return np.array([[sc, 0, -(r['cx'] - r['rognage_l'] / 2) * sc],
+                         [0, sc, -(r['cy'] - r['rognage_l'] * 4 / 3 / 2) * sc], [0, 0, 1]])
+    grain, grain_brut = [], []
+    for i in range(1, len(G)):
+        M = (aff(i) @ np.linalg.inv(aff(i - 1)))[:2].astype(np.float32)
+        prec = cv2.warpAffine(G[i - 1], M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+        d = [float((G[i][y:y + 32, x:x + 32] - prec[y:y + 32, x:x + 32]).std()) for _, y, x in lisses]
+        db = [float((G[i][y:y + 32, x:x + 32] - G[i - 1][y:y + 32, x:x + 32]).std()) for _, y, x in lisses]
+        grain.append(float(np.median(d)))
+        grain_brut.append(float(np.median(db)))
+    #  b) netteté ZERO AZÚCAR (laplacien après flou de 1 px) relative à l'image 0 ; c) noirs des lettres (3e centile)
+    nett1, noirs = [], []
+    for t in range(len(F)):
+        x, y = src2out(t, 110, 520)
+        x2, y2 = src2out(t, 760, 590)
+        z = G[t][int(y):int(y2), int(x):int(x2)]
+        nett1.append(float(cv2.Laplacian(cv2.GaussianBlur(z, (0, 0), 1.0), cv2.CV_32F).var()))
+        noirs.append(float(np.percentile(z, 3)))
+    nett1 = [v / nett1[0] for v in nett1]
+    seuils = dict(grain_max=round(max(grain), 3), grain_brut_max=round(max(grain_brut), 3),
+                  blocs_lisses=[(y, x) for _, y, x in lisses], grain_ok=max(grain) <= 0.8,
+                  nettete_min=round(min(nett1), 3), nettete_image_min=int(np.argmin(nett1)),
+                  nettete_ok=min(nett1) >= 0.85,
+                  noirs_max=round(max(noirs), 1), noirs_image_max=int(np.argmax(noirs)), noirs_ok=max(noirs) <= 14)
+    courbe('seuils_qc', [('nettete / image 0', nett1, (30, 30, 200)), ('noirs/14', [v / 14 for v in noirs], (30, 140, 30)),
+                         ('grain/0,8', [0.0] + [v / 0.8 for v in grain], (200, 60, 30))],
+           'seuils : nettete >= 0,85 ; noirs/14 <= 1 ; grain/0,8 <= 1', 0.0, 1.2)
+    res = dict(images=len(F), seuils=seuils, grain=[round(v, 3) for v in grain],
+               nettete_rel=[round(v, 3) for v in nett1], noirs=[round(v, 1) for v in noirs], pics_vitesse_prevue=pics(vz[1:]), pics_vitesse_mesuree=pics(mes_s[1:]),
                vitesse_mesuree=[round(x, 5) for x in mes_s], vitesse_prevue=[round(x, 5) for x in vz],
                derive_x_mesuree=[round(x, 3) for x in mes_tx],
                pics_dma=pics(dma[1:]), dma=[round(x, 2) for x in dma],
@@ -203,6 +245,7 @@ def main():
                nettete_lettrage_rapport=[round(a / b, 3) for a, b in zip(nett, nett_ref)],
                couleur=coul)
     json.dump(res, open(os.path.join(ICI, 'mesures_3b.json'), 'w'), indent=1)
+    print('SEUILS', res['seuils'])
     for k in ('pics_vitesse_prevue', 'pics_vitesse_mesuree', 'pics_dma', 'lettrage_correlation_min'):
         print(k, res[k])
     print('netteté (rapport à la source) min', min(res['nettete_lettrage_rapport']), 'images',
