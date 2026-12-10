@@ -191,7 +191,7 @@ def label_plan(plan, images, sans_cache):
     st = os.stat(src)
     cle = json.dumps([plan["fichier"], st.st_size, int(st.st_mtime), ancres,
                       {os.path.basename(p): cl.ZONES.get(os.path.splitext(os.path.basename(p))[0]) for _, p in ancres},
-                      LABEL], sort_keys=True)
+                      LABEL, "v2"], sort_keys=True)
     h = hashlib.sha1(cle.encode()).hexdigest()[:10]
     base = os.path.join(chemin(DOSSIER_LOURD), f"label_{plan['nom']}_{h}")
     if not sans_cache and os.path.exists(base + ".mp4") and os.path.exists(base + ".npz"):
@@ -237,9 +237,18 @@ def label_plan(plan, images, sans_cache):
         out, a_fin = compose_orig(image, p, alpha_zone, occ, larg, nettete)
         mz = (alpha_zone > 0.5) & (occ < 128)
         yy, xx = np.where(mz)
+        # géométrie de l'étiquette (sans tenir compte des doigts) : centre, axe, demi-longueurs
+        geo = None
+        if len(xs) > 200:
+            pts = np.stack([xs, ys], 1).astype(np.float64)
+            c = pts.mean(0)
+            vp, vec = np.linalg.eigh(np.cov((pts - c).T))
+            e = vec[:, 1] if vec[1, 1] >= 0 else -vec[:, 1]  # grand axe, orienté vers le bas
+            geo = [float(c[0]), float(c[1]), float(e[0]), float(e[1]),
+                   float(np.sqrt(3 * vp[1])), float(np.sqrt(3 * vp[0]))]
         info[t] = dict(vitesse=[round(vx, 2), round(vy, 2)], flou=round(lg if lg > 0.75 else 0.0, 2),
                        centre=[float(xx.mean()), float(yy.mean())] if len(xx) else None,
-                       masque=mz)
+                       zone=geo, masque=mz)
         return out, a_fin
 
     cl.compose = compose_flou
@@ -334,14 +343,14 @@ def calcule_etalonnage(P):
             continue
         prev = P[k - 1]
         if mode == "chaine":
-            src = ims[p["debut_utile"] - (1 if p["raccord"] == "meme_cle" else 0)]
+            src = ims[p["debut"]]
             tgt = applique_corr(prev["images"][prev["fin"]], prev["corr"]).astype(np.uint8)
             ms, ss = stats(src)
             mt, st = stats(tgt)
-            desc = f"image {p['debut_utile'] - (1 if p['raccord'] == 'meme_cle' else 0)} calée sur {prev['nom']} image {prev['fin']}"
+            desc = f"image {p['debut']} calée sur {prev['nom']} image {prev['fin']} (même clé)"
         elif mode == "canette":
-            ref = prev["images"][prev["fin"]]
-            mref = prev["info"][prev["fin"]]["masque"] if prev.get("info") else None
+            ref = prev["images"][prev["fin_utile"]]
+            mref = prev["info"][prev["fin_utile"]]["masque"] if prev.get("info") else None
             if mref is None:
                 sys.exit("étalonnage canette : le plan précédent n'a pas de masque d'étiquette")
             tgt = applique_corr(ref, prev["corr"]).astype(np.uint8)
@@ -349,7 +358,8 @@ def calcule_etalonnage(P):
             src = ims[p["debut"]]
             g = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
             ms, ss = stats(src, g > 90)
-            desc = f"canette (sans lettres) calée sur l'étiquette de {prev['nom']} image {prev['fin']}"
+            ss = st = np.ones(3)  # cadrages trop différents pour comparer les contrastes : moyenne seule
+            desc = f"canette (sans lettres, moyenne Lab) calée sur l'étiquette de {prev['nom']} image {prev['fin_utile']}"
         else:
             nom_ref, i_ref = mode
             q = next(x for x in P if x["nom"] == nom_ref)
@@ -398,11 +408,28 @@ def cible_plongee(im_fin, info_fin, im_macro):
 
 def construit_timeline(P):
     """Liste des images du montage : (indice plan, image source, caméra)."""
+    for p in P:
+        p["debut_utile"], p["fin_utile"] = p["debut"], p["fin"]
+    for k, p in enumerate(P):
+        if p["raccord"] != "meme_cle":
+            continue
+        # les deux plans partagent la clé : on ne garde qu'une des deux images « clé ».
+        # On retire celle qui donne le raccord le plus doux (DMA la plus faible à la jonction).
+        prev = P[k - 1]
+        a, b = prev["images"], p["images"]
+        d_ret_entrant = dma(a[prev["fin"]], b[p["debut"] + 1])   # ... a[fin] | b[deb+1] ...
+        d_ret_sortant = dma(a[prev["fin"] - 1], b[p["debut"]])   # ... a[fin-1] | b[deb] ...
+        if d_ret_entrant <= d_ret_sortant:
+            p["debut_utile"] = p["debut"] + 1
+            p["image_retiree"] = f"{p['nom']} {p['debut']}"
+        else:
+            prev["fin_utile"] = prev["fin"] - 1
+            p["image_retiree"] = f"{prev['nom']} {prev['fin']}"
+        p["dma_options"] = dict(retire_entrant=round(d_ret_entrant, 2), retire_sortant=round(d_ret_sortant, 2))
+        log(f"[{p['nom']}] raccord même clé : DMA jonction {p['dma_options']} -> image retirée : {p['image_retiree']}")
     tl = []
     for k, p in enumerate(P):
-        deb = p["debut"] + (1 if p["raccord"] == "meme_cle" else 0)
-        p["debut_utile"] = deb
-        for i in range(deb, p["fin"] + 1):
+        for i in range(p["debut_utile"], p["fin_utile"] + 1):
             tl.append(dict(plan=k, src=i, zoom=1.0, centre=None, flou=0.0))
     return tl
 
