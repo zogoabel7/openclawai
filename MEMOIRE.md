@@ -719,3 +719,4 @@
 - Blend K05c + REF/M1/M2 : Gemini a redessiné M2 sans citron (il prend M2 comme base). Correction : joindre UNIQUEMENT le blend, identité portée par le blend lui-même.
 - K05c reçu et validé (cles/k05c.png) : méthode du blend OK ; une seule canette/main/visage, géométrie respectée ; bagues un peu déformées (à surveiller). blend_k05d recalculé à partir de K05c→K06 (u=0,5).
 - K05d v1 de Gemini : tête fausse (yeux ouverts, coiffure différente, bagues fines). Correction faite en code : tête de K06 recalée (+38 px x, −48 px y) et fondue sur K05d → cles/k05d.png (v1 gardée : cles/k05d_v1_tete_a_corriger.png). Reste : bagues de la main plus fines que sur K05/K06 (à surveiller).
+- K10b reçu et validé (cles/k10b.png) : tête x≈37 %, bouche y≈19 % (bien au tiers), visage fidèle, bagues épaisses, une canette. blend_k10c recalculé à partir de K10b→K11 (u=0,5).

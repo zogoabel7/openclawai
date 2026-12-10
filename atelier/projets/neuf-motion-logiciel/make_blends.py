@@ -12,4 +12,4 @@ def blend(na,nb,u,out):
 blend('k05b','k06',0.33,'blend_k05c')
 blend('k05c','k06',0.5,'blend_k05d')
 blend('k10','k11',0.33,'blend_k10b')
-blend('k10','k11',0.67,'blend_k10c')
+blend('k10b','k11',0.5,'blend_k10c')
