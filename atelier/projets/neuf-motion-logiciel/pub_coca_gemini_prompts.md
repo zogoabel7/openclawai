@@ -128,10 +128,10 @@ Continue from the previous image (K06), EXACTLY the same framing, same can posit
 [BIBLE]
 Continue from the previous image (K08), EXACTLY the same framing, same can, same hand and arm. NO lemon. The woman: a full closed-lip smile (smile 55%), cheeks lifted, eyes half open looking down at the can, head tilted 2 degrees toward the can, same face identity as M1. 30 suspended sharp droplets; the area x 55%-95%, y 40%-95% stays free of droplets.
 ```
-**K10 (7,0 s) : C4 (option)**
+**K10 (7,0 s) : C4, même cadrage, sourire 75 %, regard caméra (sans citron)**
 ```
 [BIBLE]
-Camera C4 as M2. The woman: smile 75%, lips parted, upper teeth just visible, eyes fully open and looking straight at the camera lens, head tilted 3 degrees. The can is 3% larger. Area x 55%-95%, y 40%-95% free.
+Continue from the previous image (K09), EXACTLY the same framing, same can, same hand and arm. NO lemon. The woman: smile 75%, lips parted, upper teeth just visible, eyes fully open and looking straight at the camera lens, head tilted 3 degrees toward the can, same face identity as M1. About 20 suspended sharp droplets; the area x 55%-95%, y 40%-95% stays free of droplets.
 ```
 **K11 (7,4 s) : C4**
 ```

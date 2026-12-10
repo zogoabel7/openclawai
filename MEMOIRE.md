@@ -703,3 +703,4 @@
 - K05 v2 reçu et validé (bras continu, manchette avec bouton, couronne d'éclaboussure) → cles/k05.png. K06 recalé : insister sur un vrai recul de caméra (canette 58 %) car Gemini a ignoré le zoom en K03/K04.
 - K06 reçu et validé : Gemini a sauté directement au cadrage large de M2 (canette ≈47 %, x17-43 %, rim y38 %) au lieu de 58 % ; visage fermé, main enroulée, bras continu OK → cles/k06.png. Ce cadrage devient la base de K08–K15 ; zoom K05→K06 géré en code. K07 sautée. Pas de citron à partir de K06 (il a quitté le cadre).
 - K08 reçu et validé (sourire 35 %, yeux en fente) → cles/k08.png. K09 recalé sans citron.
+- K09 reçu et validé (sourire 55 %, regard vers la canette ; moins de gouttes que demandé) → cles/k09.png. K10 recalé (sans citron).
