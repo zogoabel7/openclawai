@@ -148,10 +148,10 @@ Continue from the previous image (K10). The camera moves IN on the can: the can 
 [BIBLE]
 Continue from the previous image (K12) by moving the camera extremely close to the can's front label (macro lens). The can fills the whole image width and extends beyond it on every side. Visible: the lower part of the black Coca-Cola script lettering on the yellow can at the top of the image, then the "ZERO AZÚCAR" text and the yellow surface below it, exactly as printed on the can in the references. Large crisp condensation beads of 2% to 4% of the image width cover the surface; three beads are sliding down with long thin wet trails behind them; bright specular highlights on every bead; warm golden light from the upper left. No hand, no woman, no lemon, nothing but the can's surface. Photorealistic macro photography, tack-sharp.
 ```
-**K14 (9,3 s) : C3 (option)**
+**K14 (9,2 s) : la caméra recule du macro, la femme est EN MOUVEMENT (plus optionnelle)**
 ```
 [BIBLE]
-Camera C3 as in K06 (can 58% of the image height, centred x 33%, y 60%, held by the hand). The woman: smile 90%, eyes at the camera lens (her eyes at the very top edge, her mouth at y 16%). 20 droplets falling, some beads sliding on the can.
+Use the K10 image (fifth attached) as the exact framing (can x 17%-43%, hand and arm as in K10) but the woman is now clearly MOVING, caught mid-gesture: she lifts the can toward her face, the can raised by 8% of the image height (upper rim at y 30%), the hand and arm following with the blazer sleeve folding; her head tilted 6 degrees toward the can, chin slightly down, laughing (smile 90%), eyes at the camera lens; her right shoulder (image right) lifted by about 2% of the image height, the blazer lapel shifting with it. NO lemon. About 15 suspended sharp droplets; the area x 55%-95%, y 40%-95% stays free.
 ```
 **K15 (10,0 s) : C4, pose finale, sans citron**
 ```

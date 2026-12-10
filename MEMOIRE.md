@@ -706,3 +706,4 @@
 - K09 reçu et validé (sourire 55 %, regard vers la canette ; moins de gouttes que demandé) → cles/k09.png. K10 recalé (sans citron).
 - K10 reçu et validé (grand sourire ~85-90 %, dents visibles, regard objectif ; ~8 gouttes) → cles/k10.png. K11 sautée. K12 recalé (zoom sur canette 62 %, bouche en haut du cadre). K15 sans citron.
 - K12 reçu et validé (zoom canette ≈62 %, sourire large cadré en haut ; gouttes qui glissent peu visibles, K13 macro les apportera) → cles/k12.png. K13 recalé.
+- K13 macro reçu et validé (superbe, 3 gouttes qui glissent, lettrage fidèle) → cles/k13.png. Retour utilisateur : fluidifier le mouvement de la FEMME (jusqu'ici surtout la canette bouge). Décision : K14 non optionnelle, la femme y est en mouvement (canette levée vers le visage, tête 6°, épaule levée) ; K15 pose finale inclinée de l'autre côté ; en code : respiration, balancement de tête et d'épaule entre toutes les clés (remap de déformation).
