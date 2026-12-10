@@ -10,6 +10,6 @@ def blend(na,nb,u,out):
     wb=cv2.remap(b,gx-fba[...,0]*(1-u),gy-fba[...,1]*(1-u),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     cv2.imwrite('cles/'+out+'.png',cv2.addWeighted(wa,1-u,wb,u,0))
 blend('k05b','k06',0.33,'blend_k05c')
-blend('k05b','k06',0.67,'blend_k05d')
+blend('k05c','k06',0.5,'blend_k05d')
 blend('k10','k11',0.33,'blend_k10b')
 blend('k10','k11',0.67,'blend_k10c')

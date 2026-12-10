@@ -717,3 +717,4 @@
 - Décision utilisateur : faire des images intermédiaires (K05c, K05d entre K05b et K06 ; K10b, K10c entre K10 et K11). K05c prompt donné ; chaque image part de la précédente.
 - K05c v1 : Gemini a renvoyé K05b IDENTIQUE (il ignore les petits deltas). Nouvelle méthode : je génère des images fantômes (make_blends.py → cles/blend_k05c/k05d/k10b/k10c.png) et Gemini les redessine en une photo nette ; géométrie intermédiaire garantie.
 - Blend K05c + REF/M1/M2 : Gemini a redessiné M2 sans citron (il prend M2 comme base). Correction : joindre UNIQUEMENT le blend, identité portée par le blend lui-même.
+- K05c reçu et validé (cles/k05c.png) : méthode du blend OK ; une seule canette/main/visage, géométrie respectée ; bagues un peu déformées (à surveiller). blend_k05d recalculé à partir de K05c→K06 (u=0,5).
