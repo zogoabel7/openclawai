@@ -100,10 +100,11 @@ Camera slightly further than the previous image: the can is 63% of the image hei
 [BIBLE]
 Continue from the previous image (K03), EXACTLY the same framing: the can is 66% of the image height, centred at x 34%, upper rim at y 25%, bottom at y 91%, upright, no hand. The juice thread hits the upper rim at (38%, 25%): a burst of about 30 sharp droplets radiates up and sideways from that point, reaching up to 25% of the image width away, with a soft bright flare on the rim. The lemon is rising away: centred at x 62%, y 6%, 22% of the image width, partly cut by the top edge. The woman's chin stays at the top edge (y 8%).
 ```
-**K05 (4,0 s) : même cadrage que K04**
+**K05 (4,0 s) : même cadrage que K04, la main vient du bras de la femme (v2 après refus)**
 ```
 [BIBLE]
-Continue from the previous image (K04), EXACTLY the same framing: the can is 66% of the image height, centred at x 34%, upper rim at y 25%, bottom at y 91%, upright. Keep the can, the blazer and the wall pixel-identical in position and size. The splash is at its peak: about 40 sharp droplets spread across x 10%-70%, y 5%-70% of the image, and a juice streak 12% of the image height runs down the can's side from the rim. The lemon has left the frame (no lemon visible). NEW: four fingertips of the same hand as in M2 (gold rings, short yellow nails, deep warm brown skin) enter from the right edge at y 62%-82% (x 85%-100%), reaching toward the can. The woman's chin stays at the top edge (y 8%).
+Continue from the previous image (K04), EXACTLY the same framing: the can is 66% of the image height, centred at x 34%, upper rim at y 25%, bottom at y 91%, upright. Keep the can pixel-identical in position and size. The splash is at its peak: about 40 sharp droplets spread across x 10%-70%, y 5%-70%, and a juice streak 12% of the image height runs down the can's side. The lemon has left the frame.
+NEW, ANATOMICALLY CONTINUOUS: the woman's arm on the right side of the image is lifting toward the can. The yellow blazer sleeve (previously hanging still) now moves with the arm: the shoulder rises slightly (top of the shoulder at y 36% instead of 39%), the sleeve fabric bunches and folds differently, and the forearm rises diagonally from the bottom edge (x 62%-95% at y 100%) toward the can, with the blazer cuff visible at the wrist (y 88%-100%). The hand at the end of this arm (same hand as in M2: four gold rings, short yellow nails, deep warm brown skin) has its fingers open, fingertips at x 55%-68%, y 62%-80%, reaching toward the can. The arm must be fully connected from the shoulder to the hand, no floating hand, nothing entering from the image border without an arm behind it. The woman's chin stays at the top edge (y 8%).
 ```
 **K06 (4,5 s) : C3**
 ```
