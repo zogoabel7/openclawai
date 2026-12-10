@@ -263,6 +263,10 @@ def matte_citron(f, plaque, can):
     Lp0 = cv2.cvtColor(np.clip(plaque, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
     peau = (1 - lisse(105.0, 125.0, Lf0)) * (1 - lisse(0.0, 6.0, Lf0 - Lp0)) * (1 - lisse(110.0, 130.0, Lp0))
     a *= 1 - peau
+    # un pixel couleur du mur (jaune-orangé saturé) n'est jamais du citron : c'est le contour du
+    # menton qui a dérivé dans la source (sinon un ancien contour reste figé à côté du citron)
+    labf = cv2.cvtColor(f, cv2.COLOR_BGR2Lab).astype(np.float32)
+    a *= 1 - lisse(184.0, 196.0, labf[..., 2]) * lisse(132.0, 138.0, labf[..., 1])
     # le citron et le jus n'existent que dans le haut du cadre (jusqu'au rebord de la canette)
     a *= 1 - lisse(250.0, 290.0, YY)
     # on ignore les petits bruits isolés de compression
@@ -281,7 +285,8 @@ def matte_citron(f, plaque, can):
     cy = np.bincount(idx, YY.reshape(-1), minlength=n) / cnt
     cx = np.bincount(idx, XX.reshape(-1), minlength=n) / cnt
     aire = st[:, cv2.CC_STAT_AREA]
-    garde = (aire >= 150) | ((aire >= 3) & (lum > 125) & (gain > 20) & ~((cx < 115) & (cy < 95)))
+    # gouttes de jus : seulement sous le citron (impact et éclaboussures, y > 110)
+    garde = (aire >= 150) | ((aire >= 3) & (lum > 125) & (gain > 20) & (cy > 110))
     garde[0] = False
     keep = garde[lab].astype(np.uint8)
     keep = cv2.dilate(keep, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
