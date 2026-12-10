@@ -233,3 +233,11 @@ The fourth attached image is a rough computer blend of two consecutive photograp
 KEEP the geometry of the blend: the can, the head, the shoulders, the hand and the arm must stay exactly where the blend puts them on average (where the doubled contours overlap, place the object in the middle between the two outlines).
 FIX: one single face (identity of the second attached image, M1), one single can (printed design as in the references, ONE can only), one single hand with exactly four fingers and a thumb, gold rings and short yellow nails as in the third attached image (M2), anatomically correct, one continuous arm with the blazer sleeve, crisp sharp droplets without doubling. Same yellow wall, same warm light, same grain. No lemon, no text.
 ```
+
+
+**Blends v2 : joindre UNIQUEMENT le blend (v1 : avec M2 jointe, Gemini a redessiné M2 sans citron)**
+```
+The attached image is a rough computer blend of two consecutive photographs of the same shoot: everything is doubled and ghosted (two faces overlapping, two can outlines, a smeared hand with too many fingers, doubled droplets). Recreate THIS image as ONE single clean, sharp, photorealistic photograph, vertical portrait 3:4, keeping its exact composition.
+KEEP everything where the blend puts it: the position and size of the can, the head, the shoulders, the hand, the arm, the blazer, the framing. Where contours are doubled, place the object in the middle between the two outlines. Do not add or remove any object, do not change the framing, do not change the camera distance.
+FIX only the ghosting: one single face (same woman, same skin tone, same gold hoop earrings), one single can with its printed design (ONE can only), one single hand with exactly four fingers and a thumb, gold rings and short yellow nails, anatomically correct, one continuous arm with the blazer sleeve, crisp sharp droplets without doubling. Keep the same yellow wall, the same warm light, the same grain. No lemon, no text.
+```
