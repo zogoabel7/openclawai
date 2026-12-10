@@ -7,10 +7,10 @@ Sortie  : video_ia/rendus/acte1v2_s23_vie.mp4 (libx264, crf 12, yuv444p, 24 i/s)
 
 Ce qui est ajouté :
   1. Respiration (cycle ≈ 3,4 s, inspiration 2,0 s plus lente que l'expiration 1,4 s,
-     départ à mi-expiration pour ne pas commencer immobile) : étirement vertical doux du
-     buste (≈ 0,6 % de la hauteur du torse, ≈ 4 px aux épaules et aux revers), légère
-     ouverture latérale de la poitrine, transfert de poids (balancement latéral lent et
-     inclinaison des épaules).
+     départ en cours d'expiration pour ne pas commencer immobile) : montée du haut du buste
+     (3,6 px aux épaules) + expansion de la cage thoracique (0,7 %), soit ≈ 5 px aux revers ;
+     transfert de poids (balancement latéral lent, déphasé pour que ses arrêts ne tombent
+     jamais sur ceux du souffle) ; micro-mouvements de posture lisses.
   2. Tête : le menton et la mâchoire suivent la respiration avec ≈ 0,3 s de retard et
      pivotent d'environ 0,5° ; la boucle d'oreille se balance comme un pendule (retard).
   3. La canette reste FIXE (pixels d'origine, aucune interpolation : compatible avec
@@ -20,7 +20,7 @@ Ce qui est ajouté :
      déformation par-dessus le corps animé.
   4. Toute déformation revient exactement à zéro à l'image 96 (raccord k04), avec une
      vitesse nulle (fin d'expiration naturelle), sans arrêt brusque.
-  5. Gouttes de condensation : 5 vraies gouttes de la canette (bas de canette, sous la
+  5. Gouttes de condensation : 4 vraies gouttes de la canette (bas de canette, sous la
      zone du lettrage recollée ensuite par canette_label.py) glissent vers le bas avec
      une légère accélération et laissent une traînée humide qui s'efface ; à l'image 96
      la canette est revenue à l'identique (gouttes sorties par le rebord, traînées sèches).
@@ -28,7 +28,8 @@ Ce qui est ajouté :
 Lancer (depuis ce dossier) :
   python3 vie_acte1.py                       # rendu final
   python3 vie_acte1.py --debug               # + masques et champ dans video_ia/vie_test/
-  python3 vie_acte1.py --mesure              # mesures avant/après (flux optique)
+  python3 vie_acte1.py -o x.mp4 --crf 0      # sortie et qualité au choix
+Mesures et planches : video_ia/vie_test/mesure2.py, mesure.py, planche.py, gouttes_zoom.py.
 """
 import argparse
 import os
