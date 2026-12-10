@@ -153,10 +153,15 @@ Continue from the previous image (K12) by moving the camera extremely close to t
 [BIBLE]
 Use the K10 image (fifth attached) as the exact framing (can x 17%-43%, hand and arm as in K10) but the woman is now clearly MOVING, caught mid-gesture: she lifts the can toward her face, the can raised by 8% of the image height (upper rim at y 30%), the hand and arm following with the blazer sleeve folding; her head tilted 6 degrees toward the can, chin slightly down, laughing (smile 90%), eyes at the camera lens; her right shoulder (image right) lifted by about 2% of the image height, the blazer lapel shifting with it. NO lemon. About 15 suspended sharp droplets; the area x 55%-95%, y 40%-95% stays free.
 ```
-**K15 (10,0 s) : C4, pose finale, sans citron**
+**K15 v2 (10,0 s) : pose finale, à partir de K11 SEULE (deltas chiffrés), sans citron**
+Joindre : REF, M1, M2, K11. Nouvelle conversation.
 ```
-[BIBLE]
-Camera C4 = the framing of K10 (can x 17%-43%, upper rim y 38%, bottom y 86%; hand x 33%-66%, y 52%-85%). NO lemon. The woman: warm smile (smile 80%), eyes at the camera lens, head tilted 1 degree. About 14 droplets in the air. The area x 55%-95%, y 40%-95% is a clean smooth yellow blazer/wall with no droplet and no object (it will receive text later).
+Edit the fourth attached image (K11) into a calmer final pose. Vertical portrait 3:4, same camera distance, same wall, blazer, lighting, face identity as the second attached image, same gold hoops, rings and nails, ONE can, no lemon, no text.
+Do NOT return K11 unchanged. Change exactly these things:
+1. FACE: the laugh settles into a warm confident smile (smile 75%, lips slightly parted, upper teeth just visible), eyes locked on the camera lens, head tilted 3 degrees toward the RIGHT of the image (opposite to the can), chin raised by 1% of the image height.
+2. CAN: raised by 3% of the image height and tilted back to 0 degrees (perfectly upright), as if offered to the viewer; hand and arm follow, sleeve folds adapt, the arm stays continuous.
+3. SHOULDERS: both relaxed, the right shoulder (image right) back up by 2% of the image height.
+4. DROPLETS: about 10, all on the left half of the image (x 0%-45%). The whole area x 55%-95%, y 40%-95% is smooth yellow blazer with no droplet and no object.
 ```
 
 ---
