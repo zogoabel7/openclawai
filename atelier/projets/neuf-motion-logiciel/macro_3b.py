@@ -110,7 +110,8 @@ def etalonner(img):
 GOUTTES = [
     dict(nom='A', x=522.0, y=676.0, rx=23.0, ry=31.0, t0=4, vmax=6.0, rampe=16, fusion='D', hesit=((9, .65), (24, .5), (33, .4))),
     dict(nom='D', x=518.0, y=776.0, rx=17.0, ry=20.0, t0=999, vmax=0.0, rampe=1),   # absorbée
-    dict(nom='B', x=709.0, y=882.0, rx=21.0, ry=35.0, t0=13, vmax=6.0, rampe=14, hesit=((7, .65), (19, .55))),
+    dict(nom='B', x=709.0, y=882.0, rx=21.0, ry=35.0, t0=13, vmax=6.0, rampe=14, hesit=((7, .65), (19, .55)),
+         seche=1e6),   # B prolonge son filet d'origine (qui, lui, ne sèche pas dans k13)
     dict(nom='C', x=495.0, y=989.0, rx=15.0, ry=26.0, t0=20, vmax=4.5, rampe=14, hesit=((6, .65), (15, .55))),
     # E (626, 663) retirée : presque immobile, elle chargeait la lecture du plan
 ]
@@ -214,7 +215,7 @@ def texture_metal(shape):
     rng = np.random.default_rng(11)
     n = rng.standard_normal(shape[:2]).astype(np.float32)
     n = cv2.GaussianBlur(n, (0, 0), 0.8)
-    n *= 3.0 / n.std()
+    n *= 2.0 / n.std()
     return n[..., None]
 
 
@@ -258,7 +259,7 @@ def appliquer_gouttes(img, propre, propre_tex, gouttes, t):
         tpass = np.interp(YY, np.array(g.pos) + 1e-3 * np.arange(N), np.arange(N, dtype=np.float32),
                           left=float(g.t0))
         age = np.clip(t - tpass, 0, None)
-        frais = 1 - lisse(0, SECHE, age)
+        frais = 1 - lisse(0, g.__dict__.get('seche', SECHE), age)
         lf = g.demi_l * 0.30 * (0.55 + 0.45 * frais)
         dxf = np.abs(XX - g.x - 1.5 * np.sin(YY / 31.0 + g.x))
         coeur = np.exp(-(dxf / max(lf.mean(), 1.0)) ** 2 * 1.0)
@@ -430,8 +431,9 @@ def main():
     src = etalonner(brut)
     propre = surface_propre(src)
     # gain local : la médiane est plus claire que la vraie surface (ombres des micro-gouttes)
+    # (borné à 0,95..1 : près des grosses gouttes, leurs ombres feraient une tache sombre)
     gain = cv2.GaussianBlur(src, (0, 0), 25) / np.maximum(cv2.GaussianBlur(propre, (0, 0), 25), 1)
-    propre_tex = propre * np.clip(gain, 0.88, 1.0) + texture_metal(src.shape)
+    propre_tex = propre * np.clip(gain, 0.95, 1.0) + texture_metal(src.shape)
     gouttes = [Goutte(src, propre, d) for d in GOUTTES]
     par_nom = {g.nom: g for g in gouttes}
     for g in gouttes:
