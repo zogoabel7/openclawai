@@ -102,8 +102,8 @@ LABEL = dict(obturateur=0.5, vitesse_min=0.6, lissage=2.5, fondu=8, nettete=0.5,
 CAMERA = dict(rapprochement=1.035, ancre=(0.5, 0.28))
 
 # Plongée (fin du plan avant le macro) et reprise du macro.
-PLONGEE = dict(images=8, zoom_fin=2.3, expo_zoom=2.6, expo_centre=1.6, obturateur=0.5,
-               relance=0.5, tau_macro=2.0, zoom_macro_max=1.09)
+PLONGEE = dict(images=8, zoom_fin=3.0, expo_zoom=2.6, expo_centre=1.6, obturateur=0.5,
+               v_cible=0.58, redresse=1.0, relance=0.5, tau_macro=2.0, zoom_macro_max=1.09)
 # Coupe sur le mouvement (fin du macro -> plan suivant).
 COUPE = dict(images_avant=5, zoom_avant=1.045, images_apres=12, zoom_apres=1.07, obturateur=0.5)
 
@@ -379,31 +379,20 @@ def calcule_etalonnage(P):
 
 
 # ============================================================================ 2. RACCORDS
-def cible_plongee(im_fin, info_fin, im_macro):
-    """Où se trouve, dans la dernière image du plan, l'endroit que montre le macro ?
-    Corrélation multi-échelle (gris normalisé) du macro réduit dans la zone de l'étiquette."""
-    g = cv2.cvtColor(im_fin, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    gm = cv2.cvtColor(im_macro, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    h, w = g.shape
-    centre = info_fin["centre"] if info_fin and info_fin.get("centre") else [w / 2, h / 2]
-    best = (-1, None, None)
-    for s in np.arange(0.10, 0.50, 0.01):
-        t = cv2.resize(gm, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
-        if t.shape[0] >= h or t.shape[1] >= w:
-            continue
-        r = cv2.matchTemplate(g, t, cv2.TM_CCOEFF_NORMED)
-        # ne chercher qu'autour de l'étiquette
-        yy, xx = np.mgrid[0:r.shape[0], 0:r.shape[1]]
-        cx, cy = xx + t.shape[1] / 2, yy + t.shape[0] / 2
-        r = np.where(np.hypot(cx - centre[0], cy - centre[1]) < 160, r, -1)
-        _, mx, _, loc = cv2.minMaxLoc(r)
-        if mx > best[0]:
-            best = (mx, (loc[0] + t.shape[1] / 2, loc[1] + t.shape[0] / 2), s)
-    score, pt, s = best
-    if score < 0.3:
-        log(f"    plongée : corrélation faible ({score:.2f}) -> centre de l'étiquette")
-        return list(centre), None, score
-    return [float(pt[0]), float(pt[1])], float(s), float(score)
+def cible_plongee(info_fin):
+    """Point de l'étiquette (plan avant le macro) qui correspond au centre du macro, et
+    inclinaison de la canette. Le macro (k13) montre « ca-Co » au-dessus de « ZERO AZÚCAR » :
+    centre du macro = axe de la canette, à PLONGEE["v_cible"] de la hauteur de la zone
+    d'étiquette (0 = sous le rebord, 1 = sous « SABORES »). Géométrie issue du suivi du
+    lettrage (canette_label), indépendante des doigts."""
+    geo = info_fin.get("zone") if info_fin else None
+    if not geo:
+        sys.exit("plongée : pas de géométrie d'étiquette sur la dernière image du plan")
+    cx, cy, ex, ey, demi_l, _ = geo
+    v = PLONGEE["v_cible"]
+    cible = [cx + (2 * v - 1) * demi_l * ex, cy + (2 * v - 1) * demi_l * ey]
+    inclinaison = float(np.degrees(np.arctan2(ex, ey)))  # > 0 : bas de la canette vers la droite
+    return cible, inclinaison
 
 
 def construit_timeline(P):
@@ -434,6 +423,10 @@ def construit_timeline(P):
     return tl
 
 
+def ease_out(u):
+    return 1 - (1 - u) ** 2
+
+
 def camera(P, tl):
     n = len(tl)
     W, H = P[0]["images"][0].shape[1], P[0]["images"][0].shape[0]
@@ -442,101 +435,105 @@ def camera(P, tl):
     # rapprochement continu (log-linéaire : vitesse constante)
     for t, f in enumerate(tl):
         f["zg"] = float(np.exp(np.log(CAMERA["rapprochement"]) * t / max(n - 1, 1)))
+        f["zt"], f["rot"] = 1.0, 0.0
     debuts = [t for t in range(n) if t == 0 or tl[t]["plan"] != tl[t - 1]["plan"]]
     for t0 in debuts[1:]:
         k = tl[t0]["plan"]
         p, prev = P[k], P[k - 1]
+        nom = f"{prev['nom']}->{p['nom']}"
         if p["raccord"] == "plongee":
             ni = PLONGEE["images"]
-            fin = prev["fin"]
-            cible, echelle, score = cible_plongee(applique_corr(prev["images"][fin], prev["corr"]).astype(np.uint8),
-                                                  prev["info"][fin] if prev.get("info") else None,
-                                                  applique_corr(p["images"][p["debut"]], p["corr"]).astype(np.uint8))
-            infos[f"{prev['nom']}->{p['nom']}"] = dict(type="plongee", cible=np.round(cible, 1).tolist(),
-                                                       echelle_macro=echelle, score=round(score, 3),
-                                                       image_coupe=t0)
-            log(f"    plongée {prev['nom']} -> {p['nom']} : cible {np.round(cible, 1)} échelle {echelle} score {score:.2f}")
+            cible, incl = cible_plongee(prev["info"][prev["fin_utile"]] if prev.get("info") else None)
+            infos[nom] = dict(type="plongee", cible=np.round(cible, 1).tolist(),
+                              inclinaison_canette_deg=round(incl, 1), image_coupe=t0,
+                              images_plongee=[t0 - ni, t0 - 1])
+            log(f"    plongée {nom} : cible {np.round(cible, 1)}, canette inclinée de {incl:.1f}°")
             lz = np.log(PLONGEE["zoom_fin"])
             v_fin = 0.0
             for i in range(ni):
                 t = t0 - ni + i
-                u = (i + 1) / ni
-                e_z, e_c = u ** PLONGEE["expo_zoom"], u ** PLONGEE["expo_centre"]
-                tl[t]["zt"] = float(np.exp(lz * e_z))
-                tl[t]["cible"] = (cible, float(e_c))
-                v = lz * (u ** PLONGEE["expo_zoom"] - ((i) / ni) ** PLONGEE["expo_zoom"])  # d log z / image
-                tl[t]["flou"] = PLONGEE["obturateur"] * v
-                v_fin = v
+                u, u0 = (i + 1) / ni, i / ni
+                tl[t]["zt"] = float(np.exp(lz * u ** PLONGEE["expo_zoom"]))
+                tl[t]["cible"] = (cible, float(u ** PLONGEE["expo_centre"]))
+                tl[t]["rot"] = incl * u ** PLONGEE["expo_centre"] * PLONGEE["redresse"]
+                v_fin = lz * (u ** PLONGEE["expo_zoom"] - u0 ** PLONGEE["expo_zoom"])  # d(log z) par image
+                tl[t]["flou"] = PLONGEE["obturateur"] * v_fin
             # reprise du macro : la poussée continue et décélère, le flou retombe
             v0 = PLONGEE["relance"] * v_fin
-            lzm = 0.0
-            lmax = np.log(PLONGEE["zoom_macro_max"])
+            lzm, lmax = 0.0, np.log(PLONGEE["zoom_macro_max"])
             i = 0
-            while True:
-                t = t0 + i
-                if t >= n or tl[t]["plan"] != k:
-                    break
+            while t0 + i < n and tl[t0 + i]["plan"] == k:
                 v = v0 * np.exp(-i / PLONGEE["tau_macro"])
-                lzm = min(lzm + v, lmax)
-                tl[t]["zt"] = float(np.exp(lzm))
-                tl[t]["flou"] = PLONGEE["obturateur"] * v if v > 0.004 else 0.0
+                v = min(v, lmax - lzm)
+                lzm += v
+                tl[t0 + i]["zt"] = float(np.exp(lzm))
+                tl[t0 + i]["flou"] = PLONGEE["obturateur"] * v if v > 0.003 else 0.0
                 i += 1
         elif p["raccord"] == "coupe_mouvement":
             na, za = COUPE["images_avant"], np.log(COUPE["zoom_avant"])
             for i in range(na):
                 t = t0 - na + i
                 u0, u1 = i / na, (i + 1) / na
-                base = tl[t].get("zt", 1.0)
-                tl[t]["zt"] = float(base * np.exp(za * u1 ** 2))
+                tl[t]["zt"] = float(tl[t]["zt"] * np.exp(za * u1 ** 2))
                 tl[t]["flou"] = max(tl[t]["flou"], COUPE["obturateur"] * za * (u1 ** 2 - u0 ** 2))
             nb, zb = COUPE["images_apres"], np.log(COUPE["zoom_apres"])
-            for i in range(nb + 1):
-                t = t0 + i
-                if t >= n or tl[t]["plan"] != k:
-                    break
-                u0, u1 = i / nb, min((i + 1) / nb, 1.0)
-                f = lambda u: 1 - (1 - u) ** 2  # décélération
-                tl[t]["zt"] = float(np.exp(zb * f(u1)))
-                tl[t]["flou"] = COUPE["obturateur"] * zb * (f(u1) - f(u0))
-            infos[f"{prev['nom']}->{p['nom']}"] = dict(type="coupe_mouvement", image_coupe=t0)
+            i = 0
+            while t0 + i < n and tl[t0 + i]["plan"] == k:
+                u0, u1 = min(i / nb, 1.0), min((i + 1) / nb, 1.0)
+                tl[t0 + i]["zt"] = float(np.exp(zb * ease_out(u1)))  # se pose puis reste
+                tl[t0 + i]["flou"] = COUPE["obturateur"] * zb * (ease_out(u1) - ease_out(u0))
+                i += 1
+            infos[nom] = dict(type="coupe_mouvement", image_coupe=t0)
         elif p["raccord"] == "meme_cle":
-            infos[f"{prev['nom']}->{p['nom']}"] = dict(type="meme_cle", image_raccord=t0,
-                                                       image_retiree=f"{p['nom']} {p['debut']}")
-    # vue finale de chaque image
+            infos[nom] = dict(type="meme_cle", image_raccord=t0, image_retiree=p.get("image_retiree"),
+                              dma_options=p.get("dma_options"))
+    # vue finale de chaque image (centre, zoom, rotation), toujours dans la source
     for f in tl:
         p = P[f["plan"]]
-        z = f["zg"] * f.get("zt", 1.0)
+        z = f["zg"] * f["zt"]
         A = np.array(p.get("ancre_zoom", CAMERA["ancre"])) * [W, H]
         c = A + (C0 - A) / z
         if "cible" in f:
             cible, e = f["cible"]
             c = (1 - e) * c + e * np.array(cible)
-        hw, hh = W / (2 * z), H / (2 * z)
-        c = np.array([np.clip(c[0], hw, W - hw), np.clip(c[1], hh, H - hh)])
-        f["zoom"], f["centre"] = float(z), c.tolist()
+        th = np.radians(f["rot"])
+        # rotation limitée à ce que le cadre permet (jamais de bord vide)
+        for _ in range(60):
+            bw = W / z * abs(np.cos(th)) + H / z * abs(np.sin(th))
+            bh = W / z * abs(np.sin(th)) + H / z * abs(np.cos(th))
+            if bw <= W and bh <= H:
+                break
+            th *= 0.9
+        c = np.array([np.clip(c[0], bw / 2, W - bw / 2), np.clip(c[1], bh / 2, H - bh / 2)])
+        f["zoom"], f["centre"], f["rot"] = float(z), c.tolist(), float(np.degrees(th))
     return infos
 
 
 # ========================================================================= 4. RENDU FINAL
-def matrice(W, H, c, z):
+def matrice(W, H, c, z, rot):
+    """Source -> sortie : le point c de la source va au centre de la sortie, zoom z, rotation
+    rot (degrés, sens qui redresse une canette dont le bas part vers la droite)."""
     OW, OH = TAILLE
     S = OW * z / W
-    return np.array([[S, 0, OW / 2 - S * c[0]], [0, S, OH / 2 - S * c[1]]], np.float32)
+    th = np.radians(rot)
+    a, b = S * np.cos(th), S * np.sin(th)
+    return np.array([[a, -b, OW / 2 - a * c[0] + b * c[1]],
+                     [b, a, OH / 2 - b * c[0] - a * c[1]]], np.float32)
 
 
-def rend_vue(src, c, z, flou):
+def rend_vue(src, c, z, flou, rot=0.0):
     """Rééchantillonnage Lanczos unique ; flou radial = moyenne d'échelles réparties sur
     l'ouverture de l'obturateur (flou de mouvement d'un zoom, pas des copies décalées)."""
     H, W = src.shape[:2]
     OW, OH = TAILLE
     demi_diag = 0.5 * np.hypot(OW, OH)
-    nb = int(np.clip(np.ceil(flou * demi_diag / 1.2), 1, 48))
+    nb = int(np.clip(np.ceil(flou * demi_diag / 1.0), 1, 64))
     if nb <= 1:
-        return cv2.warpAffine(src, matrice(W, H, c, z), TAILLE, flags=cv2.INTER_LANCZOS4,
+        return cv2.warpAffine(src, matrice(W, H, c, z, rot), TAILLE, flags=cv2.INTER_LANCZOS4,
                               borderMode=cv2.BORDER_REFLECT)
     acc = np.zeros((OH, OW, 3), np.float32)
     for s in np.linspace(-0.5, 0.5, nb):
-        acc += cv2.warpAffine(src, matrice(W, H, c, z * np.exp(flou * s)), TAILLE,
+        acc += cv2.warpAffine(src, matrice(W, H, c, z * np.exp(flou * s), rot), TAILLE,
                               flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
     return acc / nb
 
@@ -594,14 +591,16 @@ def controle(P_noms, coupes, infos_raccords, rapport_couleur):
     n = len(petites)
     d = np.array([dma(petites[i], petites[i + 1]) for i in range(n - 1)])
     pics, figes = [], []
+    # transition i = image i -> i+1 ; les coupes voulues ne servent pas de voisines
+    est_coupe = [(i + 1) in coupes for i in range(len(d))]
     for i in range(len(d)):
-        v = [d[j] for j in (i - 2, i - 1, i + 1, i + 2) if 0 <= j < len(d)]
-        m = float(np.mean(v))
+        v = [d[j] for j in (i - 2, i - 1, i + 1, i + 2) if 0 <= j < len(d) and not est_coupe[j]]
+        m = float(np.mean(v)) if v else float(d[i])
         if d[i] > CONTROLE["pic"] * m:
             pics.append(dict(transition=f"{i}->{i + 1}", temps=round((i + 1) / FPS, 3), dma=round(float(d[i]), 2),
                              voisines=round(m, 2), ratio=round(float(d[i] / m), 2),
-                             coupe_voulue=(i + 1) in coupes))
-        if d[i] < CONTROLE["fige"] or d[i] < CONTROLE["fige_rel"] * m:
+                             coupe_voulue=est_coupe[i]))
+        if d[i] < CONTROLE["fige"] or (not est_coupe[i] and d[i] < CONTROLE["fige_rel"] * m):
             figes.append(dict(transition=f"{i}->{i + 1}", temps=round((i + 1) / FPS, 3),
                               dma=round(float(d[i]), 2), voisines=round(m, 2)))
     # courbe
@@ -717,11 +716,11 @@ def main():
             if key not in cache_corr:
                 cache_corr = {key: applique_corr(p["images"][f["src"]], p["corr"]).astype(np.float32)}
             src = cache_corr[key]
-            im = fin(rend_vue(src, f["centre"], f["zoom"], f["flou"]))
+            im = fin(rend_vue(src, f["centre"], f["zoom"], f["flou"], f["rot"]))
             enc.ecrit(im)
             petit = cv2.resize(im, (540, 720), interpolation=cv2.INTER_AREA)
             incruste(petit, [f"#{t}  {t / FPS:5.2f}s", f"{p['nom']} img {f['src']}",
-                             f"zoom {f['zoom']:.3f}" + (f"  flou {f['flou']:.3f}" if f["flou"] else "")])
+                             f"zoom {f['zoom']:.3f} rot {f['rot']:.1f}" + (f"  flou {f['flou']:.3f}" if f["flou"] else "")])
             trav.ecrit(petit)
             if t % 24 == 0:
                 log(f"  {t}/{len(tl)}")
