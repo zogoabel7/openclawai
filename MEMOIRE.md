@@ -139,7 +139,7 @@
 | Offre | Contenu | Prix par mois |
 |---|---|---|
 | **Rafraîchi** (leurre) | 3 visuels, 72 h | **9 900 F** |
-| ⭐ **Neuf** (l'offre généreuse) | 6 visuels + 4 stories, logo redessiné offert, textes des posts rédigés, 48 h, sans engagement | **14 900 F** |
+| ⭐ **Neuf** (l'offre généreuse) | 6 visuels + 4 stories, logo redessiné offert, 48 h, sans engagement (⚠️ « textes des posts rédigés » RETIRÉ le 10/12 : l'utilisateur ne rédige PAS les légendes, ce n'était pas dans son offre) | **14 900 F** |
 | **Flambant neuf** (ancre) | 12 visuels + 8 stories, 24 h, publication et réponses aux commentaires | **39 900 F** |
 
 - **Repère à l'unité : 6 900 F le visuel.**
@@ -794,3 +794,4 @@
   - la barre du logo reste celle du logo officiel (règle de cohérence).
   - Encore à faire : une PREUVE de qualité pour « Le même travail. Pas le même prix. » (mini avant/après ou exemple réel) → demander à l'utilisateur quel travail montrer et si le client est d'accord.
 - v4 : accroche changée par l'utilisateur en « Le même soin du détail… Mais pas le même prix. » (plus besoin de preuve avant/après). Livrable : livrables/NEUF_collage_prix_v4.png (source affiche_v3.html).
+- ⚠️ 10/12 : « Textes des posts inclus » était FAUX. NEUF ne rédige pas les légendes. L'info venait du tableau des offres « validées implicitement » de MEMOIRE, jamais confirmé ligne par ligne. Règle : avant de mettre une promesse d'offre sur un visuel, la faire confirmer par l'utilisateur.
