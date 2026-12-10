@@ -187,3 +187,14 @@ The result must NOT look like K10: change exactly these things, measured as perc
 4. FACE: laughing, smile 85%, teeth visible, eyes at the camera lens.
 About 12 suspended sharp droplets.
 ```
+
+
+**K05b (4,25 s) : image intermédiaire obligatoire entre K05 et K06** (joindre REF, M1, M2, K05 ; nouvelle conversation)
+```
+Edit the fourth attached image (K05) into a new image, same wall, blazer, lighting, face identity as the second attached image, same hand (gold rings, yellow nails) as the third attached image, ONE can, no lemon, no text. Vertical portrait 3:4.
+Do NOT return K05 unchanged. Change exactly these things:
+1. CAMERA: pull back by 15%: the can is now 56% of the image height and 30% of the image width (x 17%-47%, upper rim y 31%, bottom y 87%), upright.
+2. FACE: the lower face is now visible at the top edge: lips at y 5%, chin at y 12%, lips closed and relaxed.
+3. HAND: the hand has reached the can: fingertips touching its right edge (x 44%-50%, y 55%-75%), the four fingers about to curl around it; the arm is continuous from the shoulder to the hand, the blazer sleeve folded and the cuff visible at the bottom right.
+4. SPLASH: the crown of the splash has fallen apart into about 30 sharp droplets falling around the can, a juice streak on the can's side.
+```
