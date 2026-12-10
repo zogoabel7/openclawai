@@ -786,3 +786,10 @@
 - Depuis cette session, je ne peux pas envoyer de fichier de référence à ElevenLabs (ni l'outil d'upload, ni le fichier joint ne sont accessibles) → pour copier une référence, ChatGPT avec l'image jointe est plus fiable. Prompt : neuf-collage/prompt_chatgpt.md.
 - Image ChatGPT retenue → neuf-collage/collage_chatgpt.png (1024×1536, 2:3, fond uni #F8F3EC, **4 post-it** seulement). Mise en 4:5 en prolongeant le fond (couleur unie + grain, bords fondus sur 50 px, échelle 0,785) → fond_45.png.
 - Affiche v2 → livrables/NEUF_collage_prix_v2.png (affiche_v2.html) : post-it = 6 visuels + 4 stories par mois / Logo redessiné offert / Textes des posts inclus / Livré en 48 h ; « SANS ENGAGEMENT » en bas à droite ; comparaison agence / freelance barrée, puis 14 900 F / mois entouré.
+- Roast indépendant de la v2 : 8/10 (concept le plus clair de la série). Corrections v3 → livrables/NEUF_collage_prix_v3.png (affiche_v3.html) :
+  - prix barrés en gros (Unbounded 40, gris barré noir) et **comparaison plus honnête et plus serrée : « dès 250 000 F » pour une agence (+ engagement 12 mois), « dès 50 000 F » pour un freelance** (planchers de la recherche du 07/12) au lieu des fourchettes ;
+  - « Textes des posts inclus » passe sur le premier post-it ;
+  - cercle bleu resserré sur « 14 900 F », avec « par mois · SANS ENGAGEMENT » juste dessous ; WhatsApp à droite ;
+  - le roast disait le sourire découpé : c'est faux, il est entier sur un seul morceau (vérifié au zoom) ;
+  - la barre du logo reste celle du logo officiel (règle de cohérence).
+  - Encore à faire : une PREUVE de qualité pour « Le même travail. Pas le même prix. » (mini avant/après ou exemple réel) → demander à l'utilisateur quel travail montrer et si le client est d'accord.
