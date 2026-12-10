@@ -802,3 +802,8 @@
   - l'accroche devient le titre : « Le même soin du détail… » en Fraunces italique 44 + « Mais pas le même prix. » en Unbounded 800 44 ;
   - prix concurrents sur une seule ligne discrète (« AILLEURS une agence dès 250 000 F · un freelance dès 50 000 F », barrés en 28 px gris) ;
   - 14 900 F en Unbounded 92 px, entouré de bleu, « par mois » dessous ; à droite « ÉCRIS-NOUS » + WhatsApp.
+- Retours sur la v6 : les petits textes du bas sont illisibles sur téléphone, le 14 900 F déborde du cercle, et **la hiérarchie demandée concernait surtout les POST-IT** (je ne l'avais pas compris).
+- v7 → livrables/NEUF_collage_prix_v7.png (affiche_v7.html) :
+  - post-it hiérarchisés, chacun avec UN mot-clé en gros au feutre et le contexte en petit, du plus important au moins important dans l'ordre de lecture : 1 « chaque mois 6+4 visuels + stories » (58 px) → 2 « 0 engagement » → 3 « logo redessiné OFFERT » → 4 « livré en 48 H » ; soulignés supprimés ;
+  - bas : libellés en 23 px, prix concurrents barrés en 38 px, 14 900 F en 76 px dans un cercle tracé à la main qui l'entoure ENTIÈREMENT, « par mois » en gras, ÉCRIS-NOUS + WhatsApp en 32 px.
+- Leçon : sur téléphone, aucun texte informatif sous 22 px environ (sur 1080 de large).
