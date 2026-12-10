@@ -31,6 +31,6 @@
     "ombre": 0.025,
     "lum_epaules": 0.01
   },
-  "retard_tete_B_image96": 0.09972937953781985,
+  "tete_B_image96": 0.0,
   "encodage": "-c:v libx264 -preset slow -crf 12 -bf 0 -tune grain -pix_fmt yuv444p -r 24"
 }

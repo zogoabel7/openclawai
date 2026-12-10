@@ -6,13 +6,15 @@ Entrée  : video_ia/rendus/acte1v2_s23.mp4 (672×896, 97 images, 24 i/s)
 Sortie  : video_ia/rendus/acte1v2_s23_vie.mp4 (libx264, crf 12, yuv444p, 24 i/s)
 
 Ce qui est ajouté :
-  1. Respiration (cycle ≈ 3,4 s, inspiration 2,0 s plus lente que l'expiration 1,4 s,
-     départ en cours d'expiration pour ne pas commencer immobile) : montée du haut du buste
-     (3,6 px aux épaules) + expansion de la cage thoracique (0,7 %), soit ≈ 5 px aux revers ;
-     transfert de poids (balancement latéral lent, déphasé pour que ses arrêts ne tombent
-     jamais sur ceux du souffle) ; micro-mouvements de posture lisses.
-  2. Tête : le menton et la mâchoire suivent la respiration avec ≈ 0,3 s de retard et
-     pivotent d'environ 0,5° ; la boucle d'oreille se balance comme un pendule (retard).
+  1. Respiration (cycle ≈ 4,25 s : inspiration 2,4 s, plus lente que l'expiration 1,8 s ;
+     les images 0 à 32 sont en pleine inspiration) : le buste se soulève (7 px aux revers,
+     ≈ 1 px en bas du cadre, étirement ≤ 1,2 %), la cage thoracique s'élargit de 1 %,
+     transfert de poids latéral, micro-mouvements ; les ombres des revers se creusent
+     (2,5 %) et le haut des épaules s'éclaire (1 %) à l'inspiration.
+  2. Tête : menton et mâchoire suivent avec 9 images de retard (3,5 px, roulis 0,8°),
+     la lèvre inférieure s'entrouvre de 0,6 px au début de l'expiration ; la boucle
+     d'oreille se balance comme un pendule (retard). Phase et vitesse du souffle à
+     l'image 96 : video_ia/vie_test/respiration_fin_acte1.json (pour l'acte 2).
   3. La canette reste FIXE (pixels d'origine, aucune interpolation : compatible avec
      canette_label.py) ; le fond derrière elle est rebouché pour que le tissu puisse
      glisser derrière ses bords sans trou. Citron et filet de jus : matte par différence
@@ -453,7 +455,7 @@ def exporter_respiration():
         amplitudes={k: P[k] for k in ('A_v', 'A_exp', 'A_exp_v', 'centre_exp', 'w_v_bas', 'A_s',
                                        'A_tilt', 'A_micro', 'A_tete_v', 'rot_tete', 'retard_tete',
                                        'rot_boucle', 'ombre', 'lum_epaules')},
-        retard_tete_B_image96=float(souffle(t - P['retard_tete'])),
+        tete_B_image96=float(courbes(t)['Bt']),  # tête amortie aussi : 0 à l'image 96
         encodage=' '.join(ENCODAGE),
     )
     chemin = os.path.join(TEST, 'respiration_fin_acte1.json')

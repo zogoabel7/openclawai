@@ -15,14 +15,16 @@ Ce qui est fait (tout en coordonnées de la SOURCE, puis une seule réduction pa
      décélération douces), dérive latérale de 6 px source (≈ 5 px de sortie) et légère montée.
      On rogne puis on réduit (rognage ≥ 790 px de large pour 672 en sortie : jamais d'agrandissement),
      rééchantillonnage sous-pixel continu (pas d'arrondi au pixel : pas de vibration).
-  3. Reflet : bande lumineuse douce (mode « screen ») qui balaie la canette en 1,5 s, position
-     x = centre + R·sin θ (géométrie du cylindre : plus rapide au centre, plus étroite au bord),
-     légèrement courbée ; les reflets des gouttes s'allument à son passage.
-  4. Gouttes : 4 vraies gouttes de k13 (relief copié, pas dessiné) glissent vers le bas sous le
-     lettrage : départ lent, accélération, étirement, flou de bougé ; leur place d'origine et leur
-     chemin sont « essuyés » (surface lisse sans micro-gouttes, comme sur une vraie canette) ;
-     petit filet d'eau derrière elles qui sèche ; la goutte A absorbe la goutte D plus bas.
-  5. Respiration de mise au point (flou 0 → 0,6 px → 0, images 8 à 32) et grain fin constant.
+  3. Reflet : trait spéculaire fin (mode « screen », lobe large très faible) qui balaie la canette
+     en 1,5 s, position x = centre + R·sin θ (géométrie du cylindre) ; il agit surtout sur le relief
+     (gouttes, arêtes), peu sur le fond plat, pour ne pas voiler le noir des lettres.
+  4. Gouttes : 3 vraies gouttes de k13 (A, B, C ; relief copié, pas dessiné) glissent vers le bas
+     sous le lettrage : départ lent, accélération, deux hésitations chacune (à-coups), étirement,
+     flou de bougé ; point brillant qui suit la lumière (±3 px) ; chemin essuyé étroit, rendu à la
+     luminance locale (gain), micro-gouttes absorbées en ≈ 2 images ; filet d'eau qui sèche en
+     10 images ; A absorbe D (coalescence en 6 images : D remonte et rétrécit sous A, A s'étale).
+  5. Respiration de mise au point 0 → 0,3 px → 0 (images 24 à 40, après le reflet sur le lettrage).
+     PAS de grain : il sera posé uniformément sur tout le montage final (GRAIN = 0).
 
 Lancer (depuis ce dossier) :
   python3 macro_3b.py            # rendu final
@@ -106,13 +108,14 @@ def etalonner(img):
 #   x, y = centre ; rx, ry = demi-axes ; t0 = départ ; vmax = vitesse finale (px source / image) ;
 #   rampe = images pour atteindre vmax ; fusion = nom d'une goutte absorbée plus bas.
 GOUTTES = [
-    dict(nom='A', x=522.0, y=676.0, rx=23.0, ry=31.0, t0=4, vmax=7.0, rampe=16, fusion='D'),
+    dict(nom='A', x=522.0, y=676.0, rx=23.0, ry=31.0, t0=4, vmax=6.0, rampe=16, fusion='D', hesit=((9, .65), (24, .5), (33, .4))),
     dict(nom='D', x=518.0, y=776.0, rx=17.0, ry=20.0, t0=999, vmax=0.0, rampe=1),   # absorbée
-    dict(nom='B', x=709.0, y=882.0, rx=21.0, ry=35.0, t0=13, vmax=6.0, rampe=14),
-    dict(nom='C', x=495.0, y=989.0, rx=15.0, ry=26.0, t0=20, vmax=4.5, rampe=14),
-    dict(nom='E', x=626.0, y=663.0, rx=14.0, ry=13.5, t0=26, vmax=1.8, rampe=14),
+    dict(nom='B', x=709.0, y=882.0, rx=21.0, ry=35.0, t0=13, vmax=6.0, rampe=14, hesit=((7, .65), (19, .55))),
+    dict(nom='C', x=495.0, y=989.0, rx=15.0, ry=26.0, t0=20, vmax=4.5, rampe=14, hesit=((6, .65), (15, .55))),
+    # E (626, 663) retirée : presque immobile, elle chargeait la lecture du plan
 ]
-SECHE = 18          # images pour que le filet d'eau sèche après le passage de la goutte
+FUSION = 6.0        # images : D est aspirée dans A (coalescence), A gonfle et s'étale
+SECHE = 10          # images pour que le filet d'eau sèche après le passage de la goutte
 Y_MAX = 1140.0      # bas de la source
 
 
@@ -146,6 +149,16 @@ class Goutte:
         cv2.drawContours(mm, cnts, -1, 1, -1)                       # trous bouchés
         mm = cv2.dilate(mm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
         self.alpha = cv2.GaussianBlur(mm.astype(np.float32), (0, 0), 1.2)
+        # point brillant (reflet spéculaire) séparé du corps : il glissera avec la lumière
+        lum = patch.mean(2)
+        sp = ((lum > max(200.0, np.percentile(lum[mm > 0], 96))) & (mm > 0)).astype(np.uint8)
+        sp = cv2.dilate(sp, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+        msp = cv2.GaussianBlur(sp.astype(np.float32), (0, 0), 0.8)[..., None]
+        hors = cv2.GaussianBlur(self.relief * (1 - msp), (0, 0), 2.5)
+        poids = cv2.GaussianBlur(1 - msp, (0, 0), 2.5)[..., None]
+        corps_sous = hors / np.maximum(poids, 1e-3)
+        self.corps = self.relief * (1 - msp) + corps_sous * msp
+        self.brillant = (self.relief - corps_sous) * msp
         ell_l = (np.hypot(xx / (self.rx + 5), yy / (self.ry + 5)) < 1.0).astype(np.uint8)
         self.empreinte = cv2.GaussianBlur(cv2.dilate(mm | ell_l, cv2.getStructuringElement(
             cv2.MORPH_ELLIPSE, (9, 9))).astype(np.float32), (0, 0), 1.5)
@@ -169,6 +182,9 @@ class Goutte:
                     u = tt - self.t0
                     b = bonus * lisse(self.t_fusion, self.t_fusion + 4, tt) if self.t_fusion is not None else 0.0
                     vv = 0.25 + (self.vmax - 0.25) * lisse(0, self.rampe, u) + b
+                    # à-coups : une vraie goutte de condensation hésite (accroche) puis repart
+                    for uh, amp in self.__dict__.get('hesit', ()):
+                        vv *= 1 - amp * np.exp(-((u - uh) / 1.5) ** 2)
                     v = vv if u > 0 else 0.0
                     y += v / 8
                     if cible is not None and self.t_fusion is None and \
@@ -176,9 +192,9 @@ class Goutte:
                         self.t_fusion = tt
                         cible.absorbee = True
                         cible.t_abs = tt
-                        bonus = 1.2      # la masse augmente : la goutte repart plus vite
+                        bonus = 0.8      # la masse augmente : la goutte repart un peu plus vite
             if self.t_fusion is not None:
-                ech = 1.0 + 0.10 * lisse(self.t_fusion, self.t_fusion + 3, t)
+                ech = 1.0 + 0.18 * lisse(self.t_fusion, self.t_fusion + FUSION, t)
             self.pos.append(y)
             self.vit.append(v if t > self.t0 else 0.0)
             self.echelle.append(ech)
@@ -214,7 +230,7 @@ def appliquer_gouttes(img, propre, propre_tex, gouttes, t):
         # ---- 1. chemin essuyé (place d'origine comprise) : surface lisse
         y_haut = g.y - g.ry * 0.7
         y_bas = yt
-        lg = g.demi_l * 0.55
+        lg = g.demi_l * 0.38
         R = g.R
         oy0, ox0 = g.yi - R, g.xi - R
         y0 = int(max(0, min(y_haut - g.ry - 4, oy0)))
@@ -225,7 +241,8 @@ def appliquer_gouttes(img, propre, propre_tex, gouttes, t):
         # le bord du chemin ondule un peu (vrai chemin de goutte, pas une règle)
         ond = 1.0 + 0.10 * np.sin(YY / 23.0 + g.x) + 0.06 * np.sin(YY / 9.0 + 2 * g.x)
         sx = 1 - lisse(lg * ond - 1.5, lg * ond + 1.5, np.abs(XX - g.x))
-        sy = lisse(y_haut - 3, y_haut + 3, YY) * (1 - lisse(y_bas - 2, y_bas + 2, YY))
+        # le chemin avance 6 px devant le centre : les micro-gouttes absorbées s'effacent en ≈ 2 images
+        sy = lisse(y_haut - 3, y_haut + 3, YY) * (1 - lisse(y_bas, y_bas + 6, YY))
         a = (sx * sy).astype(np.float32)
         # place d'origine (forme exacte de la goutte, élargie)
         emp = np.zeros_like(a)
@@ -247,7 +264,7 @@ def appliquer_gouttes(img, propre, propre_tex, gouttes, t):
         coeur = np.exp(-(dxf / max(lf.mean(), 1.0)) ** 2 * 1.0)
         bords = np.exp(-((dxf - lf) / 1.4) ** 2)
         film = fond * (1 - 0.05 * coeur[..., None] * frais[..., None] * sy[..., None])
-        film = film + ((10.0 * np.exp(-(dxf / 1.6) ** 2) - 9.0 * bords) * frais * sy)[..., None]
+        film = film + ((14.0 * np.exp(-(dxf / 1.6) ** 2) - 9.0 * bords) * frais * sy)[..., None]
         res[y0:y1, x0:x1] = zone * (1 - a[..., None]) + film * a[..., None]
     # goutte D absorbée : sa place d'origine est essuyée dès la fusion (son relief est reposé
     # par-dessus et aspiré vers A, voir 3.)
@@ -267,20 +284,26 @@ def appliquer_gouttes(img, propre, propre_tex, gouttes, t):
         if g.nom == 'D':
             A = [x for x in gouttes if x.__dict__.get('fusion') == 'D'][0]
             if A.t_fusion is not None and t >= A.t_fusion:
-                # aspirée vers A pendant 2 images
-                k = lisse(A.t_fusion, A.t_fusion + 2.0, t)
+                # aspirée dans A en FUSION images : elle remonte vers le centre de A en rétrécissant,
+                # sous A (qui gonfle et s'étale), et ne s'efface qu'à la fin
+                k = float(lisse(A.t_fusion, A.t_fusion + FUSION, t))
                 if k >= 1:
                     continue
-                yt = g.y + (A.pos[t] - g.y) * 0.5 * k
-                poser(res, propre, g, g.x, yt, 1.0, 0.0, 1 - k)
+                yt = g.y + (A.pos[t] - g.y) * 0.7 * k
+                xt = g.x + (A.x - g.x) * k
+                poser(res, propre, g, xt, yt, 1.0 - 0.45 * k, 0.0, 1 - lisse(0.5, 1.0, k), t=t)
             continue
         if t <= g.t0:
             continue
-        poser(res, propre, g, g.x, g.pos[t], g.echelle[t], g.vit[t], 1.0)
+        etal = 1.0
+        if g.__dict__.get('fusion') and g.t_fusion is not None:
+            kf = float(lisse(g.t_fusion, g.t_fusion + FUSION, t))
+            etal = 1.0 + 0.15 * np.sin(np.pi * kf)          # étalement au contact
+        poser(res, propre, g, g.x, g.pos[t], g.echelle[t], g.vit[t], 1.0, etal=etal, t=t)
     return res
 
 
-def poser(res, propre, g, xc, yc, ech, v, opac):
+def poser(res, propre, g, xc, yc, ech, v, opac, etal=1.0, t=0):
     """Pose le relief réel de la goutte en (xc, yc), étiré selon la vitesse, flou de bougé."""
     H, W = res.shape[:2]
     R = g.R
@@ -288,14 +311,19 @@ def poser(res, propre, g, xc, yc, ech, v, opac):
     P = R + 24                       # marge pour l'étirement et le flou
     n = 2 * P + 1
     et = 1.0 + min(0.045 * v, 0.28)  # étirement vertical avec la vitesse
-    sxs = ech / np.sqrt(et)
+    sxs = ech / np.sqrt(et) * etal
     sys_ = ech * et
     ix, iy = int(np.floor(xc)), int(np.floor(yc))
     fx, fy = xc - ix, yc - iy
     # transformation : centre du sprite (R, R) → (P + fx, P + fy) ; étirement vers le haut (traîne)
     decal = -0.25 * (sys_ - 1.0) * g.ry
     M = np.float32([[sxs, 0, P + fx - sxs * R], [0, sys_, P + fy + decal - sys_ * R]])
-    rel = cv2.warpAffine(g.relief, M, (n, n), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
+    rel = cv2.warpAffine(g.corps, M, (n, n), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
+    # le point brillant suit la lumière qui balaie (±3 px source), à partir de sa position d'origine
+    dxs = 3.0 * (np.sin(angle_reflet(t)) - np.sin(angle_reflet(g.t0)))
+    Ms = M.copy()
+    Ms[0, 2] += dxs * sxs
+    rel = rel + cv2.warpAffine(g.brillant, Ms, (n, n), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
     al = cv2.warpAffine(g.alpha, M, (n, n), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     # flou de bougé (obturateur 180° : la moitié du déplacement par image)
     lb = 0.5 * v
@@ -326,29 +354,34 @@ T_REFLET = (3.0, 39.0)      # 36 images = 1,5 s
 X_AXE, R_CYL = 410.0, 720.0
 
 
-def reflet(img, t, detail_lum):
-    if t < T_REFLET[0] - 2 or t > T_REFLET[1] + 2:
-        return img
+def angle_reflet(t):
     u = (t - T_REFLET[0]) / (T_REFLET[1] - T_REFLET[0])
     ue = np.clip(u * 0.55 + 0.45 * (0.5 - 0.5 * np.cos(np.pi * np.clip(u, 0, 1))), 0, 1)
-    th = np.radians(-62 + 120 * ue)
+    return float(np.radians(-62 + 120 * ue))
+
+
+def reflet(img, t, detail_lum):
+    """Trait spéculaire fin (pas un voile) : surtout sur le relief (gouttes, arêtes)."""
+    if t < T_REFLET[0] - 2 or t > T_REFLET[1] + 2:
+        return img
+    th = angle_reflet(t)
     H, W = img.shape[:2]
     yy = np.arange(H, dtype=np.float32)[:, None]
     xx = np.arange(W, dtype=np.float32)[None, :]
     yn = (yy - 520.0) / 576.0
     xc = X_AXE + R_CYL * np.sin(th) + 26.0 * yn ** 2 - 10.0 * yn     # légère courbure
-    sig = 62.0 * np.cos(th) + 8.0
+    sig = 30.0 * np.cos(th) + 6.0
     d = xx - xc
-    bande = np.exp(-0.5 * (d / sig) ** 2) + 0.30 * np.exp(-0.5 * (d / (3.2 * sig)) ** 2)
+    bande = np.exp(-0.5 * (d / sig) ** 2) + 0.06 * np.exp(-0.5 * (d / (3.2 * sig)) ** 2)
     env = lisse(T_REFLET[0] - 2, T_REFLET[0] + 6, t) * (1 - lisse(T_REFLET[1] - 6, T_REFLET[1] + 2, t))
-    force = 0.13 * env * (0.55 + 0.45 * np.cos(th))
+    force = 0.10 * env * (0.55 + 0.45 * np.cos(th))
     # un peu plus faible en haut et en bas (lumière de studio en bande verticale)
     vert = 0.80 + 0.20 * np.exp(-0.5 * (yn / 0.9) ** 2)
     k = (force * bande * vert).astype(np.float32)
-    k3 = k[..., None] * (1.0 + 2.2 * detail_lum[..., None])      # les reflets des gouttes s'allument
+    k3 = k[..., None] * (0.35 + 2.6 * detail_lum[..., None])     # gouttes et arêtes s'allument, fond plat peu
     teinte = np.array([200.0, 238.0, 255.0], np.float32) / 255.0  # BGR : blanc chaud
     f = img / 255.0
-    out = 1 - (1 - f) * (1 - np.clip(k3, 0, 0.6) * teinte)
+    out = 1 - (1 - f) * (1 - np.clip(k3, 0, 0.45) * teinte)
     return out * 255.0
 
 
@@ -362,7 +395,12 @@ def rendre(img, t):
 
 
 def flou_mise_au_point(t):
-    return 0.6 * float(np.sin(np.pi * np.clip((t - 8) / 24.0, 0, 1)) ** 2)
+    # 0,3 px, après le passage du reflet sur le lettrage (maximum vers 32)
+    return FLOU_MAX * float(np.sin(np.pi * np.clip((t - 24) / 16.0, 0, 1)) ** 2)
+
+
+FLOU_MAX = 0.3
+GRAIN = 0.0   # pas de grain ici : le même grain sera posé sur tout le montage final
 
 
 def optique(fr, t, rng):
@@ -370,14 +408,14 @@ def optique(fr, t, rng):
     if sg > 0.01:
         b = cv2.GaussianBlur(fr, (0, 0), sg)
         fr = b
-    # grain fin constant : luminance surtout, un peu plus dans les tons moyens
+    # grain (désactivé par défaut, GRAIN = 0) : luminance surtout, un peu plus dans les tons moyens
     lum = fr.mean(2, keepdims=True) / 255.0
     poids = 0.45 + 2.2 * lum * (1 - lum)
     n = rng.standard_normal((HO, WO, 1)).astype(np.float32)
     n = cv2.GaussianBlur(n, (0, 0), 0.55)[..., None] / 0.42
     nc = rng.standard_normal((HO, WO, 3)).astype(np.float32)
     nc = cv2.GaussianBlur(nc, (0, 0), 0.7) / 0.35
-    fr = fr + (2.6 * n + 0.6 * nc) * poids
+    fr = fr + GRAIN * (2.6 * n + 0.6 * nc) * poids
     return np.clip(fr, 0, 255)
 
 
@@ -391,7 +429,9 @@ def main():
     assert brut.shape[:2] == (1152, 864), brut.shape
     src = etalonner(brut)
     propre = surface_propre(src)
-    propre_tex = propre + texture_metal(src.shape)
+    # gain local : la médiane est plus claire que la vraie surface (ombres des micro-gouttes)
+    gain = cv2.GaussianBlur(src, (0, 0), 25) / np.maximum(cv2.GaussianBlur(propre, (0, 0), 25), 1)
+    propre_tex = propre * np.clip(gain, 0.88, 1.0) + texture_metal(src.shape)
     gouttes = [Goutte(src, propre, d) for d in GOUTTES]
     par_nom = {g.nom: g for g in gouttes}
     for g in gouttes:
