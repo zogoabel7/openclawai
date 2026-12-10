@@ -22,7 +22,7 @@ const eBack=u=>{const c=2.2;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
 // piste de keyframes [[t,v],...] avec ease entre points
 function trk(t,p,e=eIO){if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++){if(t<=p[i][0]){const u=(t-p[i-1][0])/(p[i][0]-p[i-1][0]);return lerp(p[i-1][1],p[i][1],e(u))}}return p[p.length-1][1]}
 const COL={N:CREAM,E:CREAM,U:LAV,F:LAV}, CX={N:215.5,E:384,U:545,F:706}, BASE=222;
-const SC=1.1, LIE=58;
+const SC=1.0, LIE=58;
 function glyph(k,s){return `<text x="${CX[k]}" y="${BASE}" font-family="U" font-weight="800" font-size="190" text-anchor="middle" fill="${COL[k]}" ${s||''}>${k}</text>`}
 // pose: x,y,rot,sx,sy autour du pied (cx,222)
 function put(k,P,extra='',inner=''){const cx=CX[k];
@@ -48,7 +48,7 @@ function frame(t){
   let aF, bF=0;
   if(t<T0) aF=0;
   else aF=trk(t,[[T0,0],[0.52,9],[0.68,-7],[0.82,13],[0.95,-5],[1.03,24],[1.22,LIE]],(u)=>u);
-  if(t>=1.03&&t<1.22){const u=(t-1.03)/0.19;aF=lerp(24,90,u*u*u*0.66+u*0.3*u)}
+  if(t>=1.03&&t<1.22){const u=(t-1.03)/0.19;aF=lerp(24,90,u*u*u*1+u*0.3*u)}
   else if(t>=1.22&&t<2.3) aF=LIE;
   else if(t>=2.3&&t<3.0){const u=seg(t,2.3,3.0);aF= u<0.2? lerp(LIE,45,eIO(u/0.2)) : u<0.32? lerp(45,56,eIO((u-0.2)/0.12)) : u<0.45? lerp(56,38,eIO((u-0.32)/0.13)) : u<0.55? lerp(38,50,eIO((u-0.45)/0.1)) : lerp(50,-5,eIn(seg(u,0.55,0.98)))}
   else if(t>=3.0) aF=trk(t,[[3.0,-5],[3.12,3],[3.22,0]]);
@@ -73,7 +73,7 @@ function frame(t){
     if(t>=1.22&&t<sRun){
       // choc à l'atterrissage : saut d'effroi puis réflexion
       const j=seg(t,1.22,1.6);
-      const jump=-34*Math.abs(Math.sin(j*Math.PI))*(k==='N'?1:0.66)*(1-j*0.4);
+      const jump=-34*Math.abs(Math.sin(j*Math.PI))*(k==='N'?1:1)*(1-j*0.4);
       P.y=jump; P.sy=1+0.1*Math.sin(Math.PI*clamp(j*1.6,0,1))-0.1*Math.sin(clamp((j-0.8)*5,0,1)*Math.PI)*0.9; P.sx=2-P.sy;
       const th=seg(t,1.55,sRun);
       const side=k==='N'?1:-1;
@@ -89,25 +89,25 @@ function frame(t){
       const r=seg(t,sRun,eRun), e=eIO(r);
       P.x=(destX-home)*e; P.y=-150*Math.sin(Math.PI*r)+20*e;
       P.sy=1+0.12*Math.sin(Math.PI*r); P.sx=2-P.sy; P.rot=-10*Math.sin(Math.PI*r)+4*e;
-      const s=lerp(1,0.66,e); P.sx*=s;P.sy*=s;
+      const s=lerp(1,1,e); P.sx*=s;P.sy*=s;
     }
     if(t>=eRun&&t<2.3){ // reçoit au sol, rebond d'amorti, se place
       const a=seg(t,eRun,eRun+0.2); P.x=destX-home; P.y=20+0;
-      P.sy=0.66*(1-0.12*Math.sin(Math.PI*a))*1; P.sx=0.66*(1+0.08*Math.sin(Math.PI*a)); P.rot=4;
+      P.sy=1*(1-0.12*Math.sin(Math.PI*a))*1; P.sx=1*(1+0.08*Math.sin(Math.PI*a)); P.rot=4;
       // préparation : s'accroupit
       const c=seg(t,2.12,2.3);P.sy*=1-0.1*c;P.rot+=-4*c;
     }
     if(t>=2.3&&t<3.0){ // pousse : à-coups synchronisés aux 3 efforts de F
       const u=seg(t,2.3,3.0);
       const pulse=Math.max(0,Math.sin(u*Math.PI*4.2+phase));
-      P.x=destX-home-14*pulse; P.y=20; P.rot=-12-6*pulse; P.sy=0.66*(1-0.08*pulse); P.sx=0.66*(1+0.05*pulse);
+      P.x=destX-home-14*pulse; P.y=20; P.rot=-12-6*pulse; P.sy=1*(1-0.08*pulse); P.sx=1*(1+0.05*pulse);
     }
     if(t>=3.0&&t<3.6){ // F debout : soulagement, essoufflés, puis reviennent
       const u=seg(t,3.0,3.15), v=seg(t,3.15,3.55);
       const e=eIO(v);
       P.x=lerp(destX-home,0,e); P.y=lerp(20,0,e)-Math.abs(Math.sin(v*Math.PI*2))*30*(1-e)*0.8;
       const slump=Math.sin(Math.PI*clamp(u,0,1))*0.12*(1-v);
-      P.sy=lerp(0.66,1,e)-slump; P.sx=lerp(0.66,1,e)+slump*0.6; P.rot=lerp(-6,0,e)+3*Math.sin(u*20)*(1-v);
+      P.sy=lerp(1,1,e)-slump; P.sx=lerp(1,1,e)+slump*0.6; P.rot=lerp(-6,0,e)+3*Math.sin(u*20)*(1-v);
     }
     if(t>=3.6){P={x:0,y:0,rot:0,sx:1,sy:1}}
     if(t<T0+0.001){}
@@ -144,7 +144,7 @@ function frame(t){
     if(sp2>0&&sp2<1) extra+=star(600,70,30,Math.sin(Math.PI*sp2))+star(500,92,20,Math.sin(Math.PI*sp2));
     return `<defs>${clip}</defs>`+put('U',P,extra,inner);
   }
-  const eN=helper('N',1.95,2.3,1018,0), eE=helper('E',1.85,2.2,900,1.6);
+  const eN=helper('N',1.95,2.3,1068,0), eE=helper('E',1.85,2.2,888,1.6);
   // ordre : U, F, puis N/E au premier plan
   let letters=`${uLetter()}${Fsvg}${eE}${eN}`;
   // poussière à l'arrêt et à l'impact de F
@@ -165,7 +165,7 @@ function frame(t){
   if(b>0){const X=y=>490-90*(y+10)/320;const y2=lerp(40,262,eOut(b));bar=`<line x1="${X(40)}" y1="40" x2="${X(y2)}" y2="${y2}" stroke="${KLEIN}" stroke-width="16" stroke-linecap="round"/>`}
   const flash=t>=3.78&&t<3.9?0.25*(1-(t-3.78)/0.12):0;
   // caméra : léger suivi vers la droite pendant l'action, retour au centre
-  const pan=-165*eIO(seg(t,1.7,2.4))*(1-eIO(seg(t,3.0,3.6)));
+  const pan=-190*eIO(seg(t,1.7,2.4))*(1-eIO(seg(t,3.0,3.6)));
   const camZoom=1+0.04*Math.sin(Math.PI*seg(t,1.2,1.5))*0 + 0.03*Math.exp(-Math.max(0,t-T0)*6)*(t>=T0?1:0);
   sc.setAttribute('transform',`translate(${540+pan+shx} ${1010+shy}) scale(${SC*camZoom*csx} ${SC*camZoom*csy}) translate(-452 -151) translate(${gx} 0)`);
   sc.innerHTML=`${streaks}${echoes}${dust}${letters}${bar}`;
