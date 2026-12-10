@@ -130,7 +130,7 @@
 - **Couleurs (60/30/10)** : crème papier **#F3EDE2** à 60 %, encre noire **#141210** à 30 %, bleu Klein **#2B3BFF** à 10 %.
 - **Polices** : Unbounded (titres, chiffres), Fraunces italique (mots qui touchent), Jost (texte).
 - **Ton** : tutoiement, phrases courtes, un peu piquant.
-- **Contact : WhatsApp 682 61 12 16** (son numéro actuel, pour commencer). Pas encore d'Instagram, Facebook ou TikTok.
+- **Contact : WhatsApp +237 682 61 12 16** (toujours AVEC l’indicatif +237 désormais, demande de l’utilisateur le 10/12). Pas encore d’Instagram, Facebook ou TikTok.
   - Conseils donnés : passer sur WhatsApp Business (catalogue, message d'accueil, réponses rapides, étiquettes), envisager une deuxième puce, créer plus tard un Instagram « vitrine ».
   - Le vrai moteur, c'est la prospection directe (refonte, avant/après, commentaire, DM).
 
@@ -752,3 +752,8 @@
 - S'arrêter tôt et le dire quand une méthode plafonne, au lieu de boucler les corrections.
 - Ne pas se surnoter (v2 notée 7/10 par moi, rejetée par l'utilisateur).
 - Récupérable pour la suite : gemini_video/image_depart_canette_seule.png, canette_label.py (recollage du lettrage), montage_pub.py (raccords, étalonnage, grain), texte en code.
+
+## Client : Albert Mben — couverture/affiche « Formation au trading » (10/12)
+- Original : atelier/projets/albert-trading/couverture_originale.webp (roast 5/10 : template fintech, photo en badge d'identité, bougies décoratives, vide au milieu). Photo : albert_portrait.jpg (portrait studio N&B, costume gris, cravate noire, fond blanc).
+- Infos : grand public ; prix 25 $ ; 15 décembre ; WhatsApp d'Albert +237 6 86 99 79 20. Couleurs de sa marque (bleu nuit, blanc, bleu électrique) en 60/30/10.
+- ⚠️ NEUF : le numéro s'écrit désormais +237 682 61 12 16 partout.
