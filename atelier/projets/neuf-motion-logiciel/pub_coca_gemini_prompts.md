@@ -164,3 +164,15 @@ Camera C4 = the framing of K10 (can x 17%-43%, upper rim y 38%, bottom y 86%; ha
 ## Contrôle de chaque image avant de continuer
 1. Même visage que M1. 2. Aucun flou, aucune zone baveuse. 3. UNE seule canette, logo identique à REF. 4. Positions et tailles respectées (la canette a la bonne hauteur en %). 5. Aucun texte. 6. Format 3:4.
 Si une image rate, ne pas enchaîner : me l'envoyer, je corrige le prompt suivant.
+
+
+---
+## RÉORGANISATION APRÈS K14 (la femme doit bouger de façon continue)
+
+Nouvel ordre : K10 (7,0 s) → K11 (7,5 s, pose intermédiaire) → K14 (8,0 s, rit, corps tourné vers la caméra) → zoom en code sur la canette de K14 puis fondu vers K13 macro (8,6 s) → K15 (10,0 s, recul final). K12 devient inutile.
+
+**K11 (7,5 s) : pose intermédiaire entre K10 et K14**
+```
+[BIBLE]
+Create the exact INTERMEDIATE pose between the fifth attached image (K10) and the sixth attached image (K14). Same camera distance as K10. The woman has turned her body and head HALFWAY from the K10 pose to the K14 pose: her head centre at about x 38% (K10: 33%, K14: 44%), her forehead just touching the top edge, her shoulders rotated halfway toward the camera, the can lowered and tilted by about 5 degrees at the position halfway between K10 and K14, her smile at 85%, eyes at the camera lens, head tilted 4 degrees. Same hand, same rings and nails, same continuous arm and blazer sleeve folding naturally. NO lemon, ONE can, same face identity as M1, about 12 suspended sharp droplets.
+```
