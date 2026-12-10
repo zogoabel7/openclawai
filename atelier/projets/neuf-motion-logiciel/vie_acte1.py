@@ -51,22 +51,27 @@ H, W = 896, 672
 
 # ---------------------------------------------------------------- réglages du jeu
 P = dict(
-    creux=14.0,          # fin d'expiration (respiration au repos) avant l'inspiration
-    pic=62.0,            # sommet de l'inspiration
-    fin=96.0,            # fin d'expiration = image 96 (raccord k04)
-    A_v=3.6,             # montée verticale du haut du buste (px)
-    A_exp=0.007,         # expansion de la cage thoracique (0,6 %, autour du centre de la poitrine)
-    centre_exp=(336.0, 520.0),
+    creux=-6.0,          # début de l'inspiration (avant l'image 0 : 0 à 32 en pleine inspiration)
+    pic=52.0,            # sommet de l'inspiration (inspiration 58 images = 2,4 s)
+    fin=96.0,            # fin d'expiration = image 96 (raccord k04) ; expiration 44 images = 1,8 s
+    A_v=5.5,             # montée verticale du haut du buste (px)
+    A_exp=0.010,         # expansion horizontale de la cage thoracique (1 %)
+    A_exp_v=0.0085,      # expansion verticale (étirement total ≤ 1,2 %, pas de gélatine)
+    centre_exp=(336.0, 535.0),
+    w_v_bas=0.6,         # le bas du cadre monte aussi (60 %) : le buste se soulève en bloc
+    ombre=0.025,         # les ombres des revers se creusent à l'inspiration (± 1,25 %)
+    lum_epaules=0.010,   # le haut des épaules s'éclaire de 1 % à l'inspiration
+    levre=0.6,           # la lèvre inférieure s'entrouvre au début de l'expiration (px)
     A_s=2.3,             # transfert de poids latéral (px au niveau des épaules)
     A_micro=0.55,        # micro-mouvements de posture (px), jamais tout à fait immobile
     A_micro_tete=0.7,
     A_tilt=0.9,          # inclinaison des épaules (px aux bords)
     periode_sway=96.0,   # balancement lent (images)
-    phase_sway=0.916,    # passages à zéro aux images 14 et 62 (arrêts du souffle)
-    retard_tete=7,       # ≈ 0,3 s
-    A_tete_v=2.6,        # le menton monte (px)
+    phase_sway=None,     # calculée : passage à zéro au sommet du souffle (image 52)
+    retard_tete=9,       # ≈ 0,4 s
+    A_tete_v=3.5,        # le menton monte (px)
     A_tete_h=1.0,        # la tête suit le balancement (px)
-    rot_tete=0.5,        # roulis de la tête (degrés)
+    rot_tete=0.8,        # roulis de la tête (degrés)
     pivot_tete=(240.0, -130.0),
     rot_boucle=1.8,      # balancement de la boucle d'oreille (degrés)
     pivot_boucle=(63.0, -6.0),
@@ -98,7 +103,10 @@ def balance(t):
     """Transfert de poids lent, nul et à vitesse nulle à l'image 96."""
     v = DERNIERE - t
     # déphasé pour que ses arrêts ne tombent jamais sur ceux de la respiration (14, 62, 96)
-    return np.sin(2 * np.pi * v / P['periode_sway'] + P['phase_sway']) * lisse(0.0, 22.0, v)
+    ph = P['phase_sway']
+    if ph is None:   # zéro (vitesse max) au sommet de l'inspiration, extrêmes loin des arrêts
+        ph = np.pi - 2 * np.pi * (DERNIERE - P['pic']) / P['periode_sway']
+    return np.sin(2 * np.pi * v / P['periode_sway'] + ph) * lisse(0.0, 22.0, v)
 
 
 def fin_douce(t, debut=78.0):
@@ -124,6 +132,7 @@ def courbes(t):
         Bt=souffle(t - k) * fin_douce(t),
         St=balance(t - k) * fin_douce(t),
         Sb=balance(t - k - P['retard_boucle']) * fin_douce(t, 74.0),
+        L=lisse(P['pic'] - 2, P['pic'] + 6, t) * (1 - lisse(P['pic'] + 18, P['pic'] + 32, t)),
     )
 
 
@@ -133,10 +142,14 @@ YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 
 def poids_statiques():
     w = {}
-    # montée verticale : 1 au-dessus de la ligne des épaules, 0,25 en bas du cadre
-    w['v'] = 0.25 + 0.75 * lisse(H, 250.0, YY)
+    # montée verticale : 1 au-dessus de la ligne des épaules, w_v_bas en bas du cadre (linéaire :
+    # étirement constant, aucune zone qui « gondole »)
+    b = P['w_v_bas']
+    w['v'] = b + (1 - b) * np.clip((H - YY) / (H - 250.0), 0, 1)
     # expansion de la cage thoracique : tout le buste sous le cou
     w['exp'] = lisse(170.0, 300.0, YY)
+    # lèvre inférieure (bord visible en haut du cadre, vers x 313-363, y 0-8)
+    w['levre'] = (1 - lisse(14.0, 30.0, np.hypot((XX - 338.0) / 1.6, YY - 2.0)))
     # transfert de poids : pivot aux hanches
     w['s'] = 0.3 + 0.7 * lisse(H, 220.0, YY)
     # inclinaison des épaules : zone des épaules
@@ -163,7 +176,8 @@ def champ(t, w):
     # corps
     ex, ey = P['centre_exp']
     dx = P['A_exp'] * B * (XX - ex) * w['exp'] + (P['A_s'] * S + P['A_micro'] * c['mx']) * w['s']
-    dy = (-P['A_v'] * B * w['v'] + P['A_exp'] * B * (YY - ey) * w['exp']
+    # au-dessus des revers (y < 300) l'expansion ne fait plus que soulever : le cou suit le buste
+    dy = (-P['A_v'] * B * w['v'] + P['A_exp_v'] * B * (np.maximum(YY, 300.0) - ey)
           + P['A_tilt'] * S * (XX - cx) / cx * w['tilt'] + P['A_micro'] * c['my'] * w['s'])
     # tête : suit le buste avec retard, + roulis
     rx, ry = rotation(P['rot_tete'] * c['St'], P['pivot_tete'])
@@ -176,6 +190,8 @@ def champ(t, w):
     bx, by = rotation(P['rot_boucle'] * c['Sb'], P['pivot_boucle'])
     dx = dx + w['boucle'] * bx
     dy = dy + w['boucle'] * by
+    # lèvre inférieure qui s'entrouvre (descend) au début de l'expiration
+    dy = dy + P['levre'] * c['L'] * w['levre']
     return dx.astype(np.float32), dy.astype(np.float32)
 
 

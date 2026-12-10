@@ -1,0 +1,60 @@
+{
+ "negative": "worst quality, low quality, blurry, smeared, distorted text, warped letters, mirrored text, unreadable logo, deformed can, melting, morphing, deformed hands, extra fingers, fused fingers, distorted face, duplicate, ghosting, jittery, flicker, frozen, static, stiff, watermark, subtitles, cartoon, CGI, 3d render, frozen pose, still image, slideshow, static body, translucent hand, transparent fingers, ghost hand, motion smear, melting fingers, mesh splash, foggy spray, stains on skin, lemon dissolving, cross-dissolve, double exposure, transparent can, ghost can, two cans, blank can, missing logo, jump cut, scene change, frozen body, static shoulders, suspended droplets, floating water drops, smeared earrings, exaggerated grin, frozen smile, head thrown back, eyes closed, wide open mouth, tongue, screaming, cropped head, out of frame, grey makeup, flat disc earrings, motion blur, smile fading, sad, neutral face, camera pan, can covering mouth, crushed can, eyes looking down",
+ "jobs": [
+  {
+   "name": "acte3av2",
+   "w": 672,
+   "h": 896,
+   "frames": 49,
+   "fps": 24,
+   "steps": 40,
+   "guidance": 3.5,
+   "seeds": [
+    23,
+    5
+   ],
+   "prompt": "High-end beverage commercial, real 35mm photograph in motion, vertical shot, one continuous take with no cuts, locked-off camera. A Black woman with very short cropped hair, gold hoop earrings and an oversized mustard-yellow blazer holds a cold yellow Coca-Cola Zero Azucar Limon can in her right hand, yellow nail polish and thick gold rings, against a seamless warm yellow studio wall. She looks into the lens with a wide smile. First she breathes in, her shoulders rise slightly. Then a short, soft, genuine laugh escapes her: her lips part a little more, her cheeks lift, her shoulders bounce lightly twice, her head tilts back only a few degrees and comes straight forward again, her gold hoops swing. Her eyes stay open, she blinks once and looks back into the lens. At the same time she brings the can slightly closer to the camera, her forearm and blazer sleeve moving with it. The can stays rigid, upright and sharp. Warm golden key light, crisp focus, natural real-time motion, subtle film grain.",
+   "conditions": [
+    {
+     "image": "cles/k11.png",
+     "frame": 0
+    },
+    {
+     "image": "cles/k14.png",
+     "frame": 24,
+     "strength": 0.55
+    },
+    {
+     "image": "cles/k15.png",
+     "frame": 48,
+     "strength": 0.8
+    }
+   ]
+  },
+  {
+   "name": "acte3cv2",
+   "w": 672,
+   "h": 896,
+   "frames": 49,
+   "fps": 24,
+   "steps": 40,
+   "guidance": 3.5,
+   "seeds": [
+    23,
+    5
+   ],
+   "prompt": "High-end beverage commercial, real 35mm photograph in motion, vertical shot, one continuous take with no cuts. A Black woman with very short cropped hair, gold hoop earrings and an oversized mustard-yellow blazer holds a cold yellow Coca-Cola Zero Azucar Limon can in her right hand, yellow nail polish and gold rings, against a seamless warm yellow studio wall. Final hero shot. She holds the can near her face and looks into the lens with a warm, confident, relaxed smile. She breathes naturally, her shoulders rise and settle, she tilts her head slightly, blinks once, her smile softens then brightens again, her gold hoops sway gently, the blazer fabric shifts. The can stays rigid, upright and sharp. Locked-off static camera, no pan. She holds the can at chest height, never in front of her mouth, and keeps looking into the lens until the very end. Warm golden key light, crisp focus, natural real-time motion, subtle film grain.",
+   "conditions": [
+    {
+     "image": "cles/k15.png",
+     "frame": 0
+    },
+    {
+     "image": "cles/k15.png",
+     "frame": 48,
+     "strength": 0.75
+    }
+   ]
+  }
+ ]
+}
