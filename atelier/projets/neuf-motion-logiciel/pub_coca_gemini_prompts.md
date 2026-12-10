@@ -223,3 +223,13 @@ Edit the fourth attached image (K05b) into a new image, a small step of the same
 3. HEAD: the head turns back toward the front and tilts down: the lips move left from x 50% to x 46% and down from y 5% to y 8%, the chin from y 15% to y 17%, lips closed and relaxed.
 4. SPLASH: the droplets keep falling: about 25 droplets, positioned lower by 3% of the image height.
 ```
+
+
+## MÉTHODE v2 des intermédiaires (K05c v1 : Gemini a renvoyé K05b inchangée)
+Je fabrique en code une image « fantôme » (mélange de deux clés, `cles/blend_k05c.png`, `blend_k05d.png`, `blend_k10b.png`, `blend_k10c.png`) qui a la bonne géométrie ; Gemini doit la REDESSINER en une seule photo nette.
+Joindre : REF, M1, M2, puis le blend.
+```
+The fourth attached image is a rough computer blend of two consecutive photographs of the same shoot: everything is doubled and ghosted (two faces overlapping, two can outlines, a smeared hand with too many fingers, doubled droplets). Recreate it as ONE single clean, sharp, photorealistic photograph. Vertical portrait 3:4.
+KEEP the geometry of the blend: the can, the head, the shoulders, the hand and the arm must stay exactly where the blend puts them on average (where the doubled contours overlap, place the object in the middle between the two outlines).
+FIX: one single face (identity of the second attached image, M1), one single can (printed design as in the references, ONE can only), one single hand with exactly four fingers and a thumb, gold rings and short yellow nails as in the third attached image (M2), anatomically correct, one continuous arm with the blazer sleeve, crisp sharp droplets without doubling. Same yellow wall, same warm light, same grain. No lemon, no text.
+```
