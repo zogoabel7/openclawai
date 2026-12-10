@@ -85,10 +85,10 @@ Marquées (option) : je peux les calculer sans image si tu veux en faire moins.
 | K14 (option) | 9,3 s | C3 | La caméra recule, sourire 90 % |
 | K15 | 10,0 s | C4 | Pose finale, sourire 80 %, zone texte libre |
 
-**K02 (2,4 s) : C1**
+**K02 (2,4 s) : C1 (cadrage réel de M3 : canette 66 %, bord haut y 25 %, bas y 91 %, centrée x 34 %)**
 ```
 [BIBLE]
-Camera C1, same framing as M3: the single can floating alone, upright, centred at x 38%, y 55%, upper rim at y 15%, bottom at y 95%. The woman's chin visible at the top edge (y 7%). NEW: the lemon half enters from the top right corner: centred at x 84%, y 6%, 30% of the image width, rotated 30 degrees clockwise, half outside the top edge. No juice yet, no hand.
+Camera C1, EXACTLY the same framing as the attached M3: the single can floating alone, upright, centred at x 34%, upper rim at y 25%, bottom at y 91%, the woman's chin at the top edge. Keep the can, the blazer, the chin and the wall pixel-identical in position and size. NEW: the lemon half enters from the top right corner: centred at x 84%, y 6%, 30% of the image width, rotated 30 degrees clockwise, half outside the top edge. No juice yet, no hand.
 ```
 **K03 (3,0 s) : C1,5**
 ```

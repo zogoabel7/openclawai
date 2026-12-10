@@ -695,3 +695,4 @@
 - Logo animation v5 : U beaucoup moins incliné (≈2° max au lieu de 6–7°). Fichier : livrables/NEUF_logo_animation_v5.mp4.
 - Étape 0 Gemini : M1 reçu (femme nette sans canette, 864×1152, 3:4, visage/yeux fermés/boucles OK) → `cles/m1.png`. Prochaine étape : M2 (REF + m1).
 - Étape 0 Gemini : M2 reçu (scène complète nette, 864×1152) → `cles/m2.png`. Prochaine étape : M3 (REF + m2).
+- Étape 0 Gemini terminée : M3 reçu → `cles/m3.png` (canette droite, étiquette de face OK, mais 66 % de hauteur, bord haut y≈25 %, bas y≈91 %, centrée x≈34 % : pas les 80 % demandés). Décision : C1 = cadrage réel de M3 ; K02 recalé ; K03–K05 à recaler (canette 63→60 %) au fur et à mesure. Prochaine étape : K02.
