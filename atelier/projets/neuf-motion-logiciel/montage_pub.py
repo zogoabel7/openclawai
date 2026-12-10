@@ -72,19 +72,19 @@ PLANS = [
          label=("video_ia/spec_acte1v2.json", "acte1v2"),
          raccord=None, couleur="racine"),
     # définitif : acte2v3_s7 / s13 / s31 -> label=("video_ia/spec_acte2v3.json", "acte2v3")
-    dict(nom="acte2", fichier="video_ia/rendus/acte2v2_s7.mp4", plage=(0, 120),
-         label=("video_ia/spec_acte2v2.json", "acte2v2"),
+    dict(nom="acte2", fichier="video_ia/rendus/acte2v3_s7.mp4", plage=(0, 120),
+         label=("video_ia/spec_acte2v3.json", "acte2v3"),
          raccord="meme_cle", couleur="chaine"),
     # définitif : acte3av2_* -> label=("video_ia/spec_acte3v2.json", "acte3av2")
-    dict(nom="acte3a", fichier="video_ia/rendus/acte3a_s23.mp4", plage=(0, 45),
-         label=("video_ia/spec_acte3.json", "acte3a"),
+    dict(nom="acte3a", fichier="video_ia/rendus/acte3av2_s23.mp4", plage=(0, 48),
+         label=("video_ia/spec_acte3v2.json", "acte3av2"),
          raccord="meme_cle", couleur="chaine"),
     dict(nom="macro", fichier="video_ia/rendus/acte3b_code.mp4", plage=(0, 40),
          label=None,
          raccord="plongee", couleur="canette", ancre_zoom=(0.5, 0.5)),
     # définitif : acte3cv2_* -> label=("video_ia/spec_acte3v2.json", "acte3cv2")
-    dict(nom="acte3c", fichier="video_ia/rendus/acte3c_s23.mp4", plage=(0, 36),
-         label=("video_ia/spec_acte3.json", "acte3c"),
+    dict(nom="acte3c", fichier="video_ia/rendus/acte3cv2_s23.mp4", plage=(0, 48),
+         label=("video_ia/spec_acte3v2.json", "acte3cv2"),
          raccord="coupe_mouvement", couleur=("acte3a", 0)),
 ]
 
