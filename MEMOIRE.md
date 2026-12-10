@@ -793,3 +793,4 @@
   - le roast disait le sourire découpé : c'est faux, il est entier sur un seul morceau (vérifié au zoom) ;
   - la barre du logo reste celle du logo officiel (règle de cohérence).
   - Encore à faire : une PREUVE de qualité pour « Le même travail. Pas le même prix. » (mini avant/après ou exemple réel) → demander à l'utilisateur quel travail montrer et si le client est d'accord.
+- v4 : accroche changée par l'utilisateur en « Le même soin du détail… Mais pas le même prix. » (plus besoin de preuve avant/après). Livrable : livrables/NEUF_collage_prix_v4.png (source affiche_v3.html).
