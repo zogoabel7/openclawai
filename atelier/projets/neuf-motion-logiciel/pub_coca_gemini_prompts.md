@@ -95,10 +95,10 @@ Camera C1, EXACTLY the same framing as the attached M3: the single can floating 
 [BIBLE]
 Camera slightly further than the previous image: the can is 63% of the image height, centred at x 34%, upper rim at y 27%, bottom at y 90%, upright, no hand. The lemon half hovers above the can, centred at x 50%, y 9%, 28% of the image width, tilted 25 degrees so its cut face points down toward the can. A thin juice thread (3 px wide, glistening) pours from the lemon's lowest point (46%, 15%) straight down onto the can's upper rim at (42%, 27%). The woman's chin at the top edge, y 8%.
 ```
-**K04 (3,5 s) : C2**
+**K04 (3,5 s) : même cadrage que K03 (Gemini ne recule pas : le zoom se fera en code)**
 ```
 [BIBLE]
-Camera C2: the can is 66% of the image height, centred at x 35%, y 58% (upper rim at y 25%), x 16.5%-53.5%. The juice hits the upper rim at (36%, 25%): a burst of 30 sharp droplets radiates up and sideways from that point, reaching up to 25% of the image width away, with a soft bright flare on the rim. The lemon is rising away at x 60%, y 8%, 18% of the image width, partly cut by the top edge. The woman's lower face is visible at the top: mouth at y 8%, chin at y 18%, lips closed (smile 0%).
+Continue from the previous image (K03), EXACTLY the same framing: the can is 66% of the image height, centred at x 34%, upper rim at y 25%, bottom at y 91%, upright, no hand. The juice thread hits the upper rim at (38%, 25%): a burst of about 30 sharp droplets radiates up and sideways from that point, reaching up to 25% of the image width away, with a soft bright flare on the rim. The lemon is rising away: centred at x 62%, y 6%, 22% of the image width, partly cut by the top edge. The woman's chin stays at the top edge (y 8%).
 ```
 **K05 (4,0 s) : C2**
 ```
