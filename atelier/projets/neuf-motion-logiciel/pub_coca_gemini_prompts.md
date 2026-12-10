@@ -143,10 +143,10 @@ Camera C4 as M2. The woman: wide open smile (smile 100%), teeth visible, cheeks 
 [BIBLE]
 Continue from the previous image (K10). The camera moves IN on the can: the can must look clearly LARGER than in the previous image (1.3 times): about 34% of the image width (x 17%-51%), 62% of the image height (upper rim y 30%, bottom y 92%), centred at x 34%. Same hand and arm holding the can. The woman's face is cropped by the top edge: only her lower face remains, mouth at the very top edge (y 3%), the smile still wide (85%), teeth visible, same face identity as M1. NO lemon. Five round droplets of about 1.5% of the image width slide down the can's label, with thin wet trails behind them. About 15 droplets in the air.
 ```
-**K13 (8,6 s) : C0, macro**
+**K13 (8,6 s) : C0, macro sur l'étiquette**
 ```
 [BIBLE]
-Camera C0, extreme macro on the can's label: the can fills the whole image width and extends beyond it, only part of the white-and-black Coca-Cola lettering visible at the top. Large crisp condensation beads of 2% to 4% of the image width cover the surface, three beads are sliding down with long wet trails, bright specular highlights on each bead, warm golden light from the upper left. No hand, no woman visible.
+Continue from the previous image (K12) by moving the camera extremely close to the can's front label (macro lens). The can fills the whole image width and extends beyond it on every side. Visible: the lower part of the black Coca-Cola script lettering on the yellow can at the top of the image, then the "ZERO AZÚCAR" text and the yellow surface below it, exactly as printed on the can in the references. Large crisp condensation beads of 2% to 4% of the image width cover the surface; three beads are sliding down with long thin wet trails behind them; bright specular highlights on every bead; warm golden light from the upper left. No hand, no woman, no lemon, nothing but the can's surface. Photorealistic macro photography, tack-sharp.
 ```
 **K14 (9,3 s) : C3 (option)**
 ```

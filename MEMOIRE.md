@@ -705,3 +705,4 @@
 - K08 reçu et validé (sourire 35 %, yeux en fente) → cles/k08.png. K09 recalé sans citron.
 - K09 reçu et validé (sourire 55 %, regard vers la canette ; moins de gouttes que demandé) → cles/k09.png. K10 recalé (sans citron).
 - K10 reçu et validé (grand sourire ~85-90 %, dents visibles, regard objectif ; ~8 gouttes) → cles/k10.png. K11 sautée. K12 recalé (zoom sur canette 62 %, bouche en haut du cadre). K15 sans citron.
+- K12 reçu et validé (zoom canette ≈62 %, sourire large cadré en haut ; gouttes qui glissent peu visibles, K13 macro les apportera) → cles/k12.png. K13 recalé.
