@@ -27,7 +27,7 @@ neg="worst quality, blurry, distorted face, deformed hands, extra fingers, jitte
 te=T5EncoderModel.from_pretrained(R,subfolder="text_encoder",torch_dtype=torch.float16,device_map="cuda",low_cpu_mem_usage=True)
 tp=LTXConditionPipeline.from_pretrained(R,text_encoder=te,transformer=None,vae=None,torch_dtype=torch.float16)
 with torch.no_grad():
-    pe,pm,ne,nm=tp.encode_prompt(prompt_embeds=pe,prompt_attention_mask=pm,negative_prompt_embeds=ne,negative_prompt_attention_mask=nm,do_classifier_free_guidance=True,device="cuda")
+    pe,pm,ne,nm=tp.encode_prompt(prompt=prompt,negative_prompt=neg,do_classifier_free_guidance=True,device="cuda")
 del tp,te; gc.collect(); torch.cuda.empty_cache()
 print("texte encodé", time.time()-t, flush=True)
 # Étape 2 : transformer + VAE sur le GPU
