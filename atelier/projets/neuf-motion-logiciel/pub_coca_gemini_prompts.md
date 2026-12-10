@@ -171,8 +171,14 @@ Si une image rate, ne pas enchaîner : me l'envoyer, je corrige le prompt suivan
 
 Nouvel ordre : K10 (7,0 s) → K11 (7,5 s, pose intermédiaire) → K14 (8,0 s, rit, corps tourné vers la caméra) → zoom en code sur la canette de K14 puis fondu vers K13 macro (8,6 s) → K15 (10,0 s, recul final). K12 devient inutile.
 
-**K11 (7,5 s) : pose intermédiaire entre K10 et K14**
+**K11 v2 (7,5 s) : pose intermédiaire, à partir de K10 SEULEMENT (v1 refusée : Gemini copiait la pose)**
+Joindre : REF, M1, M2, K10 (PAS K14).
 ```
-[BIBLE]
-Create the exact INTERMEDIATE pose between the fifth attached image (K10) and the sixth attached image (K14). Same camera distance as K10. The woman has turned her body and head HALFWAY from the K10 pose to the K14 pose: her head centre at about x 38% (K10: 33%, K14: 44%), her forehead just touching the top edge, her shoulders rotated halfway toward the camera, the can lowered and tilted by about 5 degrees at the position halfway between K10 and K14, her smile at 85%, eyes at the camera lens, head tilted 4 degrees. Same hand, same rings and nails, same continuous arm and blazer sleeve folding naturally. NO lemon, ONE can, same face identity as M1, about 12 suspended sharp droplets.
+Edit the fourth attached image (K10) into a new image with a VISIBLY DIFFERENT pose. Vertical portrait 3:4, same camera distance, same wall, same blazer, same lighting, same face identity as the second attached image, same gold hoops, same rings and nails, ONE can, no lemon, no text.
+The result must NOT look like K10: change exactly these things, measured as percentages of the image:
+1. HEAD: move the head 5% of the image width to the right (face centre from x 34% to x 39%) and 6% of the image height DOWN (mouth from y 16% to y 22%), so more of the forehead and the top of the head become visible (the top of the head is only slightly cropped by the top edge). Tilt the head 5 degrees toward the can.
+2. SHOULDERS: rotate the torso toward the camera: the right shoulder (image right) drops by 3% of the image height and moves 2% to the right, the lapels open a little more.
+3. CAN: move the can 2% to the left and 3% downward, tilt it 4 degrees to the left (top toward the left); the hand and the arm follow, the sleeve folds change accordingly, the arm stays continuous from the shoulder to the hand.
+4. FACE: laughing, smile 85%, teeth visible, eyes at the camera lens.
+About 12 suspended sharp droplets.
 ```
