@@ -118,10 +118,10 @@ THE HAND WRAPS THE CAN, anatomically continuous: her arm on the right side of th
 [BIBLE]
 Same framing as the previous image. The hand grips the can firmly. The woman's lip corners rise barely (smile 15%), eyes closed. 20 droplets falling.
 ```
-**K08 (5,5 s) : C4**
+**K08 (5,5 s) : C4 (K06 est déjà au cadrage large de M2 ; pas de citron, il a quitté le cadre ; K07 sautée)**
 ```
 [BIBLE]
-Camera C4 = the wide shot of M2 (can x 17%-44%, upper rim y 38%, bottom y 86%; hand x 33%-66%, y 57%-87%; lemon half centred at x 83%, y 13% with a juice thread 10% of the image height long). The can is raised by 2% of the image height. The woman: clear closed-lip smile start (smile 35%), eyes opening to a thin slit, head tilted 2 degrees toward the can. 25 droplets in the air; the area x 55%-95%, y 40%-95% stays free of droplets.
+Continue from the previous image (K06), EXACTLY the same framing, same can position (x 17%-43%, upper rim y 38%, bottom y 86%), same hand and arm. NO lemon. The can is raised by 2% of the image height. The woman: a clear closed-lip smile starting (smile 35%), eyes opening to a thin slit, head tilted 2 degrees toward the can, same face identity as M1. 25 suspended sharp droplets; the area x 55%-95%, y 40%-95% stays free of droplets.
 ```
 **K09 (6,2 s) : C4**
 ```

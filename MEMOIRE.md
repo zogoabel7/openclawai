@@ -701,3 +701,4 @@
 - K04 reçu et validé (éclaboussure OK, ~20 gouttes, citron peu monté) → cles/k04.png. K05 recalé.
 - K05 v1 REFUSÉ par l'utilisateur : main flottante entrant par le bord droit, manche du blazer immobile (incohérence anatomique). K05 v2 : bras relié, épaule qui monte, manche qui se plisse, avant-bras venant du bas. Même logique à appliquer à K06 et suivantes. (cles/k05_refuse_main_flottante.png)
 - K05 v2 reçu et validé (bras continu, manchette avec bouton, couronne d'éclaboussure) → cles/k05.png. K06 recalé : insister sur un vrai recul de caméra (canette 58 %) car Gemini a ignoré le zoom en K03/K04.
+- K06 reçu et validé : Gemini a sauté directement au cadrage large de M2 (canette ≈47 %, x17-43 %, rim y38 %) au lieu de 58 % ; visage fermé, main enroulée, bras continu OK → cles/k06.png. Ce cadrage devient la base de K08–K15 ; zoom K05→K06 géré en code. K07 sautée. Pas de citron à partir de K06 (il a quitté le cadre).
