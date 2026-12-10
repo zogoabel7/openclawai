@@ -768,3 +768,6 @@
 - v3 (retours de l'utilisateur sur la v2) : étapes grossies d'un cran (39 px), « Guide complet » retiré et « DÉBUTANTS » en gros à côté du logo, numéro WhatsApp grossi (44 px, plus large que le bouton). Livrable : livrables/ALBERT_formation_trading_4x5_v3.png.
 - v4 : logo centré en haut, « GUIDE COMPLET POUR DÉBUTANTS » en haut à gauche sur 2 lignes (demande de l'utilisateur). Livrable : livrables/ALBERT_formation_trading_4x5_v4.png.
 - v5 : signature NEUF dans le coin haut droit, en un bloc serré aligné à droite : typologo NEUF (NE lavande, UF blanc, barre Klein), « VISUELS & MOTION DESIGN », +237 682 61 12 16. Règle de l'utilisateur : sur les affiches clients, NEUF signe bien visible avec la phrase et le contact. Livrable : livrables/ALBERT_formation_trading_4x5_v5.png.
+- Déclinaisons (déclinaisons.py, qui génère les deux formats à partir de affiche_45_v2.html découpée en 3 blocs : haut, photo, bas) :
+  - couverture ebook 3:4 1080×1440 → livrables/ALBERT_formation_trading_couverture_3x4_v1.png. Sans bouton, sans prix, sans date, sans WhatsApp (c'est la couverture du produit) ; « Albert Mben » plus grand ; les 3 modules en 3 colonnes sous l'axe du temps ; signature NEUF conservée.
+  - story 9:16 1080×1920 → livrables/ALBERT_formation_trading_story_9x16_v1.png. Tout le contenu de l'affiche ; marges de sécurité d'environ 200 px en haut et en bas.
