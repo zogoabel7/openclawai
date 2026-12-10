@@ -90,10 +90,10 @@ Marquées (option) : je peux les calculer sans image si tu veux en faire moins.
 [BIBLE]
 Camera C1, EXACTLY the same framing as the attached M3: the single can floating alone, upright, centred at x 34%, upper rim at y 25%, bottom at y 91%, the woman's chin at the top edge. Keep the can, the blazer, the chin and the wall pixel-identical in position and size. NEW: the lemon half enters from the top right corner: centred at x 84%, y 6%, 30% of the image width, rotated 30 degrees clockwise, half outside the top edge. No juice yet, no hand.
 ```
-**K03 (3,0 s) : C1,5**
+**K03 (3,0 s) : C1,5 (canette 63 %)**
 ```
 [BIBLE]
-Camera between C1 and C2: the can is 73% of the image height, centred at x 36.5%, y 56.5% (upper rim at y 20%), upright, no hand. The lemon half hovers above the can: centred at x 52%, y 7%, rotated 25 degrees clockwise so its cut face points toward the can. A thin juice thread pours from its lowest point (46%, 13%) straight down onto the can's upper rim at (44%, 20%). The woman's chin at y 10%.
+Camera slightly further than the previous image: the can is 63% of the image height, centred at x 34%, upper rim at y 27%, bottom at y 90%, upright, no hand. The lemon half hovers above the can, centred at x 50%, y 9%, 28% of the image width, tilted 25 degrees so its cut face points down toward the can. A thin juice thread (3 px wide, glistening) pours from the lemon's lowest point (46%, 15%) straight down onto the can's upper rim at (42%, 27%). The woman's chin at the top edge, y 8%.
 ```
 **K04 (3,5 s) : C2**
 ```
