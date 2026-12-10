@@ -1,0 +1,60 @@
+{
+ "negative": "worst quality, low quality, blurry, smeared, distorted text, warped letters, mirrored text, unreadable logo, deformed can, melting, morphing, deformed hands, extra fingers, fused fingers, distorted face, duplicate, ghosting, jittery, flicker, frozen, static, stiff, watermark, subtitles, cartoon, CGI, 3d render, frozen pose, still image, slideshow, static body, translucent hand, transparent fingers, ghost hand, motion smear, melting fingers, mesh splash, foggy spray, stains on skin, lemon dissolving, cross-dissolve, double exposure, transparent can, ghost can, two cans, blank can, missing logo, jump cut, scene change, frozen body, static shoulders, suspended droplets, floating water drops, smeared earrings, exaggerated grin, frozen smile, motion blur on hand, smeared hand, purple smear, lemon merging into can, liquid lemon, particles, debris",
+ "jobs": [
+  {
+   "name": "acte2v3",
+   "w": 672,
+   "h": 896,
+   "frames": 121,
+   "fps": 24,
+   "steps": 40,
+   "guidance": 3.5,
+   "seeds": [
+    7,
+    13,
+    31
+   ],
+   "prompt": "High-end beverage commercial, real 35mm photograph in motion, vertical medium close-up, one continuous take with no cuts. A Black woman with very short cropped hair, gold hoop earrings and an oversized mustard-yellow blazer has a cold yellow Coca-Cola Zero Azucar Limon can in front of her chest; first the halved lemon above the can lifts away out of the top of the frame; then during one full second her right hand, attached to her arm in the blazer sleeve, slowly rises from the bottom right edge, fully opaque and sharp, and closes around the can and holds it, yellow nail polish and thick gold rings, fingers firmly wrapped around the can, against a seamless warm yellow studio wall. The camera slowly and steadily pulls back and tilts up from the can to her face at a constant speed. Her head is bowed, eyes closed, calm. She breathes in slowly and deeply: her chest rises, her shoulders lift and settle, the blazer lapels fold and shift. A soft closed-mouth smile grows at the corners of her lips. Then she gently lifts her chin, her gold hoops swing with the movement, she opens her eyes, blinks once naturally right after opening them and looks straight into the lens, and her smile widens into a genuine joyful smile with relaxed cheeks and natural teeth. Her body keeps moving subtly the whole time, small weight shift, slight head tilt. The can stays rigid, upright and sharp in her hand. Warm golden key light, soft shadows, crisp focus, natural real-time motion, subtle film grain.",
+   "conditions": [
+    {
+     "image": "cles/k04.png",
+     "frame": 0
+    },
+    {
+     "image": "cles/k05.png",
+     "frame": 24,
+     "strength": 0.7
+    },
+    {
+     "image": "cles/k05b.png",
+     "frame": 40,
+     "strength": 0.7
+    },
+    {
+     "image": "cles/k05d.png",
+     "frame": 56,
+     "strength": 0.6
+    },
+    {
+     "image": "cles/k06.png",
+     "frame": 72,
+     "strength": 0.7
+    },
+    {
+     "image": "cles/k09.png",
+     "frame": 88,
+     "strength": 0.5
+    },
+    {
+     "image": "cles/k10b.png",
+     "frame": 104,
+     "strength": 0.65
+    },
+    {
+     "image": "cles/k11.png",
+     "frame": 120
+    }
+   ]
+  }
+ ]
+}
