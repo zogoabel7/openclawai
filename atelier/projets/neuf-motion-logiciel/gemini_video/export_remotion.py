@@ -13,7 +13,7 @@ for n,x in enumerate(ts):
     cv2.imwrite(f'{P}/brut/{n:03d}.jpg',cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_JPEG_QUALITY,88])
     e=finition(etalonne(f))
     cv2.imwrite(f'{P}/etal/{n:03d}.jpg',cv2.resize(e,(540,960),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_JPEG_QUALITY,88])
-c=cv2.VideoCapture('../../../../livrables/NEUF_coca_citron_FR_8s_v1.mp4'); n=0
+c=cv2.VideoCapture('../../../../livrables/NEUF_coca_citron_FR_8s_v2.mp4'); n=0
 while True:
     ok,f=c.read()
     if not ok: break

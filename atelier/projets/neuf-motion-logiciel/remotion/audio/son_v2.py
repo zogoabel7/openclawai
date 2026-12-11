@@ -57,7 +57,7 @@ def reechantillonne(x, n):
 
 # ---------- sources ----------
 musique = norm(el('musique'))
-pub = (charge(os.path.join(ICI, '../../../../../livrables/NEUF_coca_citron_FR_8s_v1.mp4')))
+pub = (charge(os.path.join(ICI, '../../../../../livrables/NEUF_coca_citron_FR_8s_v2.mp4')))
 rms = lambda x: np.sqrt(np.mean(x ** 2))
 pub = pub * (rms(musique) / rms(pub)) * 1.8
 clic = norm(el('clic'))

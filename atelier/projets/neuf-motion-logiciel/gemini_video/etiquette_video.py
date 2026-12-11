@@ -1,7 +1,7 @@
 # Traduction de l'étiquette dans la vidéo (repère de référence = image 205 de B, canette droite).
 # - rotation (v2 0-53) : mots qui glissent sur le cylindre, décalage mesuré par corrélation de phase ;
 # - bascule (v2 96-128) : suivi ECC image par image ;
-# - B : canette immobile, l'eau masque le texte (occlusion).
+# - B : la canette vacille sous le jus (±0,4°) : suivi par points (LK + RANSAC, suivi_B.json) ; l'eau masque le texte (occlusion).
 import cv2, numpy as np, json
 from traduit_etiquette import MOTS, mot_alpha, ENCRE
 C0,R=355.0,97.0; PERIODE=402.2
@@ -28,6 +28,7 @@ class Etiquette:
             cur=unwrap(v2[i]); (dx,_),_=cv2.phaseCorrelate(prev,cur,win); U.append(U[-1]+dx*(us[1]-us[0])); prev=cur
         U=np.array(U); U*=PERIODE/abs(U[-1])   # recale le total exactement sur une période (négatif : vers la gauche)
         self.U=U
+        self.poseB={int(k):np.float32(v) for k,v in json.load(open('suivi_B.json')).items()}
         self.alph=[mot_alpha(mot,w,cap,larg) for _,mot,w,cap,cx,by,larg in MOTS]
     def _efface(self,f,out,mask_ref,P):
         mk=cv2.warpAffine(mask_ref,P,(f.shape[1],f.shape[0]),flags=cv2.INTER_NEAREST)
@@ -39,7 +40,7 @@ class Etiquette:
     def traite(self,src,i):
         """src='v2' ou 'B', i = index de l'image dans sa vidéo."""
         f=(self.v2 if src=='v2' else self.B)[i]; H,W=f.shape[:2]
-        if src=='B': P=np.eye(2,3,dtype=np.float32); U=0.0
+        if src=='B': P=self.poseB[i]; U=0.0
         else: P=self.pose[i]; U=self.U[i] if i<54 else 0.0
         X=np.arange(W,dtype=np.float32)
         inside=np.abs(X-C0)<R*0.985
@@ -65,7 +66,8 @@ class Etiquette:
         out=self._efface(f,f.copy(),mask_ref,P)
         aw=cv2.warpAffine(alpha_ref,P,(W,H))
         if src=='B':   # l'eau passe devant les mots
-            d=np.abs(f.astype(np.float32)-self.ref.astype(np.float32)).max(2)
+            refw=cv2.warpAffine(self.ref,P,(W,H),borderMode=cv2.BORDER_REPLICATE)
+            d=np.abs(f.astype(np.float32)-refw.astype(np.float32)).max(2)
             d=cv2.GaussianBlur(d,(0,0),2.5); occ=np.clip((d-38)/30,0,1)
             aw=aw*(1-occ)
         aw=aw[...,None]
