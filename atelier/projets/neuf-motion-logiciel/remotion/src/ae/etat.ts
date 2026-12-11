@@ -41,17 +41,17 @@ export const LAYERS: Layer[] = [
   { id: "v2", name: "citron_v2.mp4", kind: "video", label: LAB.aqua, born: 101, in: 0, out: 125, kf: [0, 50, 92, 116] },
 ];
 
-// Calques de la VRAIE composition : la vidéo que tu regardes (576 images)
+// Calques de la VRAIE composition : la vidéo que tu regardes (612 images)
 export const META_LAYERS: Layer[] = [
-  { id: "m1", name: "MESSAGE_FINAL", kind: "text", label: LAB.red, born: 0, in: 528, out: 576 },
-  { id: "m2", name: "LOGO_NEUF", kind: "comp", label: LAB.sand, born: 0, in: 466, out: 576 },
+  { id: "m1", name: "MESSAGE_FINAL", kind: "text", label: LAB.red, born: 0, in: 564, out: 612 },
+  { id: "m2", name: "LOGO_NEUF", kind: "comp", label: LAB.sand, born: 0, in: 502, out: 612 },
   { id: "m3", name: "PUB_CITRON_FR.mp4", kind: "video", label: LAB.aqua, born: 0, in: 246, out: 406 },
   { id: "m4", name: "LÉGENDES", kind: "text", label: LAB.red, born: 0, in: 84, out: 252 },
   { id: "m5", name: "CURSEUR", kind: "img", label: LAB.lav, born: 0, in: 84, out: 246 },
   { id: "m6", name: "FAUX_AFTER_EFFECTS", kind: "comp", label: LAB.sand, born: 0, in: 46, out: 262 },
   { id: "m7", name: "LOGO_FENTE", kind: "comp", label: LAB.sand, born: 0, in: 30, out: 84 },
   { id: "m8", name: "ACCROCHE", kind: "comp", label: LAB.sand, born: 0, in: 0, out: 30 },
-  { id: "m9", name: "MUSIQUE.wav", kind: "audio", label: LAB.sea, born: 0, in: 0, out: 576 },
+  { id: "m9", name: "MUSIQUE.wav", kind: "audio", label: LAB.sea, born: 0, in: 0, out: 612 },
 ];
 
 // Trajectoire réelle du citron dans la composition (px de compo 1080×1920), relevée sur les images

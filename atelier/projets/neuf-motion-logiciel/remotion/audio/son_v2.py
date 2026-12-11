@@ -6,7 +6,7 @@ import numpy as np
 
 SR = 48000
 FPS = 24
-N = int(576 / FPS * SR)
+N = int(612 / FPS * SR)
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -96,13 +96,13 @@ pose(sfx, impact, 36.5, 0.95)  # le logo s'écrase
 # ---------- musique : entre en plein sur l'impact du logo (temps fort à l'image 37) ----------
 # les temps du fichier tombent à k*0.5 s - 0.01 ; on démarre le fichier à 0 pile sur l'image 37
 deb = s(37)
-dur_m = s(466) - deb
+dur_m = s(502) - deb
 m1 = musique[: dur_m].copy()
 pose(mus, fondu(m1, 0.003, 0.05), 37)
-# reprise au logo (466) sur un début de mesure
-m2 = musique[s(37) + 2 * SR: s(37) + 2 * SR + (N - s(466))].copy()
+# reprise au logo (502) sur un début de mesure
+m2 = musique[s(37) + 2 * SR: s(37) + 2 * SR + (N - s(502))].copy()
 m2[-int(0.9 * SR):] *= np.linspace(1, 0, int(0.9 * SR))[:, None] ** 2
-pose(mus, fondu(m2, 0.003, 0.05), 466)
+pose(mus, fondu(m2, 0.003, 0.05), 502)
 
 # ---------- 2. fente + dessin du logiciel ----------
 pose(sfx, lame, 43.5, 0.75)
@@ -130,7 +130,7 @@ g[a:b] = np.linspace(1, 0.22, b - a)
 g[b:s(404)] = 0.22
 c, d = s(404), s(410)
 g[c:d] = np.linspace(0.22, 0.0, d - c)
-g[d:s(466)] = 0.0
+g[d:s(502)] = 0.0
 mus *= g[:, None].astype(np.float32)
 
 # ---------- 5. révélation : on recule, la tête de lecture rembobine TOUTE la vidéo ----------
@@ -140,11 +140,11 @@ pose(sfx, crissement, 414, 0.35)
 avant = (mus + sfx * 0.8 + amb)[: s(405)][::-1]
 pose(sfx, fondu(reechantillonne(avant, s(28)), 0.01, 0.02), 418, 0.32)
 pose(sfx, clunk, 446, 0.8)
-pose(sfx, whoosh, 452, 0.5)
-pose(sfx, whoosh, 460, 0.7)
+pose(sfx, whoosh, 488, 0.5)
+pose(sfx, whoosh, 496, 0.7)
 
 # ---------- 6. logo ----------
-L0 = 466
+L0 = 502
 pose(sfx, impact, L0 + 7.5, 0.5)  # F s'arrête
 pose(sfx, chute, L0 + 25.5, 0.9)  # F tombe
 for f in [39, 52]:  # sauts de N et E
@@ -152,7 +152,7 @@ for f in [39, 52]:  # sauts de N et E
 pose(sfx, lame, L0 + 57.5, 0.6)  # la barre
 pose(sfx, impact, L0 + 60.5, 0.8)
 pose(sfx, ping, L0 + 61, 0.5)
-for f in [528, 531, 534, 536]:  # lignes du message
+for f in [564, 567, 570, 572]:  # lignes du message
     pose(sfx, clic, f, 0.3)
 
 st = mus * 0.62 + sfx * 0.8 + amb * 1.0

@@ -69,7 +69,7 @@ export const tc = (frame: number) => {
 
 // Timeline globale de la vidéo (images à 24 i/s), 24 s = 576 images
 export const TL = {
-  total: 576,
+  total: 612,
   rewind: 12, // la tête de lecture attrape l'accroche et rembobine
   collapse: 25,
   logoIn: 30, // le logo arrive de très près (3,6×)
@@ -83,7 +83,7 @@ export const TL = {
   plein: 262, // rendu final plein écran
   meta: 406, // recul : la vraie composition de la vidéo
   metaRewind: 418,
-  metaZoom: 450,
-  logoAnim: 466,
-  fin: 528, // message final
+  metaZoom: 486,
+  logoAnim: 502,
+  fin: 564, // message final
 };

@@ -197,7 +197,7 @@ const Revelation: React.FC<{ f: number }> = ({ f }) => {
   const cti = metaCTI(f);
   const base = etat(200);
   const e: Etat = {
-    ...base, f: 9999, cti, total: 576, layers: META_LAYERS, comp: "NEUF_VIDEO_24s", meta: true, cacheMax: 576,
+    ...base, f: 9999, cti, total: 612, layers: META_LAYERS, comp: "NEUF_VIDEO_24s", meta: true, cacheMax: 612,
     bottomTab: "tl", leftTab: "projet", zoomTL: 0, twirl: "", selLayer: "", graph: false, chemin: 0, rendering: false, marquee: null,
   };
   const { cx, cy, k } = camMeta(f);
