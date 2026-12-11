@@ -28,7 +28,7 @@ FFmpeg 6.1.1, Node 22.23, npm 10.9, Remotion 4.0.549 (projet `atelier/projets/ne
 
 ## GPU : notebook Colab `atelier/outils/NEUF_GPU.ipynb`
 - Code source : `atelier/outils/neuf_gpu_colab.py`. Côté Claude : `atelier/outils/neuf_gpu.py` (pack, check, envoie, recupere, unpack).
-- Fonctionnement : boîte aux lettres sur la branche `neuf-gpu` du dépôt.
+- Fonctionnement : boîte aux lettres sur la branche `neuf-gpu` du dépôt (public ou privé : le jeton sert aussi à lire).
   1. Claude dépose `gpu/attente/job_*.zip`.
   2. L'utilisateur ouvre Colab et clique sur ▶.
   3. Le notebook fait les travaux un par un et renvoie `gpu/resultats/resultat_*.zip` (découpés en morceaux de 90 Mo si besoin).

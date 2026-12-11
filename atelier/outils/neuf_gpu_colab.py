@@ -56,8 +56,8 @@ def sha256(path):
 
 
 # ---------------------------------------------------------------- boîte aux lettres GitHub
-# Branche dédiée du dépôt (public) : gpu/attente/job_*.zip → travail → gpu/resultats/resultat_*.zip (+ job déplacé dans gpu/fait/).
-# Lecture sans jeton. Écriture avec le secret Colab GITHUB_TOKEN (à créer UNE fois, voir l'en-tête du notebook).
+# Branche dédiée du dépôt (public ou privé) : gpu/attente/job_*.zip → travail → gpu/resultats/resultat_*.zip (+ job déplacé dans gpu/fait/).
+# Lecture et écriture avec le secret Colab GITHUB_TOKEN (à créer UNE fois, voir l'en-tête du notebook).
 DEPOT = "zogoabel7/openclawai"
 BRANCHE = "neuf-gpu"
 DEPOT_URL = os.environ.get("NEUF_DEPOT_URL", f"https://github.com/{DEPOT}.git")
@@ -83,9 +83,9 @@ def git(cmd, tok=None, timeout=900):
     return sh(f"git {aide}{cmd}", timeout=timeout, env=env)
 
 
-def ouvrir_boite():
+def ouvrir_boite(tok):
     shutil.rmtree(BOITE, ignore_errors=True)
-    git(f"clone -q --depth 1 -b {BRANCHE} {DEPOT_URL} {BOITE}")
+    git(f"clone -q --depth 1 -b {BRANCHE} {DEPOT_URL} {BOITE}", tok)
     git(f"-C {BOITE} config user.name 'NEUF GPU (Colab)'")
     git(f"-C {BOITE} config user.email 'neuf-gpu@users.noreply.github.com'")
     return sorted(glob.glob(os.path.join(BOITE, "gpu", "attente", "job_*.zip")))
@@ -466,7 +466,7 @@ def main():
         print("❌ Secret GITHUB_TOKEN introuvable. Une seule fois : icône 🔑 (Secrets) à gauche > Ajouter > "
               "nom GITHUB_TOKEN, valeur = ton jeton GitHub, et active « Accès au notebook ». Puis relance.")
         return
-    jobs = ouvrir_boite()
+    jobs = ouvrir_boite(tok)
     if not jobs:
         print("Rien à faire : aucun travail en attente. Tu peux fermer Colab.")
         return
