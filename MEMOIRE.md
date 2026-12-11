@@ -811,3 +811,14 @@
 - Technique réutilisable : agrandir un élément d'une image IA en place (masque HSV, warpAffine à l'échelle 1,3 autour du centre, fondu de 0,8 px, ombre décalée floutée) plutôt que de redemander une génération.
 - v9 → livrables/NEUF_collage_prix_v9.png (affiche_v9.html) : « par mois » en Unbounded 800 36 px sur 2 lignes, collé à droite du cercle du prix (c'est ce qui rend le 14 900 F honnête) ; prix barrés en gris moyen #77726a lisible, avec un trait FIN de 2 px en gris clair #a9a39a (on lit « dès 250 000 F » avant de voir le trait) ; « ÉCRIS-NOUS » + WhatsApp sur une ligne à part, en bas à droite.
 - v10 → livrables/NEUF_collage_prix_v10.png (affiche_v10.html) : traits des prix barrés remis en NOIR mais fins (2 px) ; « par mois » réduit à 29 px, à droite du cercle ; WhatsApp remis à droite de la ligne du prix avec le libellé **« ÉCRIS AU »** (choix de l'utilisateur, à la place de « Écris-nous ») ; prix 70 px ; bloc du bas un peu descendu pour équilibrer.
+
+## Client : Gabby Jersey — maillots de foot (11/12)
+- Affiche originale : atelier/projets/gabby-jersey/affiche_originale.jpg (« Promotion de fin d'année des maillots », template criard surchargé : 10 maillots de vrais clubs et sélections, rubans, bonnet de Noël, ballon, 4 coches, 3 slogans).
+- Infos données par l'utilisateur : maillots à **4 000 F** l'article ; livraison **à partir de 1 000 F**. Sur l'affiche : contact 657 32 07 23 (indicatif +237 à confirmer), livraison possible partout à Douala.
+- Étape 1 : créer son LOGO (nom : « Gabby Jersey »). Ensuite, refaire l'affiche.
+- Prudence : ne pas reproduire d'écussons ni de logos de clubs ou de sponsors dans son logo.
+- Logos v1 : 3 pistes sur une planche → livrables/GABBY_logos_pistes_v1.png (source gabby-jersey/logos_v1.html). Palette proposée (couleurs NON données par le client) : vert foncé #0B3D2C, crème #F4F1E8, jaune #F6C700.
+  - A « Le dos de maillot » : GABBY en arc comme un nom floqué, monogramme GJ en lettres universitaires (Graduate) avec double contour jaune, JERSEY espacé.
+  - B « L'écusson » : écusson original (pas un club réel), étoile, GJ, DOUALA, bandeau GABBY JERSEY.
+  - C « Le maillot-icône » : silhouette de maillot avec un G, plus le mot-symbole GABBY / JERSEY en Teko.
+  - Polices installées sans --save : @fontsource/graduate, teko, saira-stencil-one. En attente du choix de l'utilisateur.
