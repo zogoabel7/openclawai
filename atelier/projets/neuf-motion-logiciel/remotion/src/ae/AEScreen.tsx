@@ -2,7 +2,7 @@ import React from "react";
 import { Img, staticFile } from "remotion";
 import { DrawCtx, Box, Tx, Pop, Wipe } from "./draw";
 import * as I from "./icons";
-import { G, LAYERS, Etat, rx, viewerSrc, compCX, compCY, GR, gX, gY, vit } from "./etat";
+import { G, Etat, rx, viewerSrc, compCX, compCY, GR, gX, gY, vit, CHEMIN, citronAt } from "./etat";
 import { UI, MONO } from "../fonts";
 import { clamp, pad, tc } from "../lib";
 
@@ -21,18 +21,19 @@ const Tab: React.FC<{ x: number; y: number; label: string; active?: boolean; men
 );
 
 // ---------- viewer (la composition) ----------
-const Viewer: React.FC<{ e: Etat; f: number; hiRes: boolean; nForce?: number }> = ({ e, f, hiRes, nForce }) => {
-  const v = viewerSrc(e, f, nForce);
+const Viewer: React.FC<{ e: Etat; f: number; node?: React.ReactNode }> = ({ e, f, node }) => {
+  const v = viewerSrc(e, f);
   const { compX: x, compY: y, compW: w, compH: h } = G;
   const src = (dir: string, n: number) =>
     staticFile(`coca/${dir === "final" ? "final" : dir}/${pad(Math.max(0, Math.min(191, n)), 3)}.jpg`);
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", background: "#000" }}>
-      {v.dir === "brut" && <Img src={src("brut", v.n)} style={{ position: "absolute", width: w, height: h }} />}
-      {(v.dir === "etal" || (v.dir === "brut" && v.grade > 0)) && (
+      {node}
+      {!node && v.dir === "brut" && <Img src={src("brut", v.n)} style={{ position: "absolute", width: w, height: h, filter: "saturate(0.5) contrast(0.8) brightness(1.07)" }} />}
+      {!node && (v.dir === "etal" || (v.dir === "brut" && v.grade > 0)) && (
         <Img src={src("etal", v.n)} style={{ position: "absolute", width: w, height: h, opacity: v.dir === "etal" ? 1 : v.grade }} />
       )}
-      {v.dir === "final" && <Img src={src("final", v.n)} style={{ position: "absolute", width: w, height: h }} />}
+      {!node && v.dir === "final" && <Img src={src("final", v.n)} style={{ position: "absolute", width: w, height: h }} />}
       {/* calques de texte (PNG plein cadre 1080×1920, réduits à 25 %) */}
       {v.dir === "etal" && v.typed.length === 4 && (
         <Img src={staticFile("texte/l1.png")} style={{ position: "absolute", width: w, height: h }} />
@@ -42,18 +43,45 @@ const Viewer: React.FC<{ e: Etat; f: number; hiRes: boolean; nForce?: number }> 
           <Img key={k} src={staticFile(`texte/${k}.png`)} style={{ position: "absolute", width: w, height: h }} />
         ))}
       {/* frappe au clavier du premier calque de texte */}
-      {v.dir === "etal" && v.typed.length < 4 && f >= 189 && (
+      {v.dir === "etal" && v.typed.length < 4 && f >= 216 && (
         <div style={{ position: "absolute", right: 70 * 0.25, top: 150 * 0.25 - 4, fontFamily: "Montserrat", fontWeight: 800, fontSize: 172 * 0.25, color: "#fff", lineHeight: 1, display: "flex", alignItems: "center" }}>
           {v.typed}
           <span style={{ display: "inline-block", width: 1.5, height: 40, background: "#fff", marginLeft: 1, opacity: Math.floor(f / 3) % 2 ? 1 : 0.15 }} />
         </div>
       )}
       {/* boîte du calque sélectionné pendant la frappe */}
-      {v.dir === "etal" && f >= 189 && f < 199 && (
+      {v.dir === "etal" && f >= 216 && f < 227 && (
         <div style={{ position: "absolute", left: 560 * 0.25, top: 146 * 0.25, width: 452 * 0.25, height: 180 * 0.25, border: "1px solid #e04040" }} />
       )}
-      {hiRes && null}
+      {/* trajectoire du citron : chemin de mouvement en pointillés, images clés, boîte du calque */}
+      {e.chemin > 0 && <Chemin e={e} />}
     </div>
+  );
+};
+
+const Chemin: React.FC<{ e: Etat }> = ({ e }) => {
+  const pts: string[] = [];
+  const nMax = 24 + (128 - 24) * e.chemin;
+  for (let n = 24; n <= nMax; n += 1) { const p = citronAt(n); pts.push(`${p.x * 0.25},${p.y * 0.25}`); }
+  const c = citronAt(e.cti);
+  const keys = [24, 48, 64, 96, 128];
+  return (
+    <svg width={270} height={480} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <polyline points={pts.join(" ")} fill="none" stroke="#e8e8e8" strokeWidth={1.1} strokeDasharray="1.2 2.6" />
+      {CHEMIN.filter(([n]) => n <= nMax).map(([n, px, py]) => <circle key={n} cx={px * 0.25} cy={py * 0.25} r={0.9} fill="#e8e8e8" />)}
+      {keys.filter((n) => n <= nMax).map((n) => {
+        const p = citronAt(n); const sel = e.kfCitSel && n === 64;
+        return <rect key={n} x={p.x * 0.25 - 3} y={p.y * 0.25 - 3} width={6} height={6} fill={sel ? "#ffffff" : "none"} stroke="#ffffff" strokeWidth={1} />;
+      })}
+      {e.kfCitSel && (() => { const p = citronAt(64); return (<>
+        <line x1={p.x * 0.25 - 16} y1={p.y * 0.25 + 5} x2={p.x * 0.25 + 16} y2={p.y * 0.25 - 5} stroke="#fff" strokeWidth={0.8} />
+        <circle cx={p.x * 0.25 - 16} cy={p.y * 0.25 + 5} r={1.8} fill="#fff" /><circle cx={p.x * 0.25 + 16} cy={p.y * 0.25 - 5} r={1.8} fill="#fff" />
+      </>); })()}
+      {/* boîte englobante du calque citron.png à l'image courante */}
+      <rect x={c.x * 0.25 - 24} y={c.y * 0.25 - 22} width={48} height={44} fill="none" stroke="#e6d84a" strokeWidth={0.9} />
+      {[[-24, -22], [24, -22], [-24, 22], [24, 22]].map(([dx, dy], i) => <rect key={i} x={c.x * 0.25 + dx - 1.6} y={c.y * 0.25 + dy - 1.6} width={3.2} height={3.2} fill="#e6d84a" />)}
+      <circle cx={c.x * 0.25} cy={c.y * 0.25} r={2.2} fill="none" stroke="#e6d84a" strokeWidth={0.8} />
+    </svg>
   );
 };
 
@@ -224,21 +252,23 @@ const Timeline: React.FC<{ e: Etat }> = ({ e }) => {
     out.push(<Tx key={"bt" + i} x={480 + i * 32} y={Y + 38} s={15} c={i === 4 && e.graph ? BLUE : "#b0b0b0"}>{b}</Tx>),
   );
   // règle temporelle
-  const a = z * 100;
+  const T = e.total;
+  const RX = (n: number) => rx(n, z, T);
+  const a = z * 0.52;
   out.push(<Box key="nav" x={G.rx0} y={Y + 30} w={G.rx1 - G.rx0} h={8} bg="#3a3a3a" line="#3a3a3a" />);
-  out.push(<div key="navsel" style={{ position: "absolute", left: G.rx0 + (a / 192) * (G.rx1 - G.rx0), top: Y + 30, width: (1 - a / 192) * (G.rx1 - G.rx0), height: 8, background: "#6a6a6a", borderRadius: 4 }} />);
+  out.push(<div key="navsel" style={{ position: "absolute", left: G.rx0 + a * (G.rx1 - G.rx0), top: Y + 30, width: (1 - a) * (G.rx1 - G.rx0), height: 8, background: "#6a6a6a", borderRadius: 4 }} />);
   out.push(<Box key="wa" x={G.rx0} y={Y + 42} w={G.rx1 - G.rx0} h={7} bg="#555" line="#555" />);
   if (e.cacheMax > 0)
-    out.push(<div key="cache" style={{ position: "absolute", left: Math.max(G.rx0, rx(60, z)), top: Y + 50, width: Math.max(0, rx(e.cacheMax, z) - Math.max(G.rx0, rx(60, z))), height: 3, background: "#39b54a" }} />);
+    out.push(<div key="cache" style={{ position: "absolute", left: G.rx0, top: Y + 50, width: Math.max(0, Math.min(G.rx1, RX(e.cacheMax)) - G.rx0), height: 3, background: "#39b54a" }} />);
   if (e.rendering) out.push(<div key="cache2" style={{ position: "absolute", left: G.rx0, top: Y + 50, width: G.rx1 - G.rx0, height: 3, background: "#39b54a" }} />);
-  for (let s = 0; s <= 8; s++) {
+  for (let s = 0; s <= T / 24; s += T > 300 ? 2 : 1) {
     const n = s * 24;
-    const x = rx(n, z);
+    const x = RX(n);
     if (x < G.rx0 - 1 || x > G.rx1 + 1) continue;
     out.push(<Tx key={"r" + s} x={x + 3} y={Y + 55} s={11} c="#a8a8a8">{s === 0 ? "0s" : pad(s) + "s"}</Tx>);
   }
-  for (let n = 0; n <= 192; n += 6) {
-    const x = rx(n, z);
+  for (let n = 0; n <= T; n += T > 300 ? 24 : 6) {
+    const x = RX(n);
     if (x < G.rx0 || x > G.rx1) continue;
     out.push(<div key={"tk" + n} style={{ position: "absolute", left: x, top: Y + (n % 24 ? 62 : 54), width: 1, height: n % 24 ? 6 : 14, background: "#707070" }} />);
   }
@@ -251,13 +281,13 @@ const Timeline: React.FC<{ e: Etat }> = ({ e }) => {
   out.push(<Tx key="hn" x={104} y={G.rowY - 16} s={11.5} c={DIM}>#</Tx>);
 
   // calques présents (le plus récent en haut)
-  const present = LAYERS.filter((l) => e.f >= l.born);
+  const present = e.layers.filter((l) => e.meta || e.f >= l.born);
   let y = G.rowY;
   let idx = 1;
   // zone graphique (éditeur de graphiques) à la place des barres
   const graphRows = e.graph;
   present.forEach((l) => {
-    const sel = e.selLayer === l.id;
+    const sel = e.selLayer === l.id || (e.meta && l.kind !== "audio" && e.cti >= l.in && e.cti < l.out && l.id !== "m9" && (l.id === "m3" || l.id === "m6" || l.id === "m8" || l.id === "m7" || l.id === "m2"));
     const pop = Math.min(1, (e.f - l.born + 1) / 2);
     out.push(
       <div key={"row" + l.id} style={{ position: "absolute", left: 4, top: y, width: 1912, height: G.rowH, background: sel ? "#353a42" : idx % 2 ? "#262626" : "#242424", borderBottom: "1px solid #1d1d1d", opacity: pop }} />,
@@ -265,7 +295,7 @@ const Timeline: React.FC<{ e: Etat }> = ({ e }) => {
     out.push(<Pop key={"ic" + l.id} x={10} y={y + 3}><I.Eye x={10} y={y + 3} s={0.9} />{l.kind === "video" && <I.Speaker x={28} y={y + 3} s={0.9} />}</Pop>);
     out.push(<div key={"lab" + l.id} style={{ position: "absolute", left: 86, top: y + 6, width: 10, height: 10, background: l.label }} />);
     out.push(<Tx key={"n" + l.id} x={104} y={y + 5} c={TXT} noDraw>{String(idx)}</Tx>);
-    const Ic = l.kind === "video" ? I.Film : l.kind === "adj" ? I.Adj : l.kind === "img" ? I.Img : I.TIcon;
+    const Ic = l.kind === "video" ? I.Film : l.kind === "adj" ? I.Adj : l.kind === "img" ? I.Img : l.kind === "comp" ? I.Comp : l.kind === "audio" ? I.Speaker : I.TIcon;
     out.push(<div key={"ty" + l.id}><Ic x={124} y={y + 3} s={0.9} /></div>);
     out.push(<Tx key={"nm" + l.id} x={146} y={y + 5} c={sel ? "#ffffff" : TXT} w={sel ? 600 : 400} noDraw>{l.name}</Tx>);
     out.push(<Tx key={"sw" + l.id} x={330} y={y + 5} s={10.5} c="#9a9a9a" font={MONO} noDraw>{l.kind === "adj" ? "⊕ · ╲ fx · · ⬡" : l.kind === "text" ? "⊕ ✱ ╲ · · · ·" : "⊕ · ╲ · · · ·"}</Tx>);
@@ -274,7 +304,7 @@ const Timeline: React.FC<{ e: Etat }> = ({ e }) => {
     out.push(<Tx key={"pr" + l.id} x={600} y={y + 5} c={DIM} noDraw>◎  Aucun ▾</Tx>);
     // barre de durée du calque
     if (!graphRows) {
-      const x0 = Math.max(G.rx0, rx(l.in, z)), x1 = Math.min(G.rx1, rx(l.out, z));
+      const x0 = Math.max(G.rx0, RX(l.in)), x1 = Math.min(G.rx1, RX(l.out));
       if (x1 > x0)
         out.push(<div key={"bar" + l.id} style={{ position: "absolute", left: x0, top: y + 3, width: (x1 - x0) * pop, height: G.rowH - 6, background: l.label, opacity: sel ? 0.95 : 0.72, borderRadius: 1 }} />);
     }
@@ -282,7 +312,8 @@ const Timeline: React.FC<{ e: Etat }> = ({ e }) => {
     idx++;
     // propriétés dépliées
     if (e.twirl === l.id) {
-      const props = l.id === "v2" ? [["Remappage temporel", "0:00:02:03"]] : [["Position", "540,0 , 236,0"]];
+      const cp = citronAt(e.cti);
+      const props = l.id === "v2" ? [["Remappage temporel", "0:00:02:03"]] : l.id === "cit" ? [["Position", `${cp.x.toFixed(1).replace(".", ",")} , ${cp.y.toFixed(1).replace(".", ",")}`]] : [["Position", "540,0 , 236,0"]];
       props.forEach(([p, val]) => {
         out.push(<div key={"pr" + p} style={{ position: "absolute", left: 4, top: y, width: 1912, height: G.rowH, background: "#232323", borderBottom: "1px solid #1d1d1d" }} />);
         out.push(<I.Stopwatch key={"sw" + p} x={150} y={y + 3} s={0.9} on />);
@@ -291,9 +322,9 @@ const Timeline: React.FC<{ e: Etat }> = ({ e }) => {
         out.push(<Tx key={"kn" + p} x={100} y={y + 4} c="#b0b0b0" s={12} noDraw>◀ ◆ ▶</Tx>);
         if (!graphRows && l.kf) {
           l.kf.forEach((k, j) => {
-            const x = rx(k, z);
+            const x = RX(k);
             if (x < G.rx0 || x > G.rx1) return;
-            const sel2 = e.kfSel && l.id === "l1";
+            const sel2 = (e.kfSel && l.id === "l1") || (e.kfCitSel && l.id === "cit" && k === 64);
             out.push(<Kf key={"kf" + j} x={x} y={y + 11} sel={sel2} ease={e.kfEase && l.id === "l1"} />);
           });
         }
@@ -303,7 +334,7 @@ const Timeline: React.FC<{ e: Etat }> = ({ e }) => {
   });
   if (graphRows) out.push(<Graphe key="graph" e={e} />);
   // tête de lecture (CTI)
-  const xc = rx(e.cti, z);
+  const xc = RX(e.cti);
   out.push(<div key="cti" style={{ position: "absolute", left: xc, top: Y + 30, width: 1, height: 1052 - (Y + 30), background: BLUE }} />);
   out.push(
     <svg key="ctih" style={{ position: "absolute", left: xc - 7, top: Y + 30 }} width={15} height={26} viewBox="0 0 15 26">
@@ -371,7 +402,6 @@ const Graphe: React.FC<{ e: Etat }> = ({ e }) => {
     </>
   );
 };
-const lerpN = (a: number, b: number, u: number) => a + (b - a) * u;
 
 // ---------- file d'attente de rendu ----------
 const FileRendu: React.FC<{ e: Etat }> = ({ e }) => {
@@ -417,7 +447,7 @@ const FileRendu: React.FC<{ e: Etat }> = ({ e }) => {
 };
 
 // ---------- écran complet ----------
-export const AEScreen: React.FC<{ e: Etat; f: number; draw: number; hiRes?: boolean; nForce?: number }> = ({ e, f, draw, hiRes = false, nForce }) => {
+export const AEScreen: React.FC<{ e: Etat; f: number; draw: number; viewerNode?: React.ReactNode }> = ({ e, f, draw, viewerNode }) => {
   const menus = ["Fichier", "Édition", "Composition", "Calque", "Effet", "Animation", "Affichage", "Fenêtre", "Aide"];
   const tools = ["home", "sel", "hand", "zoom", "rot", "cam", "anchor", "rect", "pen", "text", "brush", "stamp", "eraser", "roto", "puppet"];
   return (
@@ -432,7 +462,7 @@ export const AEScreen: React.FC<{ e: Etat; f: number; draw: number; hiRes?: bool
         {menus.map((m, i) => (
           <Tx key={m} x={38 + menus.slice(0, i).reduce((s, w) => s + w.length * 7.2 + 18, 0)} y={8} s={13} c="#cdcdcd">{m}</Tx>
         ))}
-        <Tx x={960} y={8} s={12.5} c="#8f8f8f" style={{ transform: "translateX(-50%)" }}>Adobe After Effects 2026 - /Projets/NEUF/NEUF_citron_FR.aep *</Tx>
+        <Tx x={960} y={8} s={12.5} c="#8f8f8f" style={{ transform: "translateX(-50%)" }}>{e.meta ? "Adobe After Effects 2026 - /Projets/NEUF/NEUF_video_24s.aep" : "Adobe After Effects 2026 - /Projets/NEUF/NEUF_citron_FR.aep *"}</Tx>
         {/* barre d'outils */}
         <Box x={0} y={28} w={1920} h={34} bg="#212121" line="#2a2a2a" />
         {tools.map((k, i) => {
@@ -462,13 +492,13 @@ export const AEScreen: React.FC<{ e: Etat; f: number; draw: number; hiRes?: bool
         {/* panneau central : Composition */}
         <Box x={338} y={66} w={1240} h={574} bg={PANEL} line="#363636" />
         <Box x={338} y={66} w={1240} h={28} bg={STRIP} line="#2a2a2a" />
-        <Tab x={352} y={68} label="Composition CITRON_FR_8s" active menu focus />
+        <Tab x={352} y={68} label={"Composition " + e.comp} active menu focus />
         <Tab x={582} y={68} label="Calque (sans)" />
         <Tab x={686} y={68} label="Métrage (sans)" />
         <Box x={346} y={98} w={110} h={18} bg="#2d2d2d" line="#3a3a3a" r={9} />
-        <Tx x={358} y={101} s={11.5} c="#d0d0d0">CITRON_FR_8s</Tx>
+        <Tx x={358} y={101} s={11.5} c="#d0d0d0">{e.comp}</Tx>
         <Box x={340} y={118} w={1236} h={494} bg="#1a1a1a" line="#1a1a1a" />
-        <Viewer e={e} f={f} hiRes={hiRes} nForce={nForce} />
+        <Viewer e={e} f={f} node={viewerNode} />
         {/* barre du viewer */}
         <Box x={338} y={614} w={1240} h={26} bg="#202020" line="#2a2a2a" />
         {([[350, "25 % ▾"], [420, "⊞"], [452, tc(e.cti)], [560, "📷"], [592, "Complète ▾"], [690, "▦"], [720, "▩"], [756, "Caméra active ▾"], [880, "1 vue ▾"], [960, "⊙"], [990, "+0,0"]] as [number, string][]).map(([x, l]) => (
@@ -480,7 +510,7 @@ export const AEScreen: React.FC<{ e: Etat; f: number; draw: number; hiRes?: bool
         {/* timeline / file d'attente de rendu */}
         <Box x={4} y={644} w={1912} h={432} bg={PANEL} line="#363636" />
         <Box x={4} y={644} w={1912} h={28} bg={STRIP} line="#2a2a2a" />
-        <Tab x={18} y={646} label="× CITRON_FR_8s" active={e.bottomTab === "tl"} menu={e.bottomTab === "tl"} focus />
+        <Tab x={18} y={646} label={"× " + e.comp} active={e.bottomTab === "tl"} menu={e.bottomTab === "tl"} focus />
         <Tab x={170} y={646} label="File d'attente de rendu" active={e.bottomTab === "rq"} menu={e.bottomTab === "rq"} focus />
         <Wipe x={4} y={672} w={1912} h={404}>{e.bottomTab === "tl" ? <Timeline e={e} /> : <FileRendu e={e} />}</Wipe>
 
@@ -498,7 +528,7 @@ export const AEScreen: React.FC<{ e: Etat; f: number; draw: number; hiRes?: bool
 // curseur (dessiné au-dessus, dans les coordonnées de l'écran AE)
 export const Cursor: React.FC<{ e: Etat; o?: number }> = ({ e, o = 1 }) => (
   <div style={{ position: "absolute", left: e.cur.x, top: e.cur.y, opacity: o, filter: "drop-shadow(0 2px 3px rgba(0,0,0,.45))" }}>
-    {e.cur.ibeam ? <I.IBeam /> : <I.Arrow press={e.cur.press} />}
+    <div style={{ transform: "scale(1.45)", transformOrigin: "0 0" }}>{e.cur.ibeam ? <I.IBeam /> : <I.Arrow press={e.cur.press} />}</div>
   </div>
 );
 

@@ -885,3 +885,11 @@
     - arrivée en accordéon avec écrasements ;
     - le F percuté vacille et tombe à 58°, avec contact au sol calculé sur la forme réelle du glyphe, plus de la poussière ;
     - N et E sautent par-dessus U pour le relever ; U se détourne.
+- **Retour utilisateur sur la v1** : on ne comprend pas que toute la vidéo est une animation ; les bruitages font trop générique, il faut une vraie musique ; accroche notée 5/10 ; montage rapide trop léger, on ne comprend pas ce qui se passe. Il a validé la direction v2 et la génération ElevenLabs (« Oui lance tout, musique et bruitages »).
+- **Vidéo complète v2 livrée** : `livrables/NEUF_motion_complet_24s_v2.mp4` (24 s, son −14,4 LUFS, pic −1,1 dBFS).
+  - Accroche : l'image la plus forte de la pub et « Personne n'a filmé ça. ». Une bande de timeline AE attrape l'image et la rembobine, avec le vrai son de la pub joué à l'envers. L'image se replie, puis le logo s'écrase.
+  - Montage : 6 étapes légendées en haut (« On importe les plans. », « On règle la vitesse. », « On anime le citron. » avec la trajectoire du citron, « On étalonne. » avec le plan brut affiché en look log, « On pose le texte. », « On lance le rendu. »).
+  - Révélation : recul jusqu'à la vraie composition `NEUF_VIDEO_24s`, dont la timeline liste les calques de cette vidéo. La tête de lecture rembobine toute la vidéo dans le viewer, qui contient la scène elle-même. Textes : « Tout ce que tu viens de voir… / …même le logiciel, c'est une animation. »
+  - Son : `audio/son_v2.py`, avec musique Afro-house et 10 bruitages ElevenLabs (`audio/el/`, 1 400 crédits). La musique entre sur l'impact du logo, baisse sous la pub et se coupe pendant la révélation. Le rembobinage fait entendre la vraie bande-son jouée à l'envers en accéléré. Compression + loudnorm + limiteur.
+  - Limites connues : l'écran AE de la révélation est petit en 9:16 (calques peu lisibles sur téléphone). La musique est une boucle régulière, sans vraie cassure : la dynamique vient du mixage.
+  - Rendu : lancer les `remotion still` en parallèle fait planter le cache Rspack. Faire `npx remotion bundle --out-dir=…` une fois, puis rendre les images depuis ce dossier.

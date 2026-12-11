@@ -70,19 +70,20 @@ export const tc = (frame: number) => {
 // Timeline globale de la vidéo (images à 24 i/s), 24 s = 576 images
 export const TL = {
   total: 576,
-  hook: 0,
-  logoIn: 25, // le logo arrive de très près (3,6×)
-  logoLand: 32, // impact
-  slash: 39, // la barre tranche
-  split: 44, // le logo s'ouvre
-  drawStart: 46, // le logiciel se dessine dans la fente
-  drawEnd: 92,
-  montage: 92,
-  dive: 226, // plongée dans le viewer
-  plein: 244, // rendu final plein écran
-  reveal: 390, // recul : écran After Effects complet en 16:9
-  undraw: 428,
-  zoomOut: 442,
-  logoAnim: 452,
-  fin: 516, // message final
+  rewind: 12, // la tête de lecture attrape l'accroche et rembobine
+  collapse: 25,
+  logoIn: 30, // le logo arrive de très près (3,6×)
+  logoLand: 37, // impact
+  slash: 44, // la barre tranche
+  split: 48, // le logo s'ouvre
+  drawStart: 50, // le logiciel se dessine dans la fente
+  drawEnd: 84,
+  montage: 84,
+  dive: 246, // plongée dans le viewer
+  plein: 262, // rendu final plein écran
+  meta: 406, // recul : la vraie composition de la vidéo
+  metaRewind: 418,
+  metaZoom: 450,
+  logoAnim: 466,
+  fin: 528, // message final
 };
