@@ -13,4 +13,4 @@ for i,(k,s,e,o) in enumerate(parts):
     f.append(f'[{k}:a]atrim={s:.4f}:{e:.4f},asetpts=PTS-STARTPTS,atempo={(e-s)/o:.4f}[s{i}]'); lab.append(f'[s{i}]')
 f.append(''.join(lab)+f'concat=n={len(lab)}:v=0:a=1,afade=t=out:st={d["n"]/24-0.6:.3f}:d=0.6[a]')
 subprocess.run(['ffmpeg','-v','error','-y','-i','scene_citron_v2.mp4','-i','scene_citron_B.mp4','-i','video_tmp.mp4',
- '-filter_complex',';'.join(f),'-map','2:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','scene_citron_rendu_v2.mp4'],check=True)
+ '-filter_complex',';'.join(f),'-map','2:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest',__import__('sys').argv[1]],check=True)
