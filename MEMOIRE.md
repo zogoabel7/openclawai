@@ -862,3 +862,9 @@
   - `texte/texte_fr.html` + `texte/calques.js` (NODE_PATH=/opt/node-tools/node_modules) : calques transparents. Texte : VRAI (blanc) / GOÛT. / ZÉRO (noir) / COMPROMIS. (blanc) ; — FRAÎCHEUR CITRON. / 100 % TOI. ; logo Coca-Cola extrait de l'affiche (`logo_coca_alpha.png`) + ZÉRO SUCRE ; icônes FRAÎCHEUR CITRON | ZÉRO SUCRE | VRAI GOÛT ; SAVOURE L'INSTANT (traduction de « Taste the Feeling », à valider).
   - `rendu_final_fr.py` : vitesses rotation ×1,9, chute ×2,3, choc ×1,15, sommet ×4, pressage et explosion ×1,45, retombée ×2,4, fin ×1,6 ; texte qui monte ligne à ligne depuis 5,2 s (masque, 9 images par ligne, décalage 3 images) ; étalonnage puis texte puis vignette et grain.
 - Restes connus : fragments minuscules des mots espagnols au bord gauche sur 2-3 images de la rotation ; la peau du citron ne se plie pas.
+
+## Vidéo motion complète (déc. 2026) : outils
+- Skills installés dans le dépôt (`.claude/skills/`, 38) : find-skills, les 14 skills Remotion officiels, iart-ai (motion-design-skills : after-effects, animation-principles, beat-sync-editing, logo-animation, motion-art-direction, shot-composition, color-motion, motion-background, remotion-video ; kinetic-typography ; tiktok-video-skills : short-form-video… ; ad-video-skills), LottieFiles motion-design, mattypark motion-video-director, VisualxIntelligence (claude-motion-motion-design, -review-loop, -sound-design, motionmaxxing).
+- `npx skills find` ne marche pas ici (skills.sh bloqué par le proxy) : chercher sur le web (Exa/Tavily), puis `npx --yes skills add <owner/repo> -a claude-code -y`.
+- Licence Remotion : gratuite jusqu'à 3 personnes.
+- Projet Remotion : `atelier/projets/neuf-motion-logiciel/remotion/`. Images de la scène citron exportées par `gemini_video/export_remotion.py` dans `public/coca/{brut,etal,final}` (non versionnées).
