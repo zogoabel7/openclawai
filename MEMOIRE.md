@@ -831,3 +831,4 @@
 - Photo ChatGPT (`atelier/projets/gabby-jersey/photo_chatgpt.png`), PSG Third 2026-27, vue de dessus, sol outremer. Détourage rembg → `sujet.png`.
 - `affiche_v1.html` → `livrables/GABBY_affiche_v1.png` : « TU ATTENDS / QUOI ? » rose Teko derrière le sujet, étiquette citron « LE MAILLOT 4 000 F », logo A en bas à gauche, « Livraison dès 1 000 F partout à Douala », « ÉCRIS AU +237 657 32 07 23 ».
 - À confirmer : 4 000 F pour tous les maillots ? Livraison seulement à Douala ?
+- **v2** (`affiche_v2.html` → `livrables/GABBY_affiche_v2.png`) : titre plus gros (215/236 px) et plus bas, les cheveux mordent « ATTENDS », l'épaule mord « QUOI » ; scotch translucide à bords déchirés ; grain (feTurbulence en overlay) ; micro-mention « PSG · THIRD 26/27 » + filet citron. Leçon : vérifier que la tête ne mange pas une lettre clé (1er essai : « QUO »).
