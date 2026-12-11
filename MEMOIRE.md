@@ -913,3 +913,4 @@
   - `… recupere`.
 - Réseau : huggingface.co et download.blender.org bloqués ici → poids des modèles uniquement sur Colab.
 - Pas encore fait : phase 5 (projet test de 15 s).
+- Branche `neuf-gpu` créée avec l'accord de l'utilisateur (boîte aux lettres Colab, clone local `~/neuf-boite`). Premiers travaux déposés pour valider la chaîne : `test` (aller-retour sans GPU) et `rife` ×2 sur 1 s de la canette qui tourne (vérifie que Vulkan voit le T4). Après le lancement Colab : `python3 atelier/outils/neuf_gpu.py recupere`.
