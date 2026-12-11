@@ -833,3 +833,4 @@
 - À confirmer : 4 000 F pour tous les maillots ? Livraison seulement à Douala ?
 - **v2** (`affiche_v2.html` → `livrables/GABBY_affiche_v2.png`) : titre plus gros (215/236 px) et plus bas, les cheveux mordent « ATTENDS », l'épaule mord « QUOI » ; scotch translucide à bords déchirés ; grain (feTurbulence en overlay) ; micro-mention « PSG · THIRD 26/27 » + filet citron. Leçon : vérifier que la tête ne mange pas une lettre clé (1er essai : « QUO »).
 - Gabby confirme : **toutes les tailles** disponibles. **v3** (`affiche_v3.html` → `livrables/GABBY_affiche_v3.png`) : « TOUTES LES TAILLES » ajouté sur l'étiquette prix, sous un filet bleu. Toujours à confirmer : 4 000 F pour tous les maillots ? livraison seulement à Douala ?
+- **v4** (`affiche_v4.html` → `livrables/GABBY_affiche_v4.png`) : « PSG · THIRD 26/27 » retiré à la demande de l'utilisateur, remplacé par la phrase « Ton club. / Ta taille. / Ton prix. » (Teko 40 px blanc, « Ton prix » en citron, filet citron).

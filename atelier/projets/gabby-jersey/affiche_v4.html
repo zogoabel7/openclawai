@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:V;src:url(../../tools/node_modules/@fontsource/graduate/files/graduate-latin-400-normal.woff2)}
+@font-face{font-family:T;font-weight:700;src:url(../../tools/node_modules/@fontsource/teko/files/teko-latin-700-normal.woff2)}
+@font-face{font-family:T;font-weight:600;src:url(../../tools/node_modules/@fontsource/teko/files/teko-latin-600-normal.woff2)}
+@font-face{font-family:PM;src:url(../../tools/node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:J;font-weight:700;src:url(../../tools/node_modules/@fontsource/jost/files/jost-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--b:#2433B5;--r:#FF7AC1;--l:#CBFF33}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:J;background:#2433B5}
+.ab{position:absolute}
+.titre{font-family:T;font-weight:700;color:var(--r);line-height:.8;letter-spacing:1px}
+.tag{background:var(--l);color:var(--b);transform:rotate(-7deg);padding:18px 26px 12px;box-shadow:6px 10px 18px rgba(0,0,0,.35)}
+.scotch{position:absolute;width:150px;height:44px;top:-22px;left:50%;transform:translateX(-50%) rotate(5deg);
+background:linear-gradient(100deg,rgba(255,255,240,.28),rgba(255,255,255,.5) 30%,rgba(240,240,225,.32) 55%,rgba(255,255,255,.45) 80%,rgba(255,255,240,.3));
+clip-path:polygon(0 4%,3% 0,6% 6%,9% 1%,12% 5%,15% 0,85% 2%,88% 0,91% 5%,94% 1%,97% 6%,100% 2%,100% 96%,97% 100%,94% 94%,91% 99%,88% 95%,85% 100%,15% 97%,12% 100%,9% 95%,6% 99%,3% 94%,0 98%);
+box-shadow:inset 0 0 6px rgba(255,255,255,.4);backdrop-filter:blur(.6px) brightness(1.08)}
+.scotch:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(92deg,transparent 0 9px,rgba(255,255,255,.18) 9px 10px,transparent 10px 23px)}
+.micro{font-family:T;font-weight:600;color:#fff;letter-spacing:3px;text-transform:uppercase;line-height:1}
+.f{color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+</style></head><body>
+<img class="ab" src="photo_1080.png" style="left:0;top:0;width:1080px;height:1350px">
+<!-- titre derrière le sujet -->
+<div class="ab titre" style="left:0;right:0;top:40px;text-align:center;font-size:215px;letter-spacing:-1px">TU ATTENDS</div>
+<div class="ab titre" style="left:14px;top:240px;font-size:236px;letter-spacing:-2px">QUOI</div>
+<div class="ab titre" style="left:760px;top:228px;font-size:268px">?</div>
+<img class="ab" src="sujet.png" style="left:0;top:0;width:1080px;height:1350px">
+
+<!-- étiquette prix -->
+<div class="ab tag" style="right:44px;top:965px;white-space:nowrap"><div class="scotch"></div>
+ <div style="font-family:T;font-weight:600;font-size:28px;letter-spacing:3px;line-height:1">LE MAILLOT</div>
+ <div style="font-family:T;font-weight:700;font-size:96px;line-height:.85">4 000 F</div>
+ <div style="font-family:T;font-weight:600;font-size:30px;letter-spacing:3px;line-height:1;margin-top:6px;border-top:2px solid var(--b);padding-top:6px">TOUTES LES TAILLES</div>
+</div>
+
+<!-- logo + livraison (bas gauche) -->
+<svg class="ab" style="left:22px;top:900px" width="250" height="250" viewBox="0 0 460 460"><defs><path id="a1" d="M60 190 Q230 90 400 190"/></defs>
+ <text font-family="V" font-size="62" fill="#FFFFFF" letter-spacing="6" text-anchor="middle"><textPath href="#a1" startOffset="50%">GABBY</textPath></text>
+ <g font-family="V" font-size="210" text-anchor="middle"><text x="230" y="370" fill="none" stroke="#CBFF33" stroke-width="22" stroke-linejoin="round">GJ</text><text x="230" y="370" fill="none" stroke="#2433B5" stroke-width="10" stroke-linejoin="round">GJ</text><text x="230" y="370" fill="#FF7AC1">GJ</text></g>
+ <text x="230" y="425" font-family="T" font-weight="600" font-size="40" letter-spacing="16" fill="#CBFF33" text-anchor="middle">JERSEY</text></svg>
+<div class="ab f" style="left:44px;top:1160px;font-size:24px;line-height:1.25">Livraison<br><span style="font-family:T;font-size:46px;letter-spacing:0;color:var(--l)">dès 1 000 F</span><br>partout à Douala</div>
+
+<!-- contact (bas droite) -->
+<div class="ab f" style="right:36px;top:1246px;text-align:right">
+ <div style="font-size:22px;margin-bottom:6px">Écris au</div>
+ <div style="display:flex;align-items:center;gap:8px;font-size:28px;letter-spacing:.3px;color:var(--l)">
+ <svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="none" stroke="#CBFF33" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.6c.4 0 .8 0 1 .6l1.2 2.8c.1.4 0 .7-.2 1l-.9 1c-.2.2-.2.5 0 .8a9 9 0 0 0 4.2 3.7c.3.1.6.1.8-.1l1.1-1.3c.3-.3.6-.3.9-.2l2.7 1.3c.4.2.6.5.5.9-.2 1.5-1.5 2.6-3 2.6-4.9-.3-9.6-5-9.9-9.9 0-1.5 1.1-2.9 1.6-3.2z" fill="#CBFF33"/></svg>
+ +237 657 32 07 23</div></div>
+<!-- micro mention -->
+<div class="ab micro" style="left:44px;top:660px;font-size:40px;letter-spacing:2px;line-height:1.02">Ton club.<br>Ta taille.<br><span style="color:var(--l)">Ton prix.</span></div>
+<div class="ab" style="left:44px;top:792px;width:150px;height:3px;background:var(--l)"></div>
+<!-- grain -->
+<svg class="ab" style="left:0;top:0;mix-blend-mode:overlay;opacity:.55;pointer-events:none" width="1080" height="1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1350" filter="url(#g)"/></svg>
+</body></html>
