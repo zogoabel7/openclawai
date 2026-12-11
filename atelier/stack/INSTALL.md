@@ -13,8 +13,8 @@ Commande unique, relançable sans risque : `bash atelier/stack/install.sh`.
 | rclone | 1.60.1 | apt | `--version` | ✅ (aucun stockage distant configuré) |
 | exiftool | 12.76 | apt | `-ver` | ✅ |
 | venv Python `~/.venvs/neuf` | Python 3.13 ; OpenTimelineIO 0.18.1, pyloudnorm, soundfile, pyflakes | PyPI | imports | ✅ |
-| RIFE ncnn | 20221029 (modèles v4.6…) | GitHub releases | interpolation de 2 images de la pub sur Vulkan logiciel | ⏳ test refusé par le contrôle automatique de la session ; à relancer |
-| Real-ESRGAN ncnn | 0.2.5.0 (x4plus) | GitHub releases | agrandissement d'une image de la pub | ⏳ idem |
+| RIFE ncnn | 20221029 (modèles v4.6…) | GitHub releases | image intermédiaire entre 2 images de la canette qui tourne (720×1280), Vulkan logiciel | ✅ **14 s par image**, lettrage net, sans dédoublement. Utilisable ici pour quelques images ; sur Colab pour une séquence |
+| Real-ESRGAN ncnn | 0.2.5.0 (x4plus) | GitHub releases | agrandissement ×4 d'une image 720×1280 | ✅ mais **906 s par image** : inutilisable ici pour de la vidéo (192 images ≈ 48 h), donc à faire uniquement sur Colab. ⚠️ Il lisse le grain (aspect « plastique ») : remettre du grain après |
 
 Espace utilisé : environ 1 Go (dont 0,5 Go pour les binaires ncnn et leurs modèles). Il reste 46 Go libres.
 
