@@ -822,3 +822,5 @@
   - B « L'écusson » : écusson original (pas un club réel), étoile, GJ, DOUALA, bandeau GABBY JERSEY.
   - C « Le maillot-icône » : silhouette de maillot avec un G, plus le mot-symbole GABBY / JERSEY en Teko.
   - Polices installées sans --save : @fontsource/graduate, teko, saira-stencil-one. En attente du choix de l'utilisateur.
+- Le client choisit la **piste A** (dos de maillot) et veut du **bleu et du rose** ; à NEUF de trouver la 3e couleur qui UNIT les deux et CASSE les codes, en 60/30/10. Numéro confirmé : **+237 657 32 07 23**.
+- Palette proposée → livrables/GABBY_logo_A_couleurs_v1.png (source logo_A_couleurs.html) : **60 % bleu outremer #2433B5** (un bleu qui tire vers le violet, c'est le lien avec le rose), **30 % rose #FF7AC1**, **10 % citron acide #CBFF33** (la rupture). Logo : GABBY en blanc, GJ rose avec double contour citron, JERSEY en citron ; version sur fond rose (tout en bleu) ; avatar WhatsApp rond.
