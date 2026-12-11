@@ -896,3 +896,20 @@
 - **v3** (`livrables/NEUF_motion_complet_25s_v3.mp4`, 25,5 s, 612 images) : à la demande de l'utilisateur, la révélation « …même le logiciel, c'est une animation. » est allongée de 1,5 s pour laisser le temps de lire (TL : metaZoom 486, logoAnim 502, fin 564). Il aime bien la vidéo, mais **la musique n'est pas ce qu'il imaginait** : demander le style voulu avant toute nouvelle génération. Il reste environ 640 crédits ElevenLabs et la musique v2 en a coûté 900.
 - **Correction de l'étiquette dans le plan B** (retour de l'utilisateur : « quand le jus de citron fait vaciller la canette, les mots traduits ne bougent pas avec elle »). Le code supposait la canette immobile dans B, mais elle oscille de ±0,4° autour de sa base entre les images 96 et 170 (environ 4 px en haut dans la vidéo finale). Suivi par points (goodFeatures + LK aller-retour + RANSAC affine partielle, référence image 205 → `gemini_video/suivi_B.json`, lissé en 1-2-1), appliqué aux mots français, au masque d'effacement et au masque d'eau (référence recalée avant la différence). Livrables : `livrables/NEUF_coca_citron_FR_8s_v2.mp4` et `livrables/NEUF_motion_complet_25s_v4.mp4`. `export_remotion.py` et `son_v2.py` pointent désormais sur la pub v2.
 - ⚠️ Leçon : ne jamais supposer qu'un objet généré par l'IA reste immobile. Mesurer son mouvement (suivi par points) avant d'y coller un texte.
+
+## Stack vidéo NEUF 2.1 (11/12/2026)
+- L'utilisateur a fourni le prompt « NEUF VIDEO STUDIO 2.0 » (FFmpeg, MLT/Kdenlive, Remotion, Blender, Python, Colab). Demande : l'améliorer pour couvrir tous les problèmes de la pub Coca, installer ce qui tourne ici, mettre à jour le script Colab pour le GPU et envoyer le notebook.
+- Livrables :
+  - `atelier/stack/AUDIT.md` (phase 1) ;
+  - `atelier/stack/PROMPT_STACK_v2.md` (prompt amélioré avec un catalogue F1-F12 : problème Coca → outil → contrôle automatique) ;
+  - `atelier/stack/INSTALL.md` + `install.sh` ;
+  - `atelier/outils/NEUF_GPU.ipynb`.
+- **Blender est sur Colab, pas sur la machine** (correction de l'utilisateur).
+- Demande de l'utilisateur : « la seule chose que j'ai à faire c'est de démarrer la session Colab, plus à fournir de ligne ». D'où la boîte aux lettres GitHub, sur la branche `neuf-gpu` (dépôt public : lecture sans jeton ; renvoi avec le secret Colab GITHUB_TOKEN, créé une seule fois). L'ancien notebook à tunnel (`blender_colab.ipynb` + `colab3d.py`) est conservé mais remplacé.
+- Usage côté Claude :
+  - `python3 atelier/outils/neuf_gpu.py pack TYPE -i cle=fichier -p '{…}'` ;
+  - `… envoie job.zip` ;
+  - (l'utilisateur lance Colab) ;
+  - `… recupere`.
+- Réseau : huggingface.co et download.blender.org bloqués ici → poids des modèles uniquement sur Colab.
+- Pas encore fait : phase 5 (projet test de 15 s).
