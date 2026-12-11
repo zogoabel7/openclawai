@@ -9,3 +9,4 @@ out
 # Images extraites (régénérables par gemini_video/export_remotion.py)
 public/coca/
 public/logo/
+public/texte/

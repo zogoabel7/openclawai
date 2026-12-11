@@ -868,3 +868,20 @@
 - `npx skills find` ne marche pas ici (skills.sh bloqué par le proxy) : chercher sur le web (Exa/Tavily), puis `npx --yes skills add <owner/repo> -a claude-code -y`.
 - Licence Remotion : gratuite jusqu'à 3 personnes.
 - Projet Remotion : `atelier/projets/neuf-motion-logiciel/remotion/`. Images de la scène citron exportées par `gemini_video/export_remotion.py` dans `public/coca/{brut,etal,final}` (non versionnées).
+- **Vidéo complète v1 livrée** : `livrables/NEUF_motion_complet_24s_v1.mp4` (1080×1920, 24 i/s, 24 s, son −14 LUFS).
+  - Composition Remotion `Film` dans `atelier/projets/neuf-motion-logiciel/remotion/src/`.
+    - `Film.tsx` : scènes et caméra ; `ae/AEScreen.tsx` : écran After Effects 1920×1080 ; `ae/etat.ts` : gestes du montage, image par image ; `LogoAnim.tsx` : logo refait.
+  - Rendu : `npx remotion render Film out/image.mp4` (Chromium local configuré dans `remotion.config.ts`). Son : `python3 audio/son.py out/son.wav`, entièrement synthétisé, aucun crédit.
+  - Structure :
+    - 0–1 s : accroche « Comment on fait une animation ? » ;
+    - le logo s'écrase et souffle les mots, la barre tranche, le logo se fend ;
+    - le logiciel se dessine dans la fente ;
+    - montage AE : import, éditeur de graphiques (vitesse), balayage avec cache vert, calque d'effets + Lumetri, texte tapé, images clés + F9 (sablier), file de rendu ;
+    - plongée dans le viewer → pub citron plein écran (6,8 s) ;
+    - recul sur l'écran AE complet en 16:9 (« Tout ça ? / Une animation. »), le logiciel se défait ;
+    - logo animé ;
+    - « Ton affiche peut prendre vie. » + ÉCRIS AU +237 682 61 12 16, tenu 2 s.
+  - Logo refait à la demande de l'utilisateur (« améliorer l'animation du logo ») :
+    - arrivée en accordéon avec écrasements ;
+    - le F percuté vacille et tombe à 58°, avec contact au sol calculé sur la forme réelle du glyphe, plus de la poussière ;
+    - N et E sautent par-dessus U pour le relever ; U se détourne.
