@@ -928,3 +928,9 @@
 - En attente : choix de la cliente, puis livraison (SVG, PNG transparents, déclinaisons).
 - 12/12 retour cliente : **variante A retenue**. Signature en #7A2612 comme l'arbre et le nom (fond crème gardé) ; version inversée sur fond #7A2612 (la couleur des avatars) au lieu du brun très foncé. Le filet doré reste le seul accent or. Rendus : `rendus/planche_A_v2.png`, `A_lock.png`, `A_inv.png`.
 - 12/12 : ensemble agrandi ×1,55 sur les versions seules 1400×1400 et signature passée de 25 à 30 px (base) pour la lisibilité.
+
+## Cadeau : couverture magazine « SOLAIRE » pour Safoura (12/12/2026)
+- Amie de l'utilisateur (sœur de Gabby Jersey ; c'est Gabby qui a posté la photo en story). Ne vend rien : visuel cadeau. Ne PAS reprendre la phrase du frère (« fatigué d'elle »), décision de l'utilisateur.
+- Source : capture de story 720 px (`atelier/projets/safoura/safoura_crop.png`), détourée avec rembg isnet-general-use, agrandie x2 Lanczos. Photo d'origine demandée si possible (plus net).
+- `couverture.py` → `couverture_story.png` (1080×1920) et `couverture_post.png` (1080×1350). Fond vert du mur, titre SOLAIRE (DM Serif Display) derrière sa tête, nom en Cormorant italique, 3 petits titres, code-barres « Prix : inestimable ».
+- Accord de Safoura avant toute publication par NEUF.
