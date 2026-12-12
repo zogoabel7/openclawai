@@ -43,4 +43,7 @@ FFmpeg 6.1.1, Node 22.23, npm 10.9, Remotion 4.0.549 (projet `atelier/projets/ne
   - Testé ici avec PyTorch processeur (environnement temporaire de 5,7 Go, supprimé ensuite) : RIFE à environ 1 s par image, Real-ESRGAN x2 à environ 10 s par image 360×640, images propres.
 - Le notebook n'est plus qu'un **lanceur** : il télécharge `moteur/neuf_gpu_colab.py` depuis la branche `neuf-gpu` (API GitHub + jeton) à chaque ▶. `neuf_gpu.py envoie` publie le moteur à jour : plus jamais de notebook à retélécharger.
 - Testé ici (sans GPU, avec un faux dépôt local) : dépôt, exécution, renvoi, récupération, deux travaux d'affilée, lancement sans travail, découpage puis recollage d'un gros résultat, jeton absent de tous les fichiers. ✅
-- **Non testé : les travaux GPU eux-mêmes**, qui ne peuvent tourner qu'avec le T4. Ils passent l'analyse statique (pyflakes). À valider au premier lancement réel.
+- **Validés sur le T4 le 12/12** (moteur PyTorch, lanceur) :
+  - rife : 24 → 47 images en 36 s, contrôle 0 suspecte sur 23, lettrage net ;
+  - esrgan x2plus : 24 images → 1080×1920 en 75 s, écart réduit/original 2,1/255, bords et gouttes plus nets, grain un peu lissé.
+- Encore à valider sur le T4 : blender, propainter, lama, sam2, cotracker, whisper.
