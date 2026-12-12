@@ -927,3 +927,4 @@
 - `gen.py` génère 3 planches téléphone 1080×1920 + une comparaison (`rendus/`) : A Héritage (crème/Sienne #7A2612/or #A9823A, Cormorant Garamond), B Sceau (vert forêt #1F3B30/écorce #F2ECE0/cuivre #C9824F, Jost, signature en couronne), C Contemporain (papier/encre/rouge #C8361B, Manrope 800). Chaque planche : version principale, inversée, monochrome, avatars 180/96/48, palette 60/30/10.
 - En attente : choix de la cliente, puis livraison (SVG, PNG transparents, déclinaisons).
 - 12/12 retour cliente : **variante A retenue**. Signature en #7A2612 comme l'arbre et le nom (fond crème gardé) ; version inversée sur fond #7A2612 (la couleur des avatars) au lieu du brun très foncé. Le filet doré reste le seul accent or. Rendus : `rendus/planche_A_v2.png`, `A_lock.png`, `A_inv.png`.
+- 12/12 : ensemble agrandi ×1,55 sur les versions seules 1400×1400 et signature passée de 25 à 30 px (base) pour la lisibilité.

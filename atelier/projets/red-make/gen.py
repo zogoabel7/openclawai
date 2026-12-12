@@ -22,7 +22,7 @@ def A(fond,arb,txt,acc,s=1.0,tag=None):
  {arbre(330*s,arb)}
  <div style="width:{64*s}px;height:{1.5*s}px;background:{acc};margin-top:{14*s}px"></div>
  <div style="font:600 {78*s}px 'Cormorant Garamond';letter-spacing:.16em;margin-right:-.16em;color:{txt};line-height:1">RED-MAKE</div>
- <div style="font:italic 500 {25*s}px/1.3 'Cormorant Garamond';color:{tag};text-align:center;letter-spacing:.02em">{TAG1}<br>{TAG2}</div></div>'''
+ <div style="font:italic 500 {30*s}px/1.3 'Cormorant Garamond';color:{tag};text-align:center;letter-spacing:.02em">{TAG1}<br>{TAG2}</div></div>'''
 
 def B_sceau(d,arb,ring,acc):
     r=d/2; rt=r-d*0.085
@@ -128,7 +128,7 @@ def planche(k):
 
 def seul(k,which):
     v=V[k]; fond={'lock':v['fond'],'inv':v['inv_fond'],'mono':v['mono_fond']}[which]
-    return page(centre(v[which](1.0),fond,1400,1400),1400,1400,fond)
+    return page(centre(v[which](1.55 if k=='A' else 1.0),fond,1400,1400),1400,1400,fond)
 
 for k in V:
     (D/f'rendus/planche_{k}.html').write_text(planche(k))
