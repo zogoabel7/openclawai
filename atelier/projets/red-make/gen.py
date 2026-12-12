@@ -16,12 +16,13 @@ fonts=''.join(f'<link rel="stylesheet" href="{FS}{f}">' for f in
 TAG1,TAG2='Pour un management humain','épanouissant et efficace'
 
 # ---------- lockups ----------
-def A(fond,arb,txt,acc,s=1.0):
+def A(fond,arb,txt,acc,s=1.0,tag=None):
+    tag=tag or acc
     return f'''<div style="display:flex;flex-direction:column;align-items:center;gap:{18*s}px">
  {arbre(330*s,arb)}
  <div style="width:{64*s}px;height:{1.5*s}px;background:{acc};margin-top:{14*s}px"></div>
  <div style="font:600 {78*s}px 'Cormorant Garamond';letter-spacing:.16em;margin-right:-.16em;color:{txt};line-height:1">RED-MAKE</div>
- <div style="font:italic 500 {25*s}px/1.3 'Cormorant Garamond';color:{acc};text-align:center;letter-spacing:.02em">{TAG1}<br>{TAG2}</div></div>'''
+ <div style="font:italic 500 {25*s}px/1.3 'Cormorant Garamond';color:{tag};text-align:center;letter-spacing:.02em">{TAG1}<br>{TAG2}</div></div>'''
 
 def B_sceau(d,arb,ring,acc):
     r=d/2; rt=r-d*0.085
@@ -52,10 +53,10 @@ V={
    pal=[('#F4EEE3','Crème lin',60),('#7A2612','Terre de Sienne',30),('#A9823A','Or vieilli',10)],
    typo='Cormorant Garamond 600 · capitales espacées<br>Cormorant italique pour la signature',
    idee="L'arbre garde sa couleur terre d'origine, épuré. Un nom gravé comme sur une plaque de cabinet. Sobre, institutionnel, rassurant pour un DRH.",
-   lock=lambda s=1:A('#F4EEE3','#7A2612','#7A2612','#A9823A',s),
-   inv=lambda s=1:A('#3B140B','#F4EEE3','#F4EEE3','#C9A45A',s),
+   lock=lambda s=1:A('#F4EEE3','#7A2612','#7A2612','#A9823A',s,'#7A2612'),
+   inv=lambda s=1:A('#7A2612','#F4EEE3','#F4EEE3','#D9B56A',s,'#F4EEE3'),
    mono=lambda s=1:A('#fff','#1C1714','#1C1714','#1C1714',s),
-   inv_fond='#3B140B', mono_fond='#FFFFFF',
+   inv_fond='#7A2612', mono_fond='#FFFFFF',
    av=('#7A2612','#F4EEE3')),
  'B':dict(nom='Sceau',fond='#1F3B30',enc='#F2ECE0',acc='#C9824F',prim='#F2ECE0',
    pal=[('#1F3B30','Vert forêt',60),('#F2ECE0','Écorce claire',30),('#C9824F','Cuivre',10)],
