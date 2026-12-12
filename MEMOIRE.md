@@ -935,3 +935,4 @@
 - `couverture.py` → `couverture_story.png` (1080×1920) et `couverture_post.png` (1080×1350). Fond vert du mur, titre SOLAIRE (DM Serif Display) derrière sa tête, nom en Cormorant italique, 3 petits titres, code-barres « Prix : inestimable ».
 - Accord de Safoura avant toute publication par NEUF.
 - 12/12 : couverture validée par l'utilisateur (« On signe »).
+- Version signée NEUF (`couverture_neuf.py` → `couverture_story_neuf.png`, `couverture_post_neuf.png`) : typologo officiel (NE lavande, UF crème, barre Klein raccourcie) + « Visuels & motion design » + numéro. Story : en haut à droite au-dessus de la date ; post : colonne droite au-dessus du code-barres.
