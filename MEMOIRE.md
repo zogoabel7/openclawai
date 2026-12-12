@@ -98,7 +98,7 @@
 | **Arrdee Streaming** (story de Noël) | Livré : v2 | `livrables/Arrdee_Streaming_Noel_story_v2.png`, `atelier/projets/arrdee/` |
 | **Carelle Restaurant** (story) | Livré | `livrables/Carelle_Restaurant_story.png`, `atelier/projets/carelle/` |
 | **Bidi-Bidi** (recrutement, 4:5) | Livré, avec légende Facebook rédigée | `livrables/Bidi-Bidi_recrutement_4x5.png`, `atelier/projets/bidi/` |
-| **Avant/après** de démarchage (×3) | Livré en paysage et en version téléphone | `avant-apres/`, `atelier/projets/avant-apres/` |
+| **Avant/après** de démarchage (×3) + Gabby Jersey (12/12) | Livré en paysage et en version téléphone | `avant-apres/`, `atelier/projets/avant-apres/` |
 
 **Détails par projet :**
 
@@ -918,3 +918,4 @@
 - ⚠️ Leçon : un travail « réussi » ne veut rien dire sans contrôle automatique du contenu. Toujours vérifier les images produites.
 - 12/12, 2e lancement Colab : l'utilisateur a lancé un notebook modifié hors de mes fichiers (ancien moteur ncnn + `apt install libnvidia-gl-525`), pas le lanceur. Vulkan voit alors le T4 : RIFE ncnn est propre (0 image suspecte sur 46). Mais Real-ESRGAN ncnn a sorti 24 images NOIRES marquées OK. On garde le moteur PyTorch avec contrôles. Re-test du vrai moteur déposé (rife + esrgan).
 - ✅ 12/12, 3e lancement avec le vrai lanceur : RIFE 4.26 (cuda) et Real-ESRGAN x2plus (cuda) validés sur le T4, contrôles automatiques passés et images vérifiées à l'œil. Encore à valider : blender, propainter, lama, sam2, cotracker, whisper. Prochaine étape prévue : phase 5 (projet test de 15 s avec un élément Blender).
+- 12/12 : **avant/après Gabby Jersey** (affiche originale → v6 signée), même gabarit que Carelle, Bidi et Arrdee → `avant-apres/gabby_avant_apres.png` (1920×1200) et `avant-apres/gabby_avant_apres_mobile.png` (1080×1920). Sources : `atelier/projets/avant-apres/gabby.html` et `gabby_v.html`. Le numéro de Gabby est visible des deux côtés : demander son accord avant toute publication.
