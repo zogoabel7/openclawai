@@ -934,3 +934,4 @@
 - Source : capture de story 720 px (`atelier/projets/safoura/safoura_crop.png`), détourée avec rembg isnet-general-use, agrandie x2 Lanczos. Photo d'origine demandée si possible (plus net).
 - `couverture.py` → `couverture_story.png` (1080×1920) et `couverture_post.png` (1080×1350). Fond vert du mur, titre SOLAIRE (DM Serif Display) derrière sa tête, nom en Cormorant italique, 3 petits titres, code-barres « Prix : inestimable ».
 - Accord de Safoura avant toute publication par NEUF.
+- 12/12 : couverture validée par l'utilisateur (« On signe »).
