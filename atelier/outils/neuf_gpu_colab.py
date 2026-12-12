@@ -196,44 +196,6 @@ def entree(job, cle):
     return os.path.join(IN, job["inputs"][cle])
 
 
-def vulkan_nvidia():
-    """Les outils ncnn utilisent Vulkan : on installe le chargeur et on déclare le pilote NVIDIA."""
-    sh("apt-get -qq update && apt-get -qq install -y libvulkan1 > /dev/null", timeout=900)
-    icd = "/etc/vulkan/icd.d/nvidia_icd.json"
-    if not os.path.exists(icd) and not glob.glob("/usr/share/vulkan/icd.d/nvidia*.json"):
-        lib = (glob.glob("/usr/lib64-nvidia/libGLX_nvidia.so.0") + glob.glob("/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.0")
-               + ["libGLX_nvidia.so.0"])[0]
-        os.makedirs(os.path.dirname(icd), exist_ok=True)
-        json.dump({"file_format_version": "1.0.0", "ICD": {"library_path": lib, "api_version": "1.3"}}, open(icd, "w"))
-
-
-def ncnn_outil(nom, url, dossier):
-    base = os.path.join(OUTILS, dossier)
-    if not os.path.isdir(base):
-        os.makedirs(OUTILS, exist_ok=True)
-        sh(f"cd {OUTILS} && curl -sSfL -o t.zip {url} && unzip -q -o t.zip -d {dossier}_tmp && rm t.zip")
-        inner = glob.glob(os.path.join(OUTILS, f"{dossier}_tmp", "*", nom)) + glob.glob(os.path.join(OUTILS, f"{dossier}_tmp", nom))
-        shutil.move(os.path.dirname(inner[0]), base)
-        shutil.rmtree(os.path.join(OUTILS, f"{dossier}_tmp"), ignore_errors=True)
-    exe = os.path.join(base, nom)
-    os.chmod(exe, 0o755)
-    return exe, base
-
-
-def ncnn_lance(cmd, cwd, dst, timeout=7200):
-    """Essaie le GPU (-g 0) ; si Vulkan ne le voit pas, recommence sur le processeur (-g -1), plus lent."""
-    try:
-        sh(cmd.replace("{G}", "0"), cwd=cwd, timeout=timeout)
-        if glob.glob(os.path.join(dst, "*.png")):
-            return "gpu"
-    except RuntimeError as e:
-        step(f"⚠️ GPU refusé par Vulkan ({str(e)[-200:]}) : calcul sur le processeur (lent)")
-    shutil.rmtree(dst, ignore_errors=True)
-    os.makedirs(dst)
-    sh(cmd.replace("{G}", "-1"), cwd=cwd, timeout=timeout)
-    return "cpu"
-
-
 # ---------------------------------------------------------------- travaux
 def t_blender(job):
     bl_dir = os.path.join(ROOT, f"blender-{BLENDER_VERSION}")
@@ -282,44 +244,111 @@ print(f"[neuf] GPU={GPU} OUT={OUT}")
 '''
 
 
+def torch_device():
+    import torch
+    if torch.cuda.is_available():
+        return torch.device("cuda"), True
+    step("⚠️ CUDA indisponible : calcul sur le processeur (lent)")
+    return torch.device("cpu"), False
+
+
+def qc_interpolation(src_imgs, out_imgs, positions):
+    """Chaque image créée doit ressembler au mélange de ses deux voisines (sinon : image cassée)."""
+    import numpy as np
+    pires = []
+    for img, pos in zip(out_imgs, positions):
+        i, t = int(pos), pos - int(pos)
+        if t < 1e-6 or i + 1 >= len(src_imgs):
+            continue
+        a = src_imgs[i].astype(np.float32)
+        b = src_imgs[i + 1].astype(np.float32)
+        d_mid = float(np.abs(img.astype(np.float32) - (a * (1 - t) + b * t)).mean())
+        d_ab = float(np.abs(a - b).mean())
+        pires.append((d_mid - d_ab, pos, d_mid, d_ab))
+    pires.sort(reverse=True)
+    mauvaises = [x for x in pires if x[0] > 6.0]
+    step(f"contrôle : {len(pires)} images créées, {len(mauvaises)} suspecte(s)"
+         + (f" (pire : position {mauvaises[0][1]:.2f}, écart {mauvaises[0][2]:.1f} contre {mauvaises[0][3]:.1f})" if mauvaises else ""))
+    if mauvaises:
+        raise RuntimeError(f"{len(mauvaises)} image(s) interpolée(s) incohérente(s) : résultat refusé")
+
+
 def t_rife(job):
-    """Interpolation de mouvement (pas de fondu) : 'facteur' (2, 3, 4…) ou 'images' (nombre total voulu)."""
-    vulkan_nvidia()
-    exe, base = ncnn_outil("rife-ncnn-vulkan",
-                           "https://github.com/nihui/rife-ncnn-vulkan/releases/download/20221029/rife-ncnn-vulkan-20221029-ubuntu.zip",
-                           "rife")
+    """Interpolation de mouvement RIFE 4.26 (PyTorch/CUDA), jamais de fondu.
+    Paramètres : 'facteur' (2, 3, 4…) ou 'images' (nombre total voulu) ; 'fps_sortie' optionnel."""
+    pip("ccvfi")
+    import cv2, numpy as np, torch
+    import torch.nn.functional as F
+    from ccvfi import AutoModel, ConfigType
+    dev, fp16 = torch_device()
+    m = AutoModel.from_pretrained(ConfigType.RIFE_IFNet_v426_heavy, device=dev, fp16=fp16)
     p = job["params"]
     video = entree(job, "video")
     fps = fps_de(video)
-    src = frames_de(video, os.path.join(JOB, "src"))
-    n = int(p.get("images") or len(src) * int(p.get("facteur", 2)))
+    src = [cv2.imread(f) for f in frames_de(video, os.path.join(JOB, "src"))]
+    N = len(src)
+    n = int(p.get("images") or (N - 1) * int(p.get("facteur", 2)) + 1)
+    positions = [j * (N - 1) / (n - 1) for j in range(n)]
+    H, W = src[0].shape[:2]
+    ph, pw = (64 - H % 64) % 64, (64 - W % 64) % 64
+
+    def tens(img):
+        x = torch.from_numpy(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)).permute(2, 0, 1)[None].float().div(255).to(dev)
+        x = F.pad(x, (0, pw, 0, ph), mode="replicate")  # bords complétés, pas d'étirement : le lettrage reste net
+        return x.half() if fp16 else x
+
+    step(f"RIFE 4.26 ({dev.type}) : {N} → {n} images")
     dst = os.path.join(OUT, "images")
     os.makedirs(dst)
-    step(f"RIFE {p.get('modele', 'rife-v4.6')} : {len(src)} → {n} images")
-    ou = ncnn_lance(f'"{exe}" -i "{JOB}/src" -o "{dst}" -n {n} -m {p.get("modele", "rife-v4.6")} -g {{G}} -f %05d.png', base, dst)
-    out_fps = p.get("fps_sortie", fps * n / len(src))
-    k = video_de(dst, os.path.join(OUT, "rife.mp4"), out_fps)
-    step(f"RIFE ({ou}) : {k} images à {out_fps:.3f} i/s")
+    outs, cache = [], {}
+    with torch.inference_mode():
+        for j, pos in enumerate(positions):
+            i, t = int(pos), pos - int(pos)
+            if t < 1e-6 or i + 1 >= N:
+                img = src[min(i, N - 1)]
+            else:
+                if i not in cache:
+                    cache = {i: torch.cat([tens(src[i]), tens(src[i + 1])], 1)}
+                r = m.model(cache[i], t, [16, 8, 4, 2, 1])[:, :, :H, :W]
+                img = cv2.cvtColor((r[0].float().permute(1, 2, 0).cpu().numpy() * 255).clip(0, 255).astype(np.uint8),
+                                   cv2.COLOR_RGB2BGR)
+            outs.append(img)
+            cv2.imwrite(os.path.join(dst, f"{j + 1:05d}.png"), img)
+    qc_interpolation(src, outs, positions)
+    out_fps = p.get("fps_sortie", fps * (n - 1) / (N - 1))
+    video_de(dst, os.path.join(OUT, "rife.mp4"), out_fps)
+    step(f"RIFE : {n} images à {out_fps:.3f} i/s")
 
 
 def t_esrgan(job):
-    """Agrandissement image par image (Real-ESRGAN x4plus), puis taille finale exacte en Lanczos."""
-    vulkan_nvidia()
-    exe, base = ncnn_outil("realesrgan-ncnn-vulkan",
-                           "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip",
-                           "realesrgan")
+    """Agrandissement Real-ESRGAN (PyTorch/CUDA) image par image, puis taille finale exacte en Lanczos.
+    Paramètres : 'modele' (x4plus | x2plus), 'largeur', 'hauteur'. Le grain est lissé : à remettre ensuite."""
+    pip("ccrestoration")
+    import cv2, numpy as np
+    from ccrestoration import AutoModel, ConfigType
+    dev, fp16 = torch_device()
     p = job["params"]
+    nom = {"x4plus": ConfigType.RealESRGAN_RealESRGAN_x4plus_4x, "x2plus": ConfigType.RealESRGAN_RealESRGAN_x2plus_2x}[p.get("modele", "x2plus")]
+    m = AutoModel.from_pretrained(nom, device=dev, fp16=fp16, tile=(256, 256))
     video = entree(job, "video")
     fps = fps_de(video)
-    frames_de(video, os.path.join(JOB, "src"))
+    src = frames_de(video, os.path.join(JOB, "src"))
+    w, h = p.get("largeur", 1080), p.get("hauteur", 1920)
     up = os.path.join(JOB, "up")
     os.makedirs(up)
-    step(f"Real-ESRGAN ×{p.get('echelle', 2)}")
-    ou = ncnn_lance(f'"{exe}" -i "{JOB}/src" -o "{up}" -n {p.get("modele", "realesrgan-x4plus")} -s {p.get("echelle", 2)} -g {{G}} -f png',
-                    base, up)
-    w, h = p.get("largeur", 1080), p.get("hauteur", 1920)
-    k = video_de(up, os.path.join(OUT, "esrgan.mp4"), fps, f'-vf "scale={w}:{h}:flags=lanczos"')
-    step(f"Real-ESRGAN ({ou}) : {k} images → {w}×{h}")
+    step(f"Real-ESRGAN {p.get('modele', 'x2plus')} ({dev.type}) : {len(src)} images → {w}×{h}")
+    ecarts = []
+    for k, f in enumerate(src):
+        img = cv2.imread(f)
+        r = m.inference_image(img)
+        r = np.clip(cv2.resize(r.astype(np.float32), (w, h), interpolation=cv2.INTER_LANCZOS4), 0, 255).astype(np.uint8)
+        cv2.imwrite(os.path.join(up, f"{k + 1:05d}.png"), r)
+        retour = cv2.resize(r, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_AREA)
+        ecarts.append(float(np.abs(retour.astype(np.float32) - img.astype(np.float32)).mean()))
+    step(f"contrôle : écart moyen réduit/original {np.mean(ecarts):.2f}, pire {max(ecarts):.2f} (sur 255)")
+    if max(ecarts) > 12:
+        raise RuntimeError("une image agrandie ne ressemble plus à l'original : résultat refusé")
+    video_de(up, os.path.join(OUT, "esrgan.mp4"), fps)
 
 
 def t_propainter(job):

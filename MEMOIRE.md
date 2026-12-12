@@ -914,3 +914,5 @@
 - Réseau : huggingface.co et download.blender.org bloqués ici → poids des modèles uniquement sur Colab.
 - Pas encore fait : phase 5 (projet test de 15 s).
 - Branche `neuf-gpu` créée avec l'accord de l'utilisateur (boîte aux lettres Colab, clone local `~/neuf-boite`). Premiers travaux déposés pour valider la chaîne : `test` (aller-retour sans GPU) et `rife` ×2 sur 1 s de la canette qui tourne (vérifie que Vulkan voit le T4). Après le lancement Colab : `python3 atelier/outils/neuf_gpu.py recupere`.
+- 12/12 : 1er lancement Colab réel par l'utilisateur. La boîte aux lettres marche. Vulkan est absent sur Colab, donc RIFE ncnn est passé sur le processeur et a produit des images cassées pourtant marquées OK. Correctifs : rife et esrgan en PyTorch (ccvfi, ccrestoration), plus un contrôle automatique de cohérence qui refuse le résultat. Notebook = lanceur qui télécharge `moteur/neuf_gpu_colab.py` depuis la branche `neuf-gpu` (plus besoin de le renvoyer). Re-test déposé : rife + esrgan sur 1 s de canette.
+- ⚠️ Leçon : un travail « réussi » ne veut rien dire sans contrôle automatique du contenu. Toujours vérifier les images produites.

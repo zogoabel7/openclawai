@@ -57,6 +57,23 @@ def boite():
         g("pull", "-q", "--rebase", "origin", BRANCHE)
 
 
+MOTEUR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "neuf_gpu_colab.py")
+
+
+def maj_moteur():
+    """Copie la version courante du moteur Colab sur la branche (le notebook la télécharge à chaque lancement)."""
+    import py_compile
+    py_compile.compile(MOTEUR, doraise=True)
+    dst = os.path.join(BOITE, "moteur", "neuf_gpu_colab.py")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copy(MOTEUR, dst)
+    g("add", "-A")
+    if g("diff", "--cached", "--quiet", check=False).returncode:
+        g("commit", "-q", "-m", "moteur Colab mis à jour")
+        g("push", "-q", "origin", BRANCHE)
+        print("moteur Colab mis à jour sur la branche")
+
+
 def envoie(a):
     with zipfile.ZipFile(a.zip) as z:
         job = json.loads(z.read("job.json"))
@@ -64,6 +81,7 @@ def envoie(a):
     if err:
         sys.exit("paquet refusé :\n- " + "\n- ".join(err))
     boite()
+    maj_moteur()
     dst = os.path.join(BOITE, "gpu", "attente", f"job_{job['id']}.zip")
     shutil.copy(a.zip, dst)
     g("add", "-A")
